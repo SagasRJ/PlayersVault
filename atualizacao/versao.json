@@ -1,9 +1,9 @@
 {
- "versao": "1.31.1",
+ "versao": "1.32.0",
  "data": "2026-12-25",
- "notas": "- Se uma loja falhar na busca, aparece um botão ao lado dela para entrar ou tentar de novo só nela.\n- Ícones nas abas: Minha biblioteca, Backlog, Assinaturas e Estatísticas.\n- GOG: quem não tem o GOG Galaxy agora entra na conta pelo próprio navegador, onde a verificação de segurança funciona.\n- Depois de atualizar, o app confirma que deu certo e mostra o que mudou.",
- "arquivo": "players-vault-1.31.1.pv",
- "tamanho": 1815677,
- "sha256": "63204a5cf473feed0e8cb2f93c7bb930cb374cd0032e15a59ae242c70b74aac8",
+ "notas": "- PlayStation: resgates antigos de jogos de PS5 agora aparecem, e o que saiu de graça na loja conta como seu quando o jogo é pago.\n- Jogos gratuitos para todo mundo são reconhecidos em todas as lojas.\n- Demos, pacotes extras e programas não entram mais como jogos.\n- Battle.net: compras com nome de região e campanhas do StarCraft II são reconhecidas.\n- Rockstar: não precisa mais escrever o apelido. O app acha sozinho depois do login.",
+ "arquivo": "players-vault-1.32.0.pv",
+ "tamanho": 1823312,
+ "sha256": "6191f6ff33621ee583bb6b00019ce1ee91f67b8a718d5d999fcd7ab9fe632013",
  "electron": "45.8.2"
 }
