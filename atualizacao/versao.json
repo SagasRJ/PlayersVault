@@ -1,9 +1,9 @@
 {
- "versao": "1.34.0",
+ "versao": "1.35.0",
  "data": "2026-12-25",
- "notas": "- Botão discreto para esconder e mostrar a sugestão de jogo, nos layouts que têm uma.\n- Abas do topo na ordem que você quiser: arraste Minha biblioteca, Backlog, Assinaturas e Estatísticas.",
- "arquivo": "players-vault-1.34.0.pv",
- "tamanho": 1829533,
- "sha256": "7e8d089eba2c48813539e5c863091d48cd3c824bba807dfcd1e727e0a8b0e90f",
+ "notas": "- A setinha de esconder a sugestão agora fica logo abaixo dela, acima das plataformas.",
+ "arquivo": "players-vault-1.35.0.pv",
+ "tamanho": 1829714,
+ "sha256": "65bfd28f5e03d04b111f1ac0f8c88f8a7d889a7237ed1759ca628ad5f2cf6e6e",
  "electron": "45.8.2"
 }
