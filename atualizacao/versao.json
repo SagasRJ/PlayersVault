@@ -1,9 +1,9 @@
 {
- "versao": "1.31.0",
+ "versao": "1.31.1",
  "data": "2026-12-25",
- "notas": "- Ícones nas abas: Minha biblioteca, Backlog, Assinaturas e Estatísticas.\n- GOG: quem não tem o GOG Galaxy agora entra na conta pelo próprio navegador, onde a verificação de segurança funciona.\n- GOG: com o Galaxy no PC, o app lê por ele e não pede mais login.\n- Depois de atualizar, o app confirma que deu certo e mostra o que mudou.",
- "arquivo": "players-vault-1.31.0.pv",
- "tamanho": 1814934,
- "sha256": "a1da97fc36478d5d5363620d2787fa386914546b7fde0ece7c6681a7420c3691",
+ "notas": "- Se uma loja falhar na busca, aparece um botão ao lado dela para entrar ou tentar de novo só nela.\n- Ícones nas abas: Minha biblioteca, Backlog, Assinaturas e Estatísticas.\n- GOG: quem não tem o GOG Galaxy agora entra na conta pelo próprio navegador, onde a verificação de segurança funciona.\n- Depois de atualizar, o app confirma que deu certo e mostra o que mudou.",
+ "arquivo": "players-vault-1.31.1.pv",
+ "tamanho": 1815677,
+ "sha256": "63204a5cf473feed0e8cb2f93c7bb930cb374cd0032e15a59ae242c70b74aac8",
  "electron": "45.8.2"
 }
