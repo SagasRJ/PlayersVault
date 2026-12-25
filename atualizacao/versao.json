@@ -1,9 +1,9 @@
 {
- "versao": "1.37.0",
+ "versao": "1.38.0",
  "data": "2026-12-25",
- "notas": "- Ao passar o mouse, a borda da capa ou da linha acende na cor da paleta. Vale para capas, lista, detalhes, Assinaturas e Backlog.",
- "arquivo": "players-vault-1.37.0.pv",
- "tamanho": 1831199,
- "sha256": "c17f61d7ceb1652633a66da090f69cfd2b685587aaeee1f95cf8109e008dbf6b",
+ "notas": "- Página do jogo: nota dos jogadores na PS Store e no Xbox, ao lado das avaliações da Steam. Aparece para as lojas em que você tem o jogo.\n- Sugestão de jogo: quando não há avaliações da Steam, mostra a nota da loja do console.",
+ "arquivo": "players-vault-1.38.0.pv",
+ "tamanho": 1833696,
+ "sha256": "7042d995312b679b923473cd5a1c151db4308f3558dd08562f1832387f4a9365",
  "electron": "45.8.2"
 }
