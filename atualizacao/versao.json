@@ -1,9 +1,9 @@
 {
- "versao": "1.35.0",
+ "versao": "1.36.0",
  "data": "2026-12-25",
- "notas": "- A setinha de esconder a sugestão agora fica logo abaixo dela, acima das plataformas.",
- "arquivo": "players-vault-1.35.0.pv",
- "tamanho": 1829714,
- "sha256": "65bfd28f5e03d04b111f1ac0f8c88f8a7d889a7237ed1759ca628ad5f2cf6e6e",
+ "notas": "- Sugestão de jogo: nota do Metacritic ao lado das avaliações da Steam, quando o jogo tem.\n- Página do jogo: quanto ele costuma durar, pelas horas de quem jogou na Steam.\n- Página do jogo: botões para ver no HowLongToBeat e no Metacritic.",
+ "arquivo": "players-vault-1.36.0.pv",
+ "tamanho": 1830760,
+ "sha256": "2ceefe510a631d299eb155113a1716429dcf41e5a0b23670c3c6c3b91bef878f",
  "electron": "45.8.2"
 }
