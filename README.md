@@ -10,7 +10,7 @@ Todos os seus jogos num lugar só. Programa para Windows que junta a sua bibliot
 
 Precisa do Windows 10 ou 11, de 64 bits. Não precisa ser administrador.
 
-O arquivo `players-vault-atualizacao.pv` é usado pelo próprio programa para se atualizar. Não é preciso baixá-lo.
+Depois de instalado, o programa se atualiza sozinho pela pasta `atualizacao`. Não é preciso baixar nada dela.
 
 ## Privacidade
 
