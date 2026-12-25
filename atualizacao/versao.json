@@ -1,9 +1,9 @@
 {
- "versao": "1.30.0",
+ "versao": "1.31.0",
  "data": "2026-12-25",
- "notas": "- Nova aba Backlog: fila do que você quer jogar (arraste para mudar a ordem), o que está jogando, diário dos terminados e números.\n- Data em que zerou, com dia, mês e ano, ou só o que você lembrar.\n- Reviews, data de início e motivo do abandono.\n- O app agora se atualiza sozinho: quando houver versão nova, aparece um símbolo lá em cima.\n- Avisos na tela de busca sobre o que cada loja informa.",
- "arquivo": "players-vault-1.30.0.pv",
- "tamanho": 1809817,
- "sha256": "20558c56b8a7a367cda36d3bf1a9b288f92f5d1bf7b22327bc362be13d131add",
+ "notas": "- Ícones nas abas: Minha biblioteca, Backlog, Assinaturas e Estatísticas.\n- GOG: quem não tem o GOG Galaxy agora entra na conta pelo próprio navegador, onde a verificação de segurança funciona.\n- GOG: com o Galaxy no PC, o app lê por ele e não pede mais login.\n- Depois de atualizar, o app confirma que deu certo e mostra o que mudou.",
+ "arquivo": "players-vault-1.31.0.pv",
+ "tamanho": 1814934,
+ "sha256": "a1da97fc36478d5d5363620d2787fa386914546b7fde0ece7c6681a7420c3691",
  "electron": "45.8.2"
 }
