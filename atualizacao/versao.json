@@ -1,9 +1,9 @@
 {
- "versao": "1.36.0",
+ "versao": "1.37.0",
  "data": "2026-12-25",
- "notas": "- Sugestão de jogo: nota do Metacritic ao lado das avaliações da Steam, quando o jogo tem.\n- Página do jogo: quanto ele costuma durar, pelas horas de quem jogou na Steam.\n- Página do jogo: botões para ver no HowLongToBeat e no Metacritic.",
- "arquivo": "players-vault-1.36.0.pv",
- "tamanho": 1830760,
- "sha256": "2ceefe510a631d299eb155113a1716429dcf41e5a0b23670c3c6c3b91bef878f",
+ "notas": "- Ao passar o mouse, a borda da capa ou da linha acende na cor da paleta. Vale para capas, lista, detalhes, Assinaturas e Backlog.",
+ "arquivo": "players-vault-1.37.0.pv",
+ "tamanho": 1831199,
+ "sha256": "c17f61d7ceb1652633a66da090f69cfd2b685587aaeee1f95cf8109e008dbf6b",
  "electron": "45.8.2"
 }
