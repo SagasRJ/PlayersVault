@@ -1,9 +1,9 @@
 {
- "versao": "1.71.2",
+ "versao": "1.72.0",
  "data": "2026-12-26",
- "notas": "- Calendário, \"Comecei\": jogos de luta, corrida e online que têm história ou campanha agora entram, como Street Fighter IV, The King of Fighters e Destiny 2. Só ficam fora os que não têm mesmo o que terminar.",
- "arquivo": "players-vault-1.71.2.pv",
- "tamanho": 2636136,
- "sha256": "ad05ef527968b55b380f0604f4e4e447d45f5e0fdfc54dda5d4573daa1c6608f",
+ "notas": "- Calendário: com \"Comecei\" marcado, aparecem três opções embaixo, para escolher quais jogos ver: \"Com campanha\", \"Online e competitivos\" e \"Esporte e simulação\".\n- Assim dá para saber quando você começou a jogar também os que não têm fim. Eles vêm desmarcados.",
+ "arquivo": "players-vault-1.72.0.pv",
+ "tamanho": 2636862,
+ "sha256": "436ee10f60af62e90b505cbc713ca883636ae738eee8cf0d397f443bca9ea3c8",
  "electron": "45.8.2"
 }
