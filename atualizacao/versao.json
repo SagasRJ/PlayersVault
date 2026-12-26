@@ -1,9 +1,9 @@
 {
- "versao": "1.63.2",
+ "versao": "1.63.3",
  "data": "2026-12-26",
- "notas": "- GOG: ao clicar em Ler de novo, o app confere todos os jogos, mesmo com o perfil da GOG fechado.\n- A leitura das conquistas agora mostra em que ponto está, no canto de baixo da tela, e avisa quando termina.\n- A leitura completa só se repete quando uma atualização precisa. No dia a dia, o app confere uma vez por dia e só lê o que mudou.\n- Família Steam: os jogos emprestados pela família que você jogou neste PC também entram nas conquistas, sem contar como comprados.\n- Black Myth: Wukong entrou na lista de finais reconhecidos.\n- RetroAchievements: quem joga em emulador pode conectar a conta e trazer os jogos antigos que já zerou.",
- "arquivo": "players-vault-1.63.2.pv",
- "tamanho": 2560353,
- "sha256": "c46c0e5ae8af0120d7164ad41de56cb6608f23ee7fc20a6fd60694b8b7be520c",
+ "notas": "- Mais finais reconhecidos nas conquistas: 007 First Light, Absolum, Sifu, Marvel's Midnight Suns, Gotham Knights, Miles Morales, Marvel's Avengers, Dragon Ball FighterZ, Indiana Jones e o Grande Círculo, High On Life 2, Hellblade II, Ninja Gaiden 4 e Space Marine.\n- Finais novos aparecem em Montar pelas conquistas assim que o app atualiza, sem precisar ler as contas de novo.",
+ "arquivo": "players-vault-1.63.3.pv",
+ "tamanho": 2561128,
+ "sha256": "c53acba007460de04df5010a8653740ade4a27003e594f860d571659cd6d56d9",
  "electron": "45.8.2"
 }
