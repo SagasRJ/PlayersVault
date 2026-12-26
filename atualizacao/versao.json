@@ -1,9 +1,9 @@
 {
- "versao": "1.56.2",
+ "versao": "1.57.0",
  "data": "2026-12-26",
- "notas": "- Humble, Fanatical e GamersGate saíram: elas só vendem chaves, e o jogo ativado já aparece na loja certa.\n- Steam: o login definitivo agora explica o que é a chave e como cancelar.",
- "arquivo": "players-vault-1.56.2.pv",
- "tamanho": 1931222,
- "sha256": "7430b1ec04eab6bcf9cd674f7dbb854448f14792118c01cf41bcd45c3915dd79",
+ "notas": "- Steam: o login normal voltou a ser o padrão. O \"Login definitivo\" agora é um botão separado, com o passo a passo completo: Steam Guard no celular, chave e onde copiar.",
+ "arquivo": "players-vault-1.57.0.pv",
+ "tamanho": 1931502,
+ "sha256": "ca32088e9f349884a5c5d1044ccdad029f1d100dec1578800657fb3e05a3d582",
  "electron": "45.8.2"
 }
