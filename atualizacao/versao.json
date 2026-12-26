@@ -1,9 +1,9 @@
 {
- "versao": "1.53.0",
+ "versao": "1.54.0",
  "data": "2026-12-26",
- "notas": "- Backlog: \"Onde joguei\" já vem preenchido pela sua biblioteca, e agora também há \"Loja ou serviço\".\n- Se você tem o jogo em mais de um lugar, ao marcar Zerado o app pergunta por onde foi: Steam, Epic, PS Plus, Game Pass... Também há \"Não sei dizer\".\n- PS Plus separada em Essential, Extra e Deluxe.\n- Como joguei: Comprei, Resgatei de graça, Ganhei de presente e Jogo gratuito.\n- Backlog, Números: jogos, zerados e horas por loja, por assinatura e por como você conseguiu.",
- "arquivo": "players-vault-1.53.0.pv",
- "tamanho": 1908306,
- "sha256": "5b5f387ceb61b20ec90f8b32e882f931cf396599d5afd2b46b6672b9cc65c352",
+ "notas": "- Backlog: novo botão \"Montar pelas conquistas\". O app lê as suas conquistas da Steam, PlayStation e Xbox, acha a que marca o fim de cada jogo e a data, e você confere antes de pôr no backlog.\n- Opção para o que você zerar daqui para a frente entrar sozinho.",
+ "arquivo": "players-vault-1.54.0.pv",
+ "tamanho": 1924504,
+ "sha256": "f2abcc03fc1423cfc3bfbf89043feebf50e8eedf6d845522376ed3b08c5c3eb6",
  "electron": "45.8.2"
 }
