@@ -1,9 +1,9 @@
 {
- "versao": "1.64.7",
+ "versao": "1.65.0",
  "data": "2026-12-26",
- "notas": "- No registro do jogo, dá para trocar a conquista final também quando foi o app que a reconheceu.\n- Dá para mover o aplicativo pela tela mesmo com uma janela interna aberta: arraste pela barra de cima ou pelo título dela.\n- \"Pesquisar qual é\" voltou para o lado de cada jogo em Montar pelas conquistas.\n- Capas que faltavam nessa lista quando a conta dá o nome com a edição, como State of Decay 2: Juggernaut Edition.\n- \"Zerei\" agora grava na hora e tira o jogo da lista, igual ao \"Não zerei\", com Desfazer. Escolher a conquista antes não atrapalha mais.\n- Escolher a conquista final ficou fácil: uma janela com busca, em ordem alfabética, com a data e a descrição de cada uma. Digite a primeira letra e as que começam com ela sobem.\n- A lista mostra todas as suas conquistas do jogo. Antes parava em 40.\n- Steam: o app não diz mais que o perfil está fechado quando só alguns jogos se recusam a responder.\n- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
- "arquivo": "players-vault-1.64.7.pv",
- "tamanho": 2589201,
- "sha256": "686cd562c8a429190d31b35438c3b4efb4397e7db8eda59db9d27ad6fe8f4432",
+ "notas": "- Registro do jogo com visual novo: datas em um campo só, conquista final no mesmo quadro, e tudo com a cor do layout que você usa.\n- Revisão nos 16 layouts: caixinhas marcadas, botões e campos seguem a paleta de cada um. Antes, as caixinhas eram azuis em todos.\n- Locadora e Fliperama: a aba aberta em Configurações agora aparece, e links e listas perderam as molduras pesadas.\n- Lojas: o texto da Steam não fica mais espremido.\n- Dá para trocar a conquista final também quando foi o app que a reconheceu.\n- Dá para mover o aplicativo pela tela mesmo com uma janela interna aberta.",
+ "arquivo": "players-vault-1.65.0.pv",
+ "tamanho": 2591128,
+ "sha256": "c63b50004d4a5b2ee09bc596950d28c579dd6c43c19747206b7c5ad6743fceda",
  "electron": "45.8.2"
 }
