@@ -1,9 +1,9 @@
 {
- "versao": "1.68.1",
+ "versao": "1.69.0",
  "data": "2026-12-26",
- "notas": "- Data em que comecei: se você já tinha posto uma data, o app mostra a sua e a da primeira conquista, e você escolhe qual fica. Se mantiver a sua, ele não pergunta de novo.\n- Jogo sem data de começo recebe a da primeira conquista, com o aviso \"Estimativa baseada na primeira conquista do jogo\". Se você mudar a data, o aviso some.\n- Fica em Backlog, Montar pelas conquistas.",
- "arquivo": "players-vault-1.68.1.pv",
- "tamanho": 2618250,
- "sha256": "a7f01d6e8bc4fda6137feab0bae1239ff2fd5e6fc440e9cc8a935027a950071a",
+ "notas": "- Trazer de outro site ou app: abra o arquivo exportado do HowLongToBeat, Backloggd, Grouvee, Completionator, Infinite Backlog ou GameTrack, ou uma planilha em CSV. Fica em Backlog, \"Colar, copiar ou trazer lista\".\n- Vêm o estado, as datas, a nota, a review, as horas e a plataforma, quando o arquivo tiver. Você confere antes, e o que já preencheu no app não muda.\n- A janela explica como pegar o arquivo em cada site.",
+ "arquivo": "players-vault-1.69.0.pv",
+ "tamanho": 2631706,
+ "sha256": "2024f6578000b2fbd50193fa2b5607830b58f7123d475be90330c53b2c9b7188",
  "electron": "45.8.2"
 }
