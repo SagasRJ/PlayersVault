@@ -1,9 +1,9 @@
 {
- "versao": "1.55.4",
+ "versao": "1.56.0",
  "data": "2026-12-26",
- "notas": "- Humble: a janela agora percebe que você entrou em qualquer página do site, lê os jogos e fecha sozinha.\n- Outras lojas: se o site for parar em outra página depois do login, o app volta para a certa quantas vezes precisar.",
- "arquivo": "players-vault-1.55.4.pv",
- "tamanho": 1930883,
- "sha256": "88d918985a81c842ff3f2a25363916692aa2e44174dbfa6aa2665b3c97ae24fa",
+ "notas": "- Login pelo navegador refeito: um passo por tela, com um desenho do que copiar. Se você copiar a coisa errada, o app avisa.\n- Steam: agora você escolhe entre usuário e senha ou login definitivo, com chave. Quem já entrou pode clicar em \"Deixar definitivo\".\n- Humble, Fanatical, IndieGala e GamersGate foram para \"Lojas de chaves (opcional)\", com a explicação de para que servem.",
+ "arquivo": "players-vault-1.56.0.pv",
+ "tamanho": 1934962,
+ "sha256": "9073fe83b96996fc71d58170ad8fa0400cb3212ba4e52df1f214604e6b9b32c7",
  "electron": "45.8.2"
 }
