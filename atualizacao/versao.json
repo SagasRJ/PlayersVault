@@ -1,9 +1,9 @@
 {
- "versao": "1.64.0",
+ "versao": "1.64.1",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
- "arquivo": "players-vault-1.64.0.pv",
- "tamanho": 2583858,
- "sha256": "0d9b01907766d5b1a952dd0ac8063eafbef4ef9a7d4ce71d0b9879d1e42b0d95",
+ "notas": "- Steam: o app não diz mais que o perfil está fechado quando só alguns jogos se recusam a responder.\n- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
+ "arquivo": "players-vault-1.64.1.pv",
+ "tamanho": 2584324,
+ "sha256": "2efb3ef568d18bac1fc59ee81d2157b23bb814ee01300036b71d72e21d634f19",
  "electron": "45.8.2"
 }
