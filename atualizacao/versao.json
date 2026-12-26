@@ -1,9 +1,9 @@
 {
- "versao": "1.70.4",
+ "versao": "1.70.5",
  "data": "2026-12-26",
- "notas": "- Backlog: o ano agora é escolhido em uma lista com setinha, com o número de jogos de cada um, no lugar da fileira de botões.\n- Números: o ano e o mês também viraram listas.",
- "arquivo": "players-vault-1.70.4.pv",
- "tamanho": 2633737,
- "sha256": "df4ed00553cfe193f0d0cd7056a1092bc689754288819b9f56ec5534d61e98bb",
+ "notas": "- Corrigido: o Diário parava nos primeiros 60 jogos e não havia como ver os mais antigos. Agora vai até o fim, sozinho, em Capas, Lista e Detalhes.",
+ "arquivo": "players-vault-1.70.5.pv",
+ "tamanho": 2633928,
+ "sha256": "ed24c41f1d90c0b580e3e353630878453c93c368ef551c47ee8772a7701eb59c",
  "electron": "45.8.2"
 }
