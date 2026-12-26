@@ -1,9 +1,9 @@
 {
- "versao": "1.52.0",
+ "versao": "1.53.0",
  "data": "2026-12-26",
- "notas": "- Login pelo seu navegador na Steam, Epic, GOG, Amazon e PlayStation. Para voltar à janela do app: Configurações, Lojas, \"Abrir o login em\".\n- Steam vinculada por uma chave que não vence. Ela também traz as horas e a última sessão.\n- Xbox e Game Pass: a leitura das horas dava erro porque a Microsoft desativou a entrada antiga. O app agora usa outra.",
- "arquivo": "players-vault-1.52.0.pv",
- "tamanho": 1901717,
- "sha256": "4b8d19645ac6bc40af1dcd7768e09be7e600b12a3a7fa3c1d98084283c4eac6e",
+ "notas": "- Backlog: \"Onde joguei\" já vem preenchido pela sua biblioteca, e agora também há \"Loja ou serviço\".\n- Se você tem o jogo em mais de um lugar, ao marcar Zerado o app pergunta por onde foi: Steam, Epic, PS Plus, Game Pass... Também há \"Não sei dizer\".\n- PS Plus separada em Essential, Extra e Deluxe.\n- Como joguei: Comprei, Resgatei de graça, Ganhei de presente e Jogo gratuito.\n- Backlog, Números: jogos, zerados e horas por loja, por assinatura e por como você conseguiu.",
+ "arquivo": "players-vault-1.53.0.pv",
+ "tamanho": 1908306,
+ "sha256": "5b5f387ceb61b20ec90f8b32e882f931cf396599d5afd2b46b6672b9cc65c352",
  "electron": "45.8.2"
 }
