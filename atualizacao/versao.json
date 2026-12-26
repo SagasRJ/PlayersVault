@@ -1,9 +1,9 @@
 {
- "versao": "1.71.1",
+ "versao": "1.71.2",
  "data": "2026-12-26",
- "notas": "- Calendário, \"Comecei\": jogos sem campanha, como futebol, disputas online e simuladores, não entram mais, porque não têm o que terminar.\n- Se quiser ver um deles, marque como Jogando. Se quiser tirar outro, marque como Jogado ou Abandonado.",
- "arquivo": "players-vault-1.71.1.pv",
- "tamanho": 2635331,
- "sha256": "a0647de5bb8f01e8ae4afe387921519ce3de2afe48846af7f5454720766911fa",
+ "notas": "- Calendário, \"Comecei\": jogos de luta, corrida e online que têm história ou campanha agora entram, como Street Fighter IV, The King of Fighters e Destiny 2. Só ficam fora os que não têm mesmo o que terminar.",
+ "arquivo": "players-vault-1.71.2.pv",
+ "tamanho": 2636136,
+ "sha256": "ad05ef527968b55b380f0604f4e4e447d45f5e0fdfc54dda5d4573daa1c6608f",
  "electron": "45.8.2"
 }
