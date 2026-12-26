@@ -1,9 +1,9 @@
 {
- "versao": "1.65.1",
+ "versao": "1.65.2",
  "data": "2026-12-26",
- "notas": "- Biblioteca, Assinaturas e Estatísticas revisadas nos 16 layouts: filtros marcados, botões e campos seguem a cor de cada um.\n- Estatísticas: barras claras ganharam contorno, e os quadros do topo não deixam mais um sozinho na linha de baixo.\n- Locadora e Fliperama: o título \"Filtros\" não aparece mais cortado.\n- Revista: os números das plataformas não ficam mais colados.\n- Assinaturas: \"Você tem\" ficou mais fácil de ler em fundos coloridos.",
- "arquivo": "players-vault-1.65.1.pv",
- "tamanho": 2591776,
- "sha256": "f2cdf13be2e25a749e55e5c7fdea3e4bbcc28f09259adf246b4432adf9f4c722",
+ "notas": "- Backlog: Diário, Fila, Jogando, Números e Calendário ganharam ícones.",
+ "arquivo": "players-vault-1.65.2.pv",
+ "tamanho": 2592611,
+ "sha256": "08223797ef80e6f9c5ce7ab7ece06b0be606a868d4591cf8c2bb4d26d4dbc440",
  "electron": "45.8.2"
 }
