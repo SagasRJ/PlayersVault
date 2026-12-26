@@ -1,9 +1,9 @@
 {
- "versao": "1.70.3",
+ "versao": "1.70.4",
  "data": "2026-12-26",
- "notas": "- Backlog: o botão agora se chama \"Colar, copiar ou importar lista\", e a aba, \"Importar de outro site\".",
- "arquivo": "players-vault-1.70.3.pv",
- "tamanho": 2633456,
- "sha256": "dd2c917c7b9c0ca9de4ce7a5310d2cf568f0f99910426cb5f1030cb5a0352cb4",
+ "notas": "- Backlog: o ano agora é escolhido em uma lista com setinha, com o número de jogos de cada um, no lugar da fileira de botões.\n- Números: o ano e o mês também viraram listas.",
+ "arquivo": "players-vault-1.70.4.pv",
+ "tamanho": 2633737,
+ "sha256": "df4ed00553cfe193f0d0cd7056a1092bc689754288819b9f56ec5534d61e98bb",
  "electron": "45.8.2"
 }
