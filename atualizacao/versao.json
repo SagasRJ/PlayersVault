@@ -1,9 +1,9 @@
 {
- "versao": "1.71.0",
+ "versao": "1.71.1",
  "data": "2026-12-26",
- "notas": "- Calendário: \"Comecei\" agora mostra os jogos em aberto, pela data de começo. Zerou ou abandonou, o jogo sai dali.\n- Jogo sem data de começo recebe sozinho a da primeira conquista, marcada como estimativa. A data que você escreveu nunca é trocada sozinha.\n- Calendário: \"Estava jogando\" virou \"Estou jogando\".",
- "arquivo": "players-vault-1.71.0.pv",
- "tamanho": 2634355,
- "sha256": "bc4b5cd2da260f493806fd6e64b1da0fb7c57ebd8ea0bc41bca947400f01d2ff",
+ "notas": "- Calendário, \"Comecei\": jogos sem campanha, como futebol, disputas online e simuladores, não entram mais, porque não têm o que terminar.\n- Se quiser ver um deles, marque como Jogando. Se quiser tirar outro, marque como Jogado ou Abandonado.",
+ "arquivo": "players-vault-1.71.1.pv",
+ "tamanho": 2635331,
+ "sha256": "a0647de5bb8f01e8ae4afe387921519ce3de2afe48846af7f5454720766911fa",
  "electron": "45.8.2"
 }
