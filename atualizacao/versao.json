@@ -1,9 +1,9 @@
 {
- "versao": "1.66.0",
+ "versao": "1.66.1",
  "data": "2026-12-26",
- "notas": "- Backlog: agora são três jeitos de ver, iguais aos da biblioteca: Capas, Lista e Detalhes. Nos Detalhes, a lista fica à esquerda e o jogo escolhido aparece grande à direita, com datas, nota, review e expansões. As setas do teclado trocam de jogo.\n- Montar pelas conquistas: todas as lojas mostram a mesma conta, quantos jogos têm conquista sua. Antes, a EA contava até os que você nunca abriu.",
- "arquivo": "players-vault-1.66.0.pv",
- "tamanho": 2597901,
- "sha256": "a2ab454a11c437b76d0634ba32989965b67a5e9c5067f7cf92ee306068b9afb5",
+ "notas": "- Montar pelas conquistas acha mais jogos zerados: \"Complete 100% of Story Mode\" e \"Win the game\" agora contam como final, e o app conhece o final de mais jogos (Pathfinder Kingmaker, South Park, Kunitsu-Gami, Dead Space, Ratchet & Clank e outros).\n- Um jogo bem adiantado não some mais só porque falta a conquista de um final secreto: agora o app pergunta se você zerou.\n- Buscar jogos: a tela explica quando vale a pena ter o programa da loja instalado.",
+ "arquivo": "players-vault-1.66.1.pv",
+ "tamanho": 2598613,
+ "sha256": "d4246d22cde21998f55c477ceb874f68ad177d52c8e02c299d87eaa4439f65ed",
  "electron": "45.8.2"
 }
