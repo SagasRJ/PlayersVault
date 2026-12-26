@@ -1,9 +1,9 @@
 {
- "versao": "1.63.8",
+ "versao": "1.63.9",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: botão \"Não zerei\" em cada jogo, com Desfazer. O jogo só volta para a lista se você ganhar outra conquista nele.\n- Os títulos dizem o que o app achou: a conquista final, uma que pode ser a final, ou nenhuma.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Jogo só online, de esporte anual e programa não aparecem mais como possíveis zerados.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
- "arquivo": "players-vault-1.63.8.pv",
- "tamanho": 2582328,
- "sha256": "2605197b86643b92e17e9417c98b5b400f0da5996a89c19e844917f703254443",
+ "notas": "- Montar pelas conquistas: \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, \"Você zerou estes? Não achei a conquista final\". Quando o app tem um palpite, ele é a primeira opção da lista.\n- Botão \"Não zerei\" em cada jogo, com Desfazer. O jogo só volta para a lista se você ganhar outra conquista nele.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Jogo só online, de esporte anual e programa não aparecem mais como possíveis zerados.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
+ "arquivo": "players-vault-1.63.9.pv",
+ "tamanho": 2582562,
+ "sha256": "0e10bbde27c541e18767939348d16f80cf3ab9b90c17f294b68af6865edb772f",
  "electron": "45.8.2"
 }
