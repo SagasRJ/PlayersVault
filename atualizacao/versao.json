@@ -1,9 +1,9 @@
 {
- "versao": "1.57.0",
+ "versao": "1.57.1",
  "data": "2026-12-26",
- "notas": "- Steam: o login normal voltou a ser o padrão. O \"Login definitivo\" agora é um botão separado, com o passo a passo completo: Steam Guard no celular, chave e onde copiar.",
- "arquivo": "players-vault-1.57.0.pv",
- "tamanho": 1931502,
- "sha256": "ca32088e9f349884a5c5d1044ccdad029f1d100dec1578800657fb3e05a3d582",
+ "notas": "- Aviso bem visível para não mostrar a ninguém a chave ou o código de login, com o que fazer se alguém vir. Vale para Steam, itch.io, PlayStation, GOG, Epic e Amazon.\n- Steam: o login normal voltou a ser o padrão. O \"Login definitivo\" é um botão separado, com o passo a passo completo.",
+ "arquivo": "players-vault-1.57.1.pv",
+ "tamanho": 1932101,
+ "sha256": "1ffb72267a0c91b48907693ab9a9c4bc62af4a2af62858b23ee7aae86b747ec0",
  "electron": "45.8.2"
 }
