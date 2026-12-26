@@ -1,9 +1,9 @@
 {
- "versao": "1.56.1",
+ "versao": "1.56.2",
  "data": "2026-12-26",
- "notas": "- Ubisoft: não pede mais login. A lista vem do Ubisoft Connect instalado no PC, porque a Ubisoft desligou a consulta pela conta.",
- "arquivo": "players-vault-1.56.1.pv",
- "tamanho": 1932991,
- "sha256": "eb80df10009743c042f9599b120359229ddc3e87df23b9a840ace82dc6b14468",
+ "notas": "- Humble, Fanatical e GamersGate saíram: elas só vendem chaves, e o jogo ativado já aparece na loja certa.\n- Steam: o login definitivo agora explica o que é a chave e como cancelar.",
+ "arquivo": "players-vault-1.56.2.pv",
+ "tamanho": 1931222,
+ "sha256": "7430b1ec04eab6bcf9cd674f7dbb854448f14792118c01cf41bcd45c3915dd79",
  "electron": "45.8.2"
 }
