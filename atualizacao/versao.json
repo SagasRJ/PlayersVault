@@ -1,9 +1,9 @@
 {
- "versao": "1.55.0",
+ "versao": "1.55.1",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: nos jogos da PlayStation e do Xbox, cada linha mostra \"Como joguei\". O app preenche quando a sua biblioteca ou a conta já dizem se era comprado ou de assinatura.\n- Quando ele não sabe, fica \"Como joguei?\" para você escolher, e dá para responder todos de uma vez.",
- "arquivo": "players-vault-1.55.0.pv",
- "tamanho": 1927002,
- "sha256": "528442e0bdcfb56425511cadad943a31a192967d9a3d056c7325577492fcb5f7",
+ "notas": "- Steam: quem não pode criar a chave agora consegue ler as conquistas também, só com o login normal pela janela do app.",
+ "arquivo": "players-vault-1.55.1.pv",
+ "tamanho": 1927982,
+ "sha256": "1fc21ce978bfecbce02d3ba924bbe5aadae70cd3b881ec085eb6c17c9adcddae",
  "electron": "45.8.2"
 }
