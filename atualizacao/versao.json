@@ -1,9 +1,9 @@
 {
- "versao": "1.50.1",
+ "versao": "1.50.2",
  "data": "2026-12-25",
- "notas": "- \"Onde joguei\" agora mostra todos os aparelhos que você tem, mesmo que sua cópia do jogo seja de outro. Serve para o que você jogou por assinatura.\n- O app passa a tentar ler sozinho as horas da PlayStation e do Xbox de quem ainda não fez a busca por essas lojas.",
- "arquivo": "players-vault-1.50.1.pv",
- "tamanho": 1887575,
- "sha256": "46992a38ff366ff7630151404a82327d15d4b76699e568c057a6a8c0e9b41e38",
+ "notas": "- Busca da EA: agora pergunta também pelas horas dos jogos que você jogou pelo EA Play, mesmo que não estejam mais na sua conta.\n- Leitura das horas do Xbox mais resistente. Se falhar, o app diz em qual passo.\n- Corrigida a última sessão que às vezes aparecia como 1970 nos jogos da EA.",
+ "arquivo": "players-vault-1.50.2.pv",
+ "tamanho": 1890565,
+ "sha256": "3902c5e65f1a4aba92b1a6bd0e06b04cf06004e242ed9e2fa3b6fc26df658f75",
  "electron": "45.8.2"
 }
