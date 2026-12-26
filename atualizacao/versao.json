@@ -1,9 +1,9 @@
 {
- "versao": "1.50.0",
+ "versao": "1.50.1",
  "data": "2026-12-25",
- "notas": "- Assinaturas: botão direito em qualquer jogo para dizer que zerou, jogou ou pretende jogar, dar nota, pôr datas e review, favoritar ou ocultar. Vai direto para o Backlog.\n- Os três pontos na capa abrem o mesmo menu. O estado, a nota e os favoritos aparecem no cartão.",
- "arquivo": "players-vault-1.50.0.pv",
- "tamanho": 1887490,
- "sha256": "bb4b4fdf2eeb1426cf268f5a02d89a2f7b5bd6152533f01c24e52e0ea9fdbd33",
+ "notas": "- \"Onde joguei\" agora mostra todos os aparelhos que você tem, mesmo que sua cópia do jogo seja de outro. Serve para o que você jogou por assinatura.\n- O app passa a tentar ler sozinho as horas da PlayStation e do Xbox de quem ainda não fez a busca por essas lojas.",
+ "arquivo": "players-vault-1.50.1.pv",
+ "tamanho": 1887575,
+ "sha256": "46992a38ff366ff7630151404a82327d15d4b76699e568c057a6a8c0e9b41e38",
  "electron": "45.8.2"
 }
