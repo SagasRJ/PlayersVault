@@ -1,9 +1,9 @@
 {
- "versao": "1.57.1",
+ "versao": "1.57.2",
  "data": "2026-12-26",
- "notas": "- Aviso bem visível para não mostrar a ninguém a chave ou o código de login, com o que fazer se alguém vir. Vale para Steam, itch.io, PlayStation, GOG, Epic e Amazon.\n- Steam: o login normal voltou a ser o padrão. O \"Login definitivo\" é um botão separado, com o passo a passo completo.",
- "arquivo": "players-vault-1.57.1.pv",
- "tamanho": 1932101,
- "sha256": "1ffb72267a0c91b48907693ab9a9c4bc62af4a2af62858b23ee7aae86b747ec0",
+ "notas": "- itch.io: passo a passo completo para criar a chave, igual ao da Steam, com o aviso de não mostrar a ninguém.\n- Legacy Games: o app agora explica que o login é no programa da loja e avisa quando ele não está no PC. A loja fecha em 28/02/2027: baixe os seus jogos antes.",
+ "arquivo": "players-vault-1.57.2.pv",
+ "tamanho": 1933427,
+ "sha256": "f24cddbe238b8c3007c75838ff15e595a90e2b13cfebc44c513366ab491b231e",
  "electron": "45.8.2"
 }
