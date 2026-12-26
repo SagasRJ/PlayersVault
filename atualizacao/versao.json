@@ -1,9 +1,9 @@
 {
- "versao": "1.61.1",
+ "versao": "1.61.2",
  "data": "2026-12-26",
- "notas": "- Toda janela que abre tem um ✕ no canto de cima, que continua à vista quando você rola a página.\n- Clicar de novo na engrenagem fecha as Configurações.",
- "arquivo": "players-vault-1.61.1.pv",
- "tamanho": 2522278,
- "sha256": "981792e733c4a9c0a6db0121d3a824cb2153b36bcb53d8296243dbade38c8ffa",
+ "notas": "- \"Pôr sozinho no backlog o que eu zerar daqui para a frente\" agora também fica no alto do Backlog e em Configurações, Geral. Vale na hora em que você marca, e só conta o que for zerado a partir desse dia.",
+ "arquivo": "players-vault-1.61.2.pv",
+ "tamanho": 2522966,
+ "sha256": "c72d6c8e60800927509906421033fc42e4c358aab3ffd47696c93259b96a3ec0",
  "electron": "45.8.2"
 }
