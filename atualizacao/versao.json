@@ -1,9 +1,9 @@
 {
- "versao": "1.67.0",
+ "versao": "1.67.1",
  "data": "2026-12-26",
- "notas": "- Novo no Backlog: Colar ou copiar lista. Cole o que você já zerou, com um jogo por linha, e confira antes de gravar. Ou copie a sua lista em texto, por ano, ou salve em arquivo.\n- Expansões: DLC que só traz personagem, classe ou itens não conta mais como expansão zerada. Só entram as que têm história ou missões.\n- Montar pelas conquistas avisa que o resultado é uma estimativa.",
- "arquivo": "players-vault-1.67.0.pv",
- "tamanho": 2606621,
- "sha256": "18bc087be13285c2f7a987c3cdfc8b257f81bc721126763ec2d3c6e46a02f900",
+ "notas": "- Colar uma lista: o exemplo dentro da caixa agora aparece apagado e com a palavra \"Exemplo\", para não parecer texto já escrito.",
+ "arquivo": "players-vault-1.67.1.pv",
+ "tamanho": 2606565,
+ "sha256": "feccc8d3fae4d4204efc97fc2e4bd591f710808c62af16daea66bbd679b21597",
  "electron": "45.8.2"
 }
