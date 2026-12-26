@@ -1,9 +1,9 @@
 {
- "versao": "1.70.2",
+ "versao": "1.70.3",
  "data": "2026-12-26",
- "notas": "- Colar uma lista: os jogos que não estão na biblioteca já aparecem com capa na conferência, e a capa vai junto para o backlog.\n- Nome com letra trocada ou a mais agora é reconhecido. O app mostra o que você escreveu, para conferir.\n- Ficou escrito o que acontece com o que você já registrou: \"Já estão certos\" não muda, e data diferente só troca se estiver marcada.",
- "arquivo": "players-vault-1.70.2.pv",
- "tamanho": 2633521,
- "sha256": "89c881074b2b7bf486ba6dc35d029cdd4786a8e70072966961801de2eef1f4ed",
+ "notas": "- Backlog: o botão agora se chama \"Colar, copiar ou importar lista\", e a aba, \"Importar de outro site\".",
+ "arquivo": "players-vault-1.70.3.pv",
+ "tamanho": 2633456,
+ "sha256": "dd2c917c7b9c0ca9de4ce7a5310d2cf568f0f99910426cb5f1030cb5a0352cb4",
  "electron": "45.8.2"
 }
