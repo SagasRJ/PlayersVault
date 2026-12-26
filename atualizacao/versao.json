@@ -1,9 +1,9 @@
 {
- "versao": "1.63.7",
+ "versao": "1.63.8",
  "data": "2026-12-26",
- "notas": "- Jogo só online, de esporte anual e programa não aparecem mais como talvez zerados nem em \"Não achei o final destes\".\n- Montar pelas conquistas: o texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- \"Talvez zerados\" ficou mais exigente: um capítulo ou ato do meio, ou 100% em um jogo com poucas conquistas, não conta mais como final.\n- Capas: jogos do Xbox e do Game Pass com nome em português agora são procurados no catálogo da Microsoft. Os que ficaram sem capa são procurados de novo.\n- A lista de conquistas que marcam o fim de cada jogo agora fica na internet, e o app busca a versão nova sozinho.",
- "arquivo": "players-vault-1.63.7.pv",
- "tamanho": 2581546,
- "sha256": "ada367305dcfcc9c1a30618a354c41d50dc9601c729e97dc2976238f588e6f40",
+ "notas": "- Montar pelas conquistas: botão \"Não zerei\" em cada jogo, com Desfazer. O jogo só volta para a lista se você ganhar outra conquista nele.\n- Os títulos dizem o que o app achou: a conquista final, uma que pode ser a final, ou nenhuma.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Jogo só online, de esporte anual e programa não aparecem mais como possíveis zerados.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
+ "arquivo": "players-vault-1.63.8.pv",
+ "tamanho": 2582328,
+ "sha256": "2605197b86643b92e17e9417c98b5b400f0da5996a89c19e844917f703254443",
  "electron": "45.8.2"
 }
