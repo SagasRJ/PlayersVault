@@ -1,9 +1,9 @@
 {
- "versao": "1.66.1",
+ "versao": "1.67.0",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas acha mais jogos zerados: \"Complete 100% of Story Mode\" e \"Win the game\" agora contam como final, e o app conhece o final de mais jogos (Pathfinder Kingmaker, South Park, Kunitsu-Gami, Dead Space, Ratchet & Clank e outros).\n- Um jogo bem adiantado não some mais só porque falta a conquista de um final secreto: agora o app pergunta se você zerou.\n- Buscar jogos: a tela explica quando vale a pena ter o programa da loja instalado.",
- "arquivo": "players-vault-1.66.1.pv",
- "tamanho": 2598613,
- "sha256": "d4246d22cde21998f55c477ceb874f68ad177d52c8e02c299d87eaa4439f65ed",
+ "notas": "- Novo no Backlog: Colar ou copiar lista. Cole o que você já zerou, com um jogo por linha, e confira antes de gravar. Ou copie a sua lista em texto, por ano, ou salve em arquivo.\n- Expansões: DLC que só traz personagem, classe ou itens não conta mais como expansão zerada. Só entram as que têm história ou missões.\n- Montar pelas conquistas avisa que o resultado é uma estimativa.",
+ "arquivo": "players-vault-1.67.0.pv",
+ "tamanho": 2606621,
+ "sha256": "18bc087be13285c2f7a987c3cdfc8b257f81bc721126763ec2d3c6e46a02f900",
  "electron": "45.8.2"
 }
