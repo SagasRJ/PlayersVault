@@ -1,9 +1,9 @@
 {
- "versao": "1.56.0",
+ "versao": "1.56.1",
  "data": "2026-12-26",
- "notas": "- Login pelo navegador refeito: um passo por tela, com um desenho do que copiar. Se você copiar a coisa errada, o app avisa.\n- Steam: agora você escolhe entre usuário e senha ou login definitivo, com chave. Quem já entrou pode clicar em \"Deixar definitivo\".\n- Humble, Fanatical, IndieGala e GamersGate foram para \"Lojas de chaves (opcional)\", com a explicação de para que servem.",
- "arquivo": "players-vault-1.56.0.pv",
- "tamanho": 1934962,
- "sha256": "9073fe83b96996fc71d58170ad8fa0400cb3212ba4e52df1f214604e6b9b32c7",
+ "notas": "- Ubisoft: não pede mais login. A lista vem do Ubisoft Connect instalado no PC, porque a Ubisoft desligou a consulta pela conta.",
+ "arquivo": "players-vault-1.56.1.pv",
+ "tamanho": 1932991,
+ "sha256": "eb80df10009743c042f9599b120359229ddc3e87df23b9a840ace82dc6b14468",
  "electron": "45.8.2"
 }
