@@ -1,9 +1,9 @@
 {
- "versao": "1.67.1",
+ "versao": "1.67.2",
  "data": "2026-12-26",
- "notas": "- Colar uma lista: o exemplo dentro da caixa agora aparece apagado e com a palavra \"Exemplo\", para não parecer texto já escrito.",
- "arquivo": "players-vault-1.67.1.pv",
- "tamanho": 2606565,
- "sha256": "feccc8d3fae4d4204efc97fc2e4bd591f710808c62af16daea66bbd679b21597",
+ "notas": "- Colar uma lista: botão \"Colar o que copiei\". O Ctrl+V e o botão direito (Colar) também funcionam, aqui e nos outros campos do app.\n- Colar uma lista: dá para abrir direto um arquivo de texto.\n- Colar uma lista: a caixa começa vazia. Os exemplos saíram de dentro dela, e cada um agora tem uma explicação ao lado.",
+ "arquivo": "players-vault-1.67.2.pv",
+ "tamanho": 2615628,
+ "sha256": "bcbb59c8752c22dc281328c98385c99b257cf975d413d2e802f5696b0819a090",
  "electron": "45.8.2"
 }
