@@ -1,9 +1,9 @@
 {
- "versao": "1.43.0",
+ "versao": "1.44.0",
  "data": "2026-12-25",
- "notas": "- A engrenagem de Configurações voltou a abrir.\n- O aviso de versão nova e o login da GOG, que tinham parado junto com ela, voltaram a funcionar.\n- Se uma tela falhar de novo, o programa ainda consegue se atualizar sozinho.",
- "arquivo": "players-vault-1.43.0.pv",
- "tamanho": 1840924,
- "sha256": "83cc76ae9fac335f6ed874ac6a88d2755bb048c624ab628b2449dfe983a9c82b",
+ "notas": "- Backlog: arraste Fila, Jogando, Diário e Números para a ordem que quiser. A primeira é a que abre. As abas de Configurações também mudam de lugar.\n- Botão \"Alterar detalhes\" no Diário e em Jogando, para mudar datas, nota, estado e review quando quiser.\n- Botão direito em qualquer jogo: \"Alterar datas, nota e review…\".\n- Ao fechar, o programa não fica mais rodando escondido.",
+ "arquivo": "players-vault-1.44.0.pv",
+ "tamanho": 1842329,
+ "sha256": "ab38e5823634e84e102e00f03e678ad5ca9e42cdc44b5648a37ba1a14928e3e5",
  "electron": "45.8.2"
 }
