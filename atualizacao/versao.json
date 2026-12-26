@@ -1,9 +1,9 @@
 {
- "versao": "1.74.0",
+ "versao": "1.74.1",
  "data": "2026-12-26",
- "notas": "- Jogos repetidos: o app encontra o mesmo jogo registrado duas vezes, por exemplo com o nome em português e em inglês, e mostra um aviso ao lado do número de jogos. Você escolhe: \"É o mesmo, juntar\" ou \"São diferentes\".\n- Ao juntar, o que você anotou nos dois é somado, e o app lembra dos dois nomes nas próximas buscas, nas conquistas e nas listas.\n- Cada versão nova agora passa por uma conferência automática do app inteiro antes de sair.",
- "arquivo": "players-vault-1.74.0.pv",
- "tamanho": 2640510,
- "sha256": "d46407421a1d9b0dab8b544e0d8d3b452e8037722fa94c29949320cc9ac33070",
+ "notas": "- Capas: corrigidas as causas de jogos ficarem sem capa. O app agora entende nomes com \"Super Deluxe Edition\", com \"and\" no lugar de \"&\" e com o número da série que a loja acrescenta, e lê a capa que a própria IndieGala mostra.\n- Quem está sem capa é procurado de novo ao abrir o app, sem esperar.\n- Jogos repetidos: também encontra os que só mudam no número da série.",
+ "arquivo": "players-vault-1.74.1.pv",
+ "tamanho": 2641845,
+ "sha256": "082171193d1cdb77e61e63d3945d2daeff4ae89075686a9b57e44ca8dc7ec648",
  "electron": "45.8.2"
 }
