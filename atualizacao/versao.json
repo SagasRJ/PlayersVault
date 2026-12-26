@@ -1,9 +1,9 @@
 {
- "versao": "1.60.0",
+ "versao": "1.61.0",
  "data": "2026-12-26",
- "notas": "- Backlog: busca de jogos retrô. Marque \"Retrô\" ao adicionar um jogo de fora da biblioteca e procure entre mais de 57 mil jogos antigos, do Atari ao PlayStation 2. Dá para filtrar por geração.\n- \"Onde joguei\" mostra só os aparelhos em que aquele jogo saiu, e a capa acompanha o aparelho escolhido.\n- PlayStation: a janela de login não fica mais parada se a Sony abrir a página inicial depois da senha.",
- "arquivo": "players-vault-1.60.0.pv",
- "tamanho": 2514180,
- "sha256": "18d2f124190a8a4a11c6c5e3abd47fde10a1be27f0ff09bc07b62ad18eda5131",
+ "notas": "- Conquistas em cada jogo: a porcentagem, com medalha de bronze, prata, ouro ou platina, na biblioteca e no backlog. Na PlayStation aparecem os troféus, no Xbox o G e na Epic o XP.\n- Filtro por medalha na biblioteca e no backlog, e a ordem \"Mais conquistas feitas\".\n- Montar pelas conquistas: agora lê também a EA e a Ubisoft.",
+ "arquivo": "players-vault-1.61.0.pv",
+ "tamanho": 2521562,
+ "sha256": "781a20d7754722f413ecf892f0ecd81f18dad823b87aacfef047e33d3b9f9bd2",
  "electron": "45.8.2"
 }
