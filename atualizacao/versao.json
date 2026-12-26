@@ -1,9 +1,9 @@
 {
- "versao": "1.65.3",
+ "versao": "1.66.0",
  "data": "2026-12-26",
- "notas": "- Cada jogo do backlog mostra as expansões de história que ele tem, como botões: é só clicar para registrar. Antes, era preciso saber o nome.\n- Dragon's Dogma 2: Dark Arisen, Cyberpunk 2077: Phantom Liberty, Mafia: Man of Honor e Indiana Jones: The Order of Giants passam a ser reconhecidas pelas conquistas.\n- A lista de expansões não mistura mais roupas, trilhas sonoras e itens avulsos.",
- "arquivo": "players-vault-1.65.3.pv",
- "tamanho": 2595773,
- "sha256": "7f8613c9ac94c1b4cea39d1141cc3b55ab2810ddafd3afc866e8bdcbc6c3658c",
+ "notas": "- Backlog: agora são três jeitos de ver, iguais aos da biblioteca: Capas, Lista e Detalhes. Nos Detalhes, a lista fica à esquerda e o jogo escolhido aparece grande à direita, com datas, nota, review e expansões. As setas do teclado trocam de jogo.\n- Montar pelas conquistas: todas as lojas mostram a mesma conta, quantos jogos têm conquista sua. Antes, a EA contava até os que você nunca abriu.",
+ "arquivo": "players-vault-1.66.0.pv",
+ "tamanho": 2597901,
+ "sha256": "a2ab454a11c437b76d0634ba32989965b67a5e9c5067f7cf92ee306068b9afb5",
  "electron": "45.8.2"
 }
