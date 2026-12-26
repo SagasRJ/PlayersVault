@@ -1,0 +1,15 @@
+import { unstable_dev } from 'wrangler'; import fs from 'node:fs'
+const w = await unstable_dev('src/index.js', { config: 'wrangler.jsonc', experimental: { disableExperimentalWarning: true }, persist: false, logLevel: 'error', port: 8799 })
+const k = c => ({ authorization: 'Bearer ' + c.repeat(64), 'content-type': 'application/json' }), R = async (p, o) => { const r = await w.fetch(p, o); const t = await r.text(); try { return [r.status, JSON.parse(t)] } catch { return [r.status, t.length, t] } }, put = (c, b) => R('/api/pagina', { method: 'PUT', headers: k(c), body: JSON.stringify(b) })
+const log = (t, x) => console.log(t, JSON.stringify(x).slice(0, 260))
+const jogos = [{ n: '<script>alert(1)</script></script>', c: 'https://evil.com/x.jpg', e: 'zerado', d: '2026-01-02', f: 'PC', segredo: 'x' }, { n: 'Hades', c: 'https://shared.akamai.steamstatic.com/a.jpg', e: 'jogando', f: 'PC', t: 80 }]
+if (!process.env.DADOS) {
+log('sem chave', await R('/api/pagina', { method: 'PUT', body: '{}' })); log('cria', await put('a', { slug: 'Júlia RJ', nome: 'Júlia </title><b>', jogos })); log('ocupado', await put('b', { slug: 'julia-rj', nome: 'X', jogos })); log('reservado', await put('b', { slug: 'admin', nome: 'X', jogos })); log('b cria', await put('b', { slug: 'bia', nome: 'Bia', jogos }))
+const h = await R('/julia-rj'); console.log('html', h[0], 'script cru', /<script>alert/.test(h[2]), 'evil', /evil/.test(h[2]), 'segredo', /segredo/.test(h[2]), 'titulo', /<\/title><b>/.test(h[2]))
+log('livre', await R('/api/livre?slug=julia-rj', { headers: k('c') })); log('muda nome', await put('a', { slug: 'julia', nome: 'Júlia', jogos })); log('antigo some', (await R('/julia-rj')).slice(0, 2))
+log('den fora do site', await R('/api/denuncia', { method: 'POST', body: '{"slug":"bia","motivo":"x"}' })); log('den', await R('/api/denuncia', { method: 'POST', headers: { 'sec-fetch-site': 'same-origin' }, body: '{"slug":"bia","motivo":"ofensa"}' }))
+log('painel b', await R('/api/painel', { headers: k('b') })); log('painel a', await R('/api/painel', { headers: k('a') })); log('tira', await R('/api/painel', { method: 'POST', headers: k('a'), body: '{"slug":"bia","tirar":true}' })); log('bia fora', (await R('/bia')).slice(0, 2)); log('bia volta?', await put('b', { slug: 'bia2', nome: 'B', jogos }))
+log('apaga', await R('/api/pagina', { method: 'DELETE', headers: k('a') })); log('julia', (await R('/julia')).slice(0, 2)); let n = 0; for (const c of 'cdef0123') { const r = await put(c, { slug: 'teste-' + c, nome: 'T', jogos: [] }); if (r[1].ok) n++ } console.log('criadas antes do freio', n); log('grande', (await R('/api/pagina', { method: 'PUT', headers: k('a'), body: 'x'.repeat(2e6) })).slice(0, 2)); log('priv', (await R('/privacidade')).slice(0, 2)); log('inicio', (await R('/')).slice(0, 2))
+}
+if (process.env.DADOS) { log('real', await put('a', JSON.parse(fs.readFileSync(process.env.DADOS)))); await new Promise(r => setTimeout(r, +process.env.ESPERA || 1)) }
+await w.stop(); process.exit()

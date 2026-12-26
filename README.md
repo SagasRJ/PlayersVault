@@ -14,4 +14,4 @@ Depois de instalado, o programa se atualiza sozinho pela pasta `atualizacao`. N�
 
 ## Privacidade
 
-A lista de jogos e os logins ficam só no seu computador.
+A lista de jogos e os logins ficam só no seu computador. A pasta `site` é o código das páginas de backlog, que só existem para quem escolher compartilhar.
