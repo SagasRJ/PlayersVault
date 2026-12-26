@@ -1,9 +1,9 @@
 {
- "versao": "1.72.1",
+ "versao": "1.73.0",
  "data": "2026-12-26",
- "notas": "- Backlog: agora você muda o tipo de um jogo (\"Com campanha\", \"Online e competitivos\" ou \"Esporte e simulação\") com o botão direito na capa ou na ficha dele, embaixo de \"Comecei em\".\n- Calendário: o botão direito nas capas abre o menu do jogo.",
- "arquivo": "players-vault-1.72.1.pv",
- "tamanho": 2637365,
- "sha256": "4bc67939853e278843e5bf3cea516da5955bb9cb1886444ddbebf9e6c8d5b8fa",
+ "notas": "- Compartilhar: a página na internet agora é igual à tela do Backlog: Diário, Fila, Jogando, Números e Calendário, com Capas, Lista e Detalhes, e o ano em uma lista.\n- A página usa sozinha as cores, as letras e os cantos do layout que você escolheu no app. Trocou aqui, troca lá.\n- Nova opção para marcar: \"Quando comecei cada jogo\". Vem desligada.\n- Corrigido: a página levava também jogos que só tinham horas jogadas. Agora só vai o que você pôs no backlog.",
+ "arquivo": "players-vault-1.73.0.pv",
+ "tamanho": 2638179,
+ "sha256": "cf103479caa2502e2ac6552c89896df8208e3bc147b3c4afb89cd5bb9419d912",
  "electron": "45.8.2"
 }
