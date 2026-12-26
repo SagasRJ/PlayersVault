@@ -1,9 +1,9 @@
 {
- "versao": "1.69.0",
+ "versao": "1.70.0",
  "data": "2026-12-26",
- "notas": "- Trazer de outro site ou app: abra o arquivo exportado do HowLongToBeat, Backloggd, Grouvee, Completionator, Infinite Backlog ou GameTrack, ou uma planilha em CSV. Fica em Backlog, \"Colar, copiar ou trazer lista\".\n- Vêm o estado, as datas, a nota, a review, as horas e a plataforma, quando o arquivo tiver. Você confere antes, e o que já preencheu no app não muda.\n- A janela explica como pegar o arquivo em cada site.",
- "arquivo": "players-vault-1.69.0.pv",
- "tamanho": 2631706,
- "sha256": "2024f6578000b2fbd50193fa2b5607830b58f7123d475be90330c53b2c9b7188",
+ "notas": "- Compartilhar o backlog: em Backlog, Compartilhar, ligue a chave para ganhar uma página na internet. Só vê quem tiver o endereço. Vem desligado.\n- Você escolhe o nome, o endereço e o que aparece: fila, abandonados, horas e reviews. Logins, e-mail e o resto da biblioteca nunca vão.\n- A página se atualiza sozinha com o app aberto. Ao desligar, ela sai do ar e os dados são apagados do site.",
+ "arquivo": "players-vault-1.70.0.pv",
+ "tamanho": 2631712,
+ "sha256": "8fec28d1685ad64c5e1d9935bd0f72e03dc10935fa607fa77388fe97366d2b85",
  "electron": "45.8.2"
 }
