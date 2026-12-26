@@ -1,9 +1,9 @@
 {
- "versao": "1.38.0",
+ "versao": "1.39.0",
  "data": "2026-12-25",
- "notas": "- Página do jogo: nota dos jogadores na PS Store e no Xbox, ao lado das avaliações da Steam. Aparece para as lojas em que você tem o jogo.\n- Sugestão de jogo: quando não há avaliações da Steam, mostra a nota da loja do console.",
- "arquivo": "players-vault-1.38.0.pv",
- "tamanho": 1833696,
- "sha256": "7042d995312b679b923473cd5a1c151db4308f3558dd08562f1832387f4a9365",
+ "notas": "- Página do jogo: tempo para zerar, com história, extras e 100%. Dados do IGDB.com, atualizados toda semana.\n- Quando o jogo não tem esse tempo, continua a estimativa pelas horas de quem jogou na Steam.",
+ "arquivo": "players-vault-1.39.0.pv",
+ "tamanho": 1835455,
+ "sha256": "0eaa980ca0beb5738edeca6b656da318f5b35814fcc5d4f87cafd16d1a9af1c7",
  "electron": "45.8.2"
 }
