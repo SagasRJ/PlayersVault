@@ -1,9 +1,9 @@
 {
- "versao": "1.63.5",
+ "versao": "1.63.6",
  "data": "2026-12-26",
- "notas": "- A lista de conquistas que marcam o fim de cada jogo agora fica na internet. O app busca a versão nova sozinho, uma vez por dia, sem precisar atualizar o programa.\n- Mais 83 jogos com o final reconhecido, entre eles Sekiro, Octopath Traveler II, Final Fantasy II, III, IV e VI, Tunic, Firewatch, Life is Strange, Pentiment, Coffee Talk e Papers, Please.\n- GOG: quando a lista de jogos do seu perfil está fechada, o app avisa e mostra o que mudar para trazer as horas jogadas e ler mais rápido.",
- "arquivo": "players-vault-1.63.5.pv",
- "tamanho": 2567976,
- "sha256": "4b589fd585bec68bd90e46bc820b15ba054954906f4de030583d2b4c2d684cf4",
+ "notas": "- Montar pelas conquistas: o texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- \"Talvez zerados\" ficou mais exigente: um capítulo ou ato do meio, ou 100% em um jogo com poucas conquistas, não conta mais como final.\n- Capas: jogos do Xbox e do Game Pass com nome em português agora são procurados no catálogo da Microsoft. Os que ficaram sem capa são procurados de novo.\n- A lista de conquistas que marcam o fim de cada jogo agora fica na internet, e o app busca a versão nova sozinho.",
+ "arquivo": "players-vault-1.63.6.pv",
+ "tamanho": 2570292,
+ "sha256": "9a673e9db510cd02c424b9839756f8e04882ba7c3b437b3bf946686f1f3928e5",
  "electron": "45.8.2"
 }
