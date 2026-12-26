@@ -1,9 +1,9 @@
 {
- "versao": "1.40.0",
+ "versao": "1.41.0",
  "data": "2026-12-25",
- "notas": "- Assinaturas: \"Ver na loja\" abre um menu ao lado para escolher a loja, com a opção de procurar o menor preço no Quick Save.\n- O destaque do botão e do menu segue a cor da paleta.\n- Assinaturas: reconhece melhor outras edições de jogos que você já tem, como Hollow Knight Voidheart Edition.",
- "arquivo": "players-vault-1.40.0.pv",
- "tamanho": 1837230,
- "sha256": "73ca24eab37c48755623c5a7b008186ebc777689f9bc1903da2c702d650638de",
+ "notas": "- Assinaturas: reconhece bem mais jogos que você já tem, mesmo com o nome um pouco diferente em cada loja.\n- Assinaturas: avisa quando você tem outra versão do jogo, como o original de um Remastered.",
+ "arquivo": "players-vault-1.41.0.pv",
+ "tamanho": 1838325,
+ "sha256": "18aea2606f8aa0f9849c44e01c147aea9eaca1076e0f4e3002c5cbf433ffcd66",
  "electron": "45.8.2"
 }
