@@ -1,9 +1,9 @@
 {
- "versao": "1.55.1",
+ "versao": "1.55.2",
  "data": "2026-12-26",
- "notas": "- Steam: quem não pode criar a chave agora consegue ler as conquistas também, só com o login normal pela janela do app.",
- "arquivo": "players-vault-1.55.1.pv",
- "tamanho": 1927982,
- "sha256": "1fc21ce978bfecbce02d3ba924bbe5aadae70cd3b881ec085eb6c17c9adcddae",
+ "notas": "- Ubisoft: corrigido o aviso de \"login venceu\" logo depois de entrar. Se o login for antigo mesmo, a janela já abre para entrar de novo.\n- Configurações, Lojas: cada loja agora diz se o login abre no seu navegador ou numa janela do app.",
+ "arquivo": "players-vault-1.55.2.pv",
+ "tamanho": 1928811,
+ "sha256": "8846fd309f0e50903d396b331315e84a050a59ffe8b50f732fd7fb9dbdafe89c",
  "electron": "45.8.2"
 }
