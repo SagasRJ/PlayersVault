@@ -1,9 +1,9 @@
 {
- "versao": "1.42.0",
+ "versao": "1.43.0",
  "data": "2026-12-25",
- "notas": "- Assinaturas: \"Procurar o menor preço\" abre o jogo no Quick Save. Quem não tem o Quick Save pode baixar e instalar por ali mesmo, assim que o instalador dele for publicado.",
- "arquivo": "players-vault-1.42.0.pv",
- "tamanho": 1840485,
- "sha256": "a579a24f6b6862ee6312517f4c0ca79c7507df76ddde9819bac7498e1f9e28b7",
+ "notas": "- A engrenagem de Configurações voltou a abrir.\n- O aviso de versão nova e o login da GOG, que tinham parado junto com ela, voltaram a funcionar.\n- Se uma tela falhar de novo, o programa ainda consegue se atualizar sozinho.",
+ "arquivo": "players-vault-1.43.0.pv",
+ "tamanho": 1840924,
+ "sha256": "83cc76ae9fac335f6ed874ac6a88d2755bb048c624ab628b2449dfe983a9c82b",
  "electron": "45.8.2"
 }
