@@ -1,9 +1,9 @@
 {
- "versao": "1.51.0",
+ "versao": "1.52.0",
  "data": "2026-12-26",
- "notas": "- Logins das lojas duram mais: os que se apagavam ao fechar o programa agora ficam guardados neste PC.\n- PlayStation e Xbox: as horas usam a conta vinculada, que se renova sozinha.\n- O app procura jogos novos sozinho uma vez por semana nas lojas conectadas, sem abrir janelas. Mude em Configurações, Lojas.\n- Se um login vencer, ele avisa qual é, com um botão para entrar de novo.",
- "arquivo": "players-vault-1.51.0.pv",
- "tamanho": 1893421,
- "sha256": "d8f86da615ff11e7c274ad04b20962480414e58c013dba61ee5b4cbd808e05d7",
+ "notas": "- Login pelo seu navegador na Steam, Epic, GOG, Amazon e PlayStation. Para voltar à janela do app: Configurações, Lojas, \"Abrir o login em\".\n- Steam vinculada por uma chave que não vence. Ela também traz as horas e a última sessão.\n- Xbox e Game Pass: a leitura das horas dava erro porque a Microsoft desativou a entrada antiga. O app agora usa outra.",
+ "arquivo": "players-vault-1.52.0.pv",
+ "tamanho": 1901717,
+ "sha256": "4b8d19645ac6bc40af1dcd7768e09be7e600b12a3a7fa3c1d98084283c4eac6e",
  "electron": "45.8.2"
 }
