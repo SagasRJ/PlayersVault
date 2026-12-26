@@ -1,9 +1,9 @@
 {
- "versao": "1.54.0",
+ "versao": "1.54.1",
  "data": "2026-12-26",
- "notas": "- Backlog: novo botão \"Montar pelas conquistas\". O app lê as suas conquistas da Steam, PlayStation e Xbox, acha a que marca o fim de cada jogo e a data, e você confere antes de pôr no backlog.\n- Opção para o que você zerar daqui para a frente entrar sozinho.",
- "arquivo": "players-vault-1.54.0.pv",
- "tamanho": 1924504,
- "sha256": "f2abcc03fc1423cfc3bfbf89043feebf50e8eedf6d845522376ed3b08c5c3eb6",
+ "notas": "- Montar pelas conquistas: nos jogos que você já configurou, o app pergunta um por um se é para manter o seu ou trocar. O padrão é manter.\n- A troca só mexe no estado e na data. Loja, plataforma, assinatura, nota e review continuam como você deixou.",
+ "arquivo": "players-vault-1.54.1.pv",
+ "tamanho": 1925643,
+ "sha256": "d94a42b8fa491065ceb6c4b6a5623de66a0f004a3e9c2a9de03db8a455e98b35",
  "electron": "45.8.2"
 }
