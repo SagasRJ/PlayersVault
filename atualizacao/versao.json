@@ -1,9 +1,9 @@
 {
- "versao": "1.61.2",
+ "versao": "1.62.0",
  "data": "2026-12-26",
- "notas": "- \"Pôr sozinho no backlog o que eu zerar daqui para a frente\" agora também fica no alto do Backlog e em Configurações, Geral. Vale na hora em que você marca, e só conta o que for zerado a partir desse dia.",
- "arquivo": "players-vault-1.61.2.pv",
- "tamanho": 2522966,
- "sha256": "c72d6c8e60800927509906421033fc42e4c358aab3ffd47696c93259b96a3ec0",
+ "notas": "- Expansões de história agora contam à parte, dentro do jogo. Dá para anotar, filtrar e ver nos números, no calendário e no diário sem misturar com os jogos zerados.\n- O app reconhece muito mais finais pelas conquistas, como Forza Horizon 6, LEGO Marvel Super Heroes, Gears of War: Reloaded, Power Rangers e Sonic X Shadow Generations.\n- Nos jogos em que nenhuma conquista fala do final, você escolhe qual foi, em Montar pelas conquistas.\n- Última sessão também para Battle.net, Ubisoft, Amazon e itch.io. Nas outras, vale a conquista mais recente quando a loja não informa.\n- Calendário: quantos você terminou no ano aparece ao lado dele. Jogo terminado não aparece mais como \"Comecei\" nem \"Estava jogando\".\n- Medalhas do backlog: o número agora é o mesmo que aparece ao clicar.\n- Versão nova: o aviso abre sozinho quando você abre o app.\n- Janelas: o ✕ foi para a direita, sem cobrir o texto, e dá para mudar o tamanho puxando as bordas.",
+ "arquivo": "players-vault-1.62.0.pv",
+ "tamanho": 2547522,
+ "sha256": "ab66538c35f966e25afa006f9dcd22b98ce302cb5805bda6663f882d88c26a6d",
  "electron": "45.8.2"
 }
