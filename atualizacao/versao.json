@@ -1,9 +1,9 @@
 {
- "versao": "1.63.4",
+ "versao": "1.63.5",
  "data": "2026-12-26",
- "notas": "- GOG: quando a lista de jogos do seu perfil está fechada, o app avisa e mostra o que mudar para trazer as horas jogadas e ler mais rápido. Dá para conferir na hora se deu certo.\n- Mais finais reconhecidos nas conquistas: 007 First Light, Absolum, Sifu, Marvel's Midnight Suns, Gotham Knights, Miles Morales, Marvel's Avengers, Dragon Ball FighterZ, Indiana Jones e o Grande Círculo, High On Life 2, Hellblade II, Ninja Gaiden 4 e Space Marine.",
- "arquivo": "players-vault-1.63.4.pv",
- "tamanho": 2563789,
- "sha256": "280c4377a3b78b56a87c01944fbb5b19869fa75f65f691bba05d4bd35b4937f3",
+ "notas": "- A lista de conquistas que marcam o fim de cada jogo agora fica na internet. O app busca a versão nova sozinho, uma vez por dia, sem precisar atualizar o programa.\n- Mais 83 jogos com o final reconhecido, entre eles Sekiro, Octopath Traveler II, Final Fantasy II, III, IV e VI, Tunic, Firewatch, Life is Strange, Pentiment, Coffee Talk e Papers, Please.\n- GOG: quando a lista de jogos do seu perfil está fechada, o app avisa e mostra o que mudar para trazer as horas jogadas e ler mais rápido.",
+ "arquivo": "players-vault-1.63.5.pv",
+ "tamanho": 2567976,
+ "sha256": "4b589fd585bec68bd90e46bc820b15ba054954906f4de030583d2b4c2d684cf4",
  "electron": "45.8.2"
 }
