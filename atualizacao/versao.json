@@ -1,9 +1,9 @@
 {
- "versao": "1.47.0",
+ "versao": "1.48.0",
  "data": "2026-12-25",
- "notas": "- Backlog: clique em um jogo e o registro dele abre ao lado, com estado, estrelas, datas, horas, onde e como jogou, e review. Tudo grava sozinho.\n- \"Joguei de novo\": guarde as outras vezes em que jogou o mesmo jogo.\n- Aba Calendário, por anos, meses ou dias. Escolha o que mostrar e arraste as capas para mudar a data.",
- "arquivo": "players-vault-1.47.0.pv",
- "tamanho": 1877769,
- "sha256": "100a144f1dbd47bbd5ba563859f0011e8efe595beecc508904acdad92afac444",
+ "notas": "- Diário: arraste os jogos para a ordem em que você jogou, dentro de cada mês. O calendário segue a mesma ordem.\n- As datas já vêm com o ano atual. As setinhas mudam para 2025, 2024 e assim por diante.\n- No Backlog, clicar de novo no mesmo jogo fecha o registro do lado.",
+ "arquivo": "players-vault-1.48.0.pv",
+ "tamanho": 1881993,
+ "sha256": "33c62532b48a07cab3da9b54084b8a767aaa515c752729b4ce734f3f1524f768",
  "electron": "45.8.2"
 }
