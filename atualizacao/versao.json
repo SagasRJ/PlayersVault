@@ -1,9 +1,9 @@
 {
- "versao": "1.63.9",
+ "versao": "1.64.0",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, \"Você zerou estes? Não achei a conquista final\". Quando o app tem um palpite, ele é a primeira opção da lista.\n- Botão \"Não zerei\" em cada jogo, com Desfazer. O jogo só volta para a lista se você ganhar outra conquista nele.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Jogo só online, de esporte anual e programa não aparecem mais como possíveis zerados.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
- "arquivo": "players-vault-1.63.9.pv",
- "tamanho": 2582562,
- "sha256": "0e10bbde27c541e18767939348d16f80cf3ab9b90c17f294b68af6865edb772f",
+ "notas": "- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
+ "arquivo": "players-vault-1.64.0.pv",
+ "tamanho": 2583858,
+ "sha256": "0d9b01907766d5b1a952dd0ac8063eafbef4ef9a7d4ce71d0b9879d1e42b0d95",
  "electron": "45.8.2"
 }
