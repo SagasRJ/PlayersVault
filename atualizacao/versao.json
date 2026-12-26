@@ -1,9 +1,9 @@
 {
- "versao": "1.55.3",
+ "versao": "1.55.4",
  "data": "2026-12-26",
- "notas": "- itch.io: o login agora é pelo seu navegador, com uma chave da própria conta. A janela do app ficava presa no \"confirme que é humano\".\n- itch.io: livros, músicas e recursos ficam de fora da lista de jogos.",
- "arquivo": "players-vault-1.55.3.pv",
- "tamanho": 1930434,
- "sha256": "898facbdb8608c0344ee1fa22014c4c2151773b31e67e2eab6ff8fb6703ab7df",
+ "notas": "- Humble: a janela agora percebe que você entrou em qualquer página do site, lê os jogos e fecha sozinha.\n- Outras lojas: se o site for parar em outra página depois do login, o app volta para a certa quantas vezes precisar.",
+ "arquivo": "players-vault-1.55.4.pv",
+ "tamanho": 1930883,
+ "sha256": "88d918985a81c842ff3f2a25363916692aa2e44174dbfa6aa2665b3c97ae24fa",
  "electron": "45.8.2"
 }
