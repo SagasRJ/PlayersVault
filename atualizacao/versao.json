@@ -1,9 +1,9 @@
 {
- "versao": "1.64.2",
+ "versao": "1.64.3",
  "data": "2026-12-26",
- "notas": "- Escolher a conquista final ficou fácil: uma janela com busca, em ordem alfabética, com a data e a descrição de cada uma. Digite a primeira letra e as que começam com ela sobem.\n- A lista mostra todas as suas conquistas do jogo. Antes parava em 40.\n- Steam: o app não diz mais que o perfil está fechado quando só alguns jogos se recusam a responder.\n- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
- "arquivo": "players-vault-1.64.2.pv",
- "tamanho": 2586265,
- "sha256": "dc37ae8e5657509c463869eace1a0b37960559317a3cce57e0eb3994223eeade",
+ "notas": "- \"Zerei\" agora grava na hora e tira o jogo da lista, igual ao \"Não zerei\", com Desfazer. Escolher a conquista antes não atrapalha mais.\n- Escolher a conquista final ficou fácil: uma janela com busca, em ordem alfabética, com a data e a descrição de cada uma. Digite a primeira letra e as que começam com ela sobem.\n- A lista mostra todas as suas conquistas do jogo. Antes parava em 40.\n- Steam: o app não diz mais que o perfil está fechado quando só alguns jogos se recusam a responder.\n- Montar pelas conquistas: botão \"Zerei\". Um clique basta, sem precisar saber com qual conquista foi.\n- No registro do jogo, no Backlog, dá para dizer depois com qual conquista você zerou e usar a data dela.\n- \"Talvez zerados\" e \"Não achei o final\" viraram um grupo só, com \"Zerei\" e \"Não zerei\". Quem você diz que não zerou só volta se ganhar outra conquista.\n- O texto usa a largura toda e nada é espremido. Com a janela larga, a lista vira duas colunas.\n- Capas: jogos do Xbox e do Game Pass com nome em português são procurados no catálogo da Microsoft.",
+ "arquivo": "players-vault-1.64.3.pv",
+ "tamanho": 2587100,
+ "sha256": "d0338b3a37ae206bf48420383227b05cfe94dfbf1a82c9592ae14ed76f702838",
  "electron": "45.8.2"
 }
