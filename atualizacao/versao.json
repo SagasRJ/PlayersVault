@@ -1,9 +1,9 @@
 {
- "versao": "1.48.0",
+ "versao": "1.48.1",
  "data": "2026-12-25",
- "notas": "- Diário: arraste os jogos para a ordem em que você jogou, dentro de cada mês. O calendário segue a mesma ordem.\n- As datas já vêm com o ano atual. As setinhas mudam para 2025, 2024 e assim por diante.\n- No Backlog, clicar de novo no mesmo jogo fecha o registro do lado.",
- "arquivo": "players-vault-1.48.0.pv",
- "tamanho": 1881993,
- "sha256": "33c62532b48a07cab3da9b54084b8a767aaa515c752729b4ce734f3f1524f768",
+ "notas": "- Ao trocar de aba, a busca lá em cima começa vazia.",
+ "arquivo": "players-vault-1.48.1.pv",
+ "tamanho": 1882025,
+ "sha256": "0e35acf70c449f757a89d821529325e42182d2f8eb0f64ec38db8e37c53dc846",
  "electron": "45.8.2"
 }
