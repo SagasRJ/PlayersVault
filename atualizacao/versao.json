@@ -1,9 +1,9 @@
 {
- "versao": "1.62.1",
+ "versao": "1.63.0",
  "data": "2026-12-26",
- "notas": "- Finais pelas conquistas: o app agora também usa uma lista aberta da comunidade que diz qual conquista encerra a história. Ela vale para todas as lojas e consoles, comparando o nome da conquista, e cresce sozinha.\n- Em Montar pelas conquistas, nos jogos sem final reconhecido, as conquistas mais prováveis vêm primeiro. Nas da Steam aparece quantos jogadores ganharam cada uma.\n- As conquistas são relidas uma vez depois desta atualização, com o app aberto. Pode levar alguns minutos.\n- Expansões de história agora contam à parte, dentro do jogo. Dá para anotar, filtrar e ver nos números, no calendário e no diário sem misturar com os jogos zerados.\n- O app reconhece muito mais finais pelas conquistas, como Forza Horizon 6, LEGO Marvel Super Heroes, Gears of War: Reloaded, Power Rangers e Sonic X Shadow Generations.\n- Nos jogos em que nenhuma conquista fala do final, você escolhe qual foi, em Montar pelas conquistas.\n- Última sessão também para Battle.net, Ubisoft, Amazon e itch.io. Nas outras, vale a conquista mais recente quando a loja não informa.\n- Calendário: quantos você terminou no ano aparece ao lado dele. Jogo terminado não aparece mais como \"Comecei\" nem \"Estava jogando\".\n- Medalhas do backlog: o número agora é o mesmo que aparece ao clicar.\n- Versão nova: o aviso abre sozinho quando você abre o app.\n- Janelas: o ✕ foi para a direita, sem cobrir o texto, e dá para mudar o tamanho puxando as bordas.",
- "arquivo": "players-vault-1.62.1.pv",
- "tamanho": 2549747,
- "sha256": "4d39e85df00043839dbc9722fefe1fb1c4fcff24447178c096f334bf93aef5d0",
+ "notas": "- RetroAchievements: quem joga em emulador pode conectar a conta e trazer os jogos antigos que já zerou, com o console e a data. Fica em Montar pelas conquistas e também em Adicionar jogo, com Retrô marcado.\n- Finais pelas conquistas: a lista do app cresceu de 12 para mais de 70 jogos, e agora também reconhece expansões, como Burning Shores, The Frozen Wilds e Valhalla. Vale para todas as lojas e consoles.\n- Em Montar pelas conquistas, saíram da lista \"Não achei o final destes\" os jogos que têm uma conquista de final que você ainda não ganhou.\n- As conquistas são relidas uma vez depois desta atualização, com o app aberto. Pode levar alguns minutos.",
+ "arquivo": "players-vault-1.63.0.pv",
+ "tamanho": 2557477,
+ "sha256": "b42928e6068b51e811374b665719664482b136125c5cb2e141c2fb32f9cec292",
  "electron": "45.8.2"
 }
