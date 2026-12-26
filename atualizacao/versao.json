@@ -1,9 +1,9 @@
 {
- "versao": "1.48.1",
+ "versao": "1.49.0",
  "data": "2026-12-25",
- "notas": "- Ao trocar de aba, a busca lá em cima começa vazia.",
- "arquivo": "players-vault-1.48.1.pv",
- "tamanho": 1882025,
- "sha256": "0e35acf70c449f757a89d821529325e42182d2f8eb0f64ec38db8e37c53dc846",
+ "notas": "- Backlog, Números: quanto tempo você jogou, por ano, por mês e por plataforma, com tabela, médias e os jogos que mais tomaram seu tempo. Some tudo que catalogou ou só os zerados.\n- O Diário e o Calendário mostram as horas de cada mês.",
+ "arquivo": "players-vault-1.49.0.pv",
+ "tamanho": 1884909,
+ "sha256": "64647b917ef7c0eb275a8220ad4827599e9b825dc4eaf77e562915d471565b16",
  "electron": "45.8.2"
 }
