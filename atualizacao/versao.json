@@ -1,9 +1,9 @@
 {
- "versao": "1.59.0",
+ "versao": "1.60.0",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: agora lê também a Epic e a GOG, com o login que você já fez.\n- A PlayStation aparece como \"PlayStation e PS Plus (Essential, Extra e Deluxe)\": sempre leu tudo o que tem troféu, inclusive assinatura e disco.\n- Nintendo: é só entrar e clicar no botão vermelho. O navegador pergunta se pode abrir o Player's Vault, você aceita e pronto.\n- Epic, Amazon e PlayStation: o login mostra logo no começo a opção \"Entrar sem copiar nada\".",
- "arquivo": "players-vault-1.59.0.pv",
- "tamanho": 1945100,
- "sha256": "b2f676efe622120723d50563a31470b3d122f45fb7993e00ca0895aac6804740",
+ "notas": "- Backlog: busca de jogos retrô. Marque \"Retrô\" ao adicionar um jogo de fora da biblioteca e procure entre mais de 57 mil jogos antigos, do Atari ao PlayStation 2. Dá para filtrar por geração.\n- \"Onde joguei\" mostra só os aparelhos em que aquele jogo saiu, e a capa acompanha o aparelho escolhido.\n- PlayStation: a janela de login não fica mais parada se a Sony abrir a página inicial depois da senha.",
+ "arquivo": "players-vault-1.60.0.pv",
+ "tamanho": 2514180,
+ "sha256": "18d2f124190a8a4a11c6c5e3abd47fde10a1be27f0ff09bc07b62ad18eda5131",
  "electron": "45.8.2"
 }
