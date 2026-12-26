@@ -1,9 +1,9 @@
 {
- "versao": "1.58.0",
+ "versao": "1.58.1",
  "data": "2026-12-26",
- "notas": "- Nintendo: agora o login é pelo seu navegador, com passo a passo. Vale por cerca de 2 anos e traz também as horas jogadas, inclusive dos cartuchos.\n- Entrar numa loja ficou bem mais rápido: a tela de login abre na hora, e o app mostra o que está fazendo.\n- Xbox: quando a loja está desligada, o app explica o motivo e leva você direto para Plataformas.\n- A Legacy Games saiu do app.",
- "arquivo": "players-vault-1.58.0.pv",
- "tamanho": 1939546,
- "sha256": "6ac2e979ea38728a968bd1c1c2fc8b62c6d8d384f144693cf5246b2f1a6eb689",
+ "notas": "- Nintendo: agora é só entrar e clicar no botão vermelho. O navegador pergunta se pode abrir o Player's Vault, você aceita e pronto. Copiar o link ficou só de reserva.\n- Epic, Amazon e PlayStation: o login mostra logo no começo a opção \"Entrar sem copiar nada\".",
+ "arquivo": "players-vault-1.58.1.pv",
+ "tamanho": 1940663,
+ "sha256": "833932138e25453b64ddc692620635ca84dee1bc4dc43f93c301a971815f6907",
  "electron": "45.8.2"
 }
