@@ -1,9 +1,9 @@
 {
- "versao": "1.65.2",
+ "versao": "1.65.3",
  "data": "2026-12-26",
- "notas": "- Backlog: Diário, Fila, Jogando, Números e Calendário ganharam ícones.",
- "arquivo": "players-vault-1.65.2.pv",
- "tamanho": 2592611,
- "sha256": "08223797ef80e6f9c5ce7ab7ece06b0be606a868d4591cf8c2bb4d26d4dbc440",
+ "notas": "- Cada jogo do backlog mostra as expansões de história que ele tem, como botões: é só clicar para registrar. Antes, era preciso saber o nome.\n- Dragon's Dogma 2: Dark Arisen, Cyberpunk 2077: Phantom Liberty, Mafia: Man of Honor e Indiana Jones: The Order of Giants passam a ser reconhecidas pelas conquistas.\n- A lista de expansões não mistura mais roupas, trilhas sonoras e itens avulsos.",
+ "arquivo": "players-vault-1.65.3.pv",
+ "tamanho": 2595773,
+ "sha256": "7f8613c9ac94c1b4cea39d1141cc3b55ab2810ddafd3afc866e8bdcbc6c3658c",
  "electron": "45.8.2"
 }
