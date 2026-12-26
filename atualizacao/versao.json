@@ -1,9 +1,9 @@
 {
- "versao": "1.44.0",
+ "versao": "1.45.0",
  "data": "2026-12-25",
- "notas": "- Backlog: arraste Fila, Jogando, Diário e Números para a ordem que quiser. A primeira é a que abre. As abas de Configurações também mudam de lugar.\n- Botão \"Alterar detalhes\" no Diário e em Jogando, para mudar datas, nota, estado e review quando quiser.\n- Botão direito em qualquer jogo: \"Alterar datas, nota e review…\".\n- Ao fechar, o programa não fica mais rodando escondido.",
- "arquivo": "players-vault-1.44.0.pv",
- "tamanho": 1842329,
- "sha256": "ab38e5823634e84e102e00f03e678ad5ca9e42cdc44b5648a37ba1a14928e3e5",
+ "notas": "- Configurações: aba nova \"Plataformas\", com os aparelhos que você tem e o nome do perfil da Rockstar. Eles saíram da aba Geral.",
+ "arquivo": "players-vault-1.45.0.pv",
+ "tamanho": 1842165,
+ "sha256": "585873f4e81beda556ee0bc64b57468e2676d25a8571ef74eefe2ba39975de22",
  "electron": "45.8.2"
 }
