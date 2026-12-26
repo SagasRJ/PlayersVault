@@ -1,9 +1,9 @@
 {
- "versao": "1.41.0",
+ "versao": "1.42.0",
  "data": "2026-12-25",
- "notas": "- Assinaturas: reconhece bem mais jogos que você já tem, mesmo com o nome um pouco diferente em cada loja.\n- Assinaturas: avisa quando você tem outra versão do jogo, como o original de um Remastered.",
- "arquivo": "players-vault-1.41.0.pv",
- "tamanho": 1838325,
- "sha256": "18aea2606f8aa0f9849c44e01c147aea9eaca1076e0f4e3002c5cbf433ffcd66",
+ "notas": "- Assinaturas: \"Procurar o menor preço\" abre o jogo no Quick Save. Quem não tem o Quick Save pode baixar e instalar por ali mesmo, assim que o instalador dele for publicado.",
+ "arquivo": "players-vault-1.42.0.pv",
+ "tamanho": 1840485,
+ "sha256": "a579a24f6b6862ee6312517f4c0ca79c7507df76ddde9819bac7498e1f9e28b7",
  "electron": "45.8.2"
 }
