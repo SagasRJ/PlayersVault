@@ -1,9 +1,9 @@
 {
- "versao": "1.65.0",
+ "versao": "1.65.1",
  "data": "2026-12-26",
- "notas": "- Registro do jogo com visual novo: datas em um campo só, conquista final no mesmo quadro, e tudo com a cor do layout que você usa.\n- Revisão nos 16 layouts: caixinhas marcadas, botões e campos seguem a paleta de cada um. Antes, as caixinhas eram azuis em todos.\n- Locadora e Fliperama: a aba aberta em Configurações agora aparece, e links e listas perderam as molduras pesadas.\n- Lojas: o texto da Steam não fica mais espremido.\n- Dá para trocar a conquista final também quando foi o app que a reconheceu.\n- Dá para mover o aplicativo pela tela mesmo com uma janela interna aberta.",
- "arquivo": "players-vault-1.65.0.pv",
- "tamanho": 2591128,
- "sha256": "c63b50004d4a5b2ee09bc596950d28c579dd6c43c19747206b7c5ad6743fceda",
+ "notas": "- Biblioteca, Assinaturas e Estatísticas revisadas nos 16 layouts: filtros marcados, botões e campos seguem a cor de cada um.\n- Estatísticas: barras claras ganharam contorno, e os quadros do topo não deixam mais um sozinho na linha de baixo.\n- Locadora e Fliperama: o título \"Filtros\" não aparece mais cortado.\n- Revista: os números das plataformas não ficam mais colados.\n- Assinaturas: \"Você tem\" ficou mais fácil de ler em fundos coloridos.",
+ "arquivo": "players-vault-1.65.1.pv",
+ "tamanho": 2591776,
+ "sha256": "f2cdf13be2e25a749e55e5c7fdea3e4bbcc28f09259adf246b4432adf9f4c722",
  "electron": "45.8.2"
 }
