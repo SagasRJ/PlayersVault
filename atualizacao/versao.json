@@ -1,9 +1,9 @@
 {
- "versao": "1.63.0",
+ "versao": "1.63.1",
  "data": "2026-12-26",
- "notas": "- RetroAchievements: quem joga em emulador pode conectar a conta e trazer os jogos antigos que já zerou, com o console e a data. Fica em Montar pelas conquistas e também em Adicionar jogo, com Retrô marcado.\n- Finais pelas conquistas: a lista do app cresceu de 12 para mais de 70 jogos, e agora também reconhece expansões, como Burning Shores, The Frozen Wilds e Valhalla. Vale para todas as lojas e consoles.\n- Em Montar pelas conquistas, saíram da lista \"Não achei o final destes\" os jogos que têm uma conquista de final que você ainda não ganhou.\n- As conquistas são relidas uma vez depois desta atualização, com o app aberto. Pode levar alguns minutos.",
- "arquivo": "players-vault-1.63.0.pv",
- "tamanho": 2557477,
- "sha256": "b42928e6068b51e811374b665719664482b136125c5cb2e141c2fb32f9cec292",
+ "notas": "- A leitura das conquistas agora mostra em que ponto está, no canto de baixo da tela, e avisa quando termina.\n- A leitura completa só se repete quando uma atualização precisa. No dia a dia, o app confere uma vez por dia e só lê o que mudou.\n- Família Steam: os jogos emprestados pela família que você jogou neste PC também entram nas conquistas, sem contar como comprados.\n- Black Myth: Wukong entrou na lista de finais reconhecidos.\n- RetroAchievements: quem joga em emulador pode conectar a conta e trazer os jogos antigos que já zerou.",
+ "arquivo": "players-vault-1.63.1.pv",
+ "tamanho": 2560326,
+ "sha256": "b0fc4cea633a56e2c98210ca7257fb2ec82e0b9a31d58cac4025d02acc6e455c",
  "electron": "45.8.2"
 }
