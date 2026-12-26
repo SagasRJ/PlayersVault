@@ -1,9 +1,9 @@
 {
- "versao": "1.55.2",
+ "versao": "1.55.3",
  "data": "2026-12-26",
- "notas": "- Ubisoft: corrigido o aviso de \"login venceu\" logo depois de entrar. Se o login for antigo mesmo, a janela já abre para entrar de novo.\n- Configurações, Lojas: cada loja agora diz se o login abre no seu navegador ou numa janela do app.",
- "arquivo": "players-vault-1.55.2.pv",
- "tamanho": 1928811,
- "sha256": "8846fd309f0e50903d396b331315e84a050a59ffe8b50f732fd7fb9dbdafe89c",
+ "notas": "- itch.io: o login agora é pelo seu navegador, com uma chave da própria conta. A janela do app ficava presa no \"confirme que é humano\".\n- itch.io: livros, músicas e recursos ficam de fora da lista de jogos.",
+ "arquivo": "players-vault-1.55.3.pv",
+ "tamanho": 1930434,
+ "sha256": "898facbdb8608c0344ee1fa22014c4c2151773b31e67e2eab6ff8fb6703ab7df",
  "electron": "45.8.2"
 }
