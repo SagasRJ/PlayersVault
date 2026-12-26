@@ -1,9 +1,9 @@
 {
- "versao": "1.70.5",
+ "versao": "1.71.0",
  "data": "2026-12-26",
- "notas": "- Corrigido: o Diário parava nos primeiros 60 jogos e não havia como ver os mais antigos. Agora vai até o fim, sozinho, em Capas, Lista e Detalhes.",
- "arquivo": "players-vault-1.70.5.pv",
- "tamanho": 2633928,
- "sha256": "ed24c41f1d90c0b580e3e353630878453c93c368ef551c47ee8772a7701eb59c",
+ "notas": "- Calendário: \"Comecei\" agora mostra os jogos em aberto, pela data de começo. Zerou ou abandonou, o jogo sai dali.\n- Jogo sem data de começo recebe sozinho a da primeira conquista, marcada como estimativa. A data que você escreveu nunca é trocada sozinha.\n- Calendário: \"Estava jogando\" virou \"Estou jogando\".",
+ "arquivo": "players-vault-1.71.0.pv",
+ "tamanho": 2634355,
+ "sha256": "bc4b5cd2da260f493806fd6e64b1da0fb7c57ebd8ea0bc41bca947400f01d2ff",
  "electron": "45.8.2"
 }
