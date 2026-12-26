@@ -1,9 +1,9 @@
 {
- "versao": "1.70.1",
+ "versao": "1.70.2",
  "data": "2026-12-26",
- "notas": "- Montar pelas conquistas: quando falta a conquista do final, o app agora diz o nome dela e que a loja não a registrou para você.\n- Zerou mesmo assim? Clique em \"Zerei\". Dá para usar a data da sua última conquista naquele jogo.\n- Dragon's Dogma: Dark Arisen: corrigida a conquista que marca o fim, que é \"Mercy\" ou \"Closure\".",
- "arquivo": "players-vault-1.70.1.pv",
- "tamanho": 2632320,
- "sha256": "0ee88d32b4fff18c9b4fc6582a3fcd96b32d7e02b967e2fbb41564caf7db0dbd",
+ "notas": "- Colar uma lista: os jogos que não estão na biblioteca já aparecem com capa na conferência, e a capa vai junto para o backlog.\n- Nome com letra trocada ou a mais agora é reconhecido. O app mostra o que você escreveu, para conferir.\n- Ficou escrito o que acontece com o que você já registrou: \"Já estão certos\" não muda, e data diferente só troca se estiver marcada.",
+ "arquivo": "players-vault-1.70.2.pv",
+ "tamanho": 2633521,
+ "sha256": "89c881074b2b7bf486ba6dc35d029cdd4786a8e70072966961801de2eef1f4ed",
  "electron": "45.8.2"
 }
