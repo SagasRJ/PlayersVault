@@ -1,9 +1,9 @@
 {
- "versao": "1.63.3",
+ "versao": "1.63.4",
  "data": "2026-12-26",
- "notas": "- Mais finais reconhecidos nas conquistas: 007 First Light, Absolum, Sifu, Marvel's Midnight Suns, Gotham Knights, Miles Morales, Marvel's Avengers, Dragon Ball FighterZ, Indiana Jones e o Grande Círculo, High On Life 2, Hellblade II, Ninja Gaiden 4 e Space Marine.\n- Finais novos aparecem em Montar pelas conquistas assim que o app atualiza, sem precisar ler as contas de novo.",
- "arquivo": "players-vault-1.63.3.pv",
- "tamanho": 2561128,
- "sha256": "c53acba007460de04df5010a8653740ade4a27003e594f860d571659cd6d56d9",
+ "notas": "- GOG: quando a lista de jogos do seu perfil está fechada, o app avisa e mostra o que mudar para trazer as horas jogadas e ler mais rápido. Dá para conferir na hora se deu certo.\n- Mais finais reconhecidos nas conquistas: 007 First Light, Absolum, Sifu, Marvel's Midnight Suns, Gotham Knights, Miles Morales, Marvel's Avengers, Dragon Ball FighterZ, Indiana Jones e o Grande Círculo, High On Life 2, Hellblade II, Ninja Gaiden 4 e Space Marine.",
+ "arquivo": "players-vault-1.63.4.pv",
+ "tamanho": 2563789,
+ "sha256": "280c4377a3b78b56a87c01944fbb5b19869fa75f65f691bba05d4bd35b4937f3",
  "electron": "45.8.2"
 }
