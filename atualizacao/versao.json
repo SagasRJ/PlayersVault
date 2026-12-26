@@ -1,9 +1,9 @@
 {
- "versao": "1.49.0",
+ "versao": "1.50.0",
  "data": "2026-12-25",
- "notas": "- Backlog, Números: quanto tempo você jogou, por ano, por mês e por plataforma, com tabela, médias e os jogos que mais tomaram seu tempo. Some tudo que catalogou ou só os zerados.\n- O Diário e o Calendário mostram as horas de cada mês.",
- "arquivo": "players-vault-1.49.0.pv",
- "tamanho": 1884909,
- "sha256": "64647b917ef7c0eb275a8220ad4827599e9b825dc4eaf77e562915d471565b16",
+ "notas": "- Assinaturas: botão direito em qualquer jogo para dizer que zerou, jogou ou pretende jogar, dar nota, pôr datas e review, favoritar ou ocultar. Vai direto para o Backlog.\n- Os três pontos na capa abrem o mesmo menu. O estado, a nota e os favoritos aparecem no cartão.",
+ "arquivo": "players-vault-1.50.0.pv",
+ "tamanho": 1887490,
+ "sha256": "bb4b4fdf2eeb1426cf268f5a02d89a2f7b5bd6152533f01c24e52e0ea9fdbd33",
  "electron": "45.8.2"
 }
