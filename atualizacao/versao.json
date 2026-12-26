@@ -1,9 +1,9 @@
 {
- "versao": "1.67.2",
+ "versao": "1.68.0",
  "data": "2026-12-26",
- "notas": "- Colar uma lista: botão \"Colar o que copiei\". O Ctrl+V e o botão direito (Colar) também funcionam, aqui e nos outros campos do app.\n- Colar uma lista: dá para abrir direto um arquivo de texto.\n- Colar uma lista: a caixa começa vazia. Os exemplos saíram de dentro dela, e cada um agora tem uma explicação ao lado.",
- "arquivo": "players-vault-1.67.2.pv",
- "tamanho": 2615628,
- "sha256": "bcbb59c8752c22dc281328c98385c99b257cf975d413d2e802f5696b0819a090",
+ "notas": "- Data em que comecei: o app preenche sozinho com o dia da primeira conquista. Em Backlog, Montar pelas conquistas, clique em \"Preencher\". Data que você já anotou não muda.\n- Ao abrir, o app relê as conquistas uma vez para achar essas datas. Pode levar alguns minutos.\n- Números: \"Do começo ao fim\" agora mostra o valor do meio, para um jogo parado por anos não distorcer a conta.",
+ "arquivo": "players-vault-1.68.0.pv",
+ "tamanho": 2617064,
+ "sha256": "4e73a566a1a968ea0bf8ff5a8a56fb543341a42521b49c098a92459fb74e4396",
  "electron": "45.8.2"
 }
