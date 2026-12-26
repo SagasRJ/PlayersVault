@@ -1,9 +1,9 @@
 {
- "versao": "1.61.0",
+ "versao": "1.61.1",
  "data": "2026-12-26",
- "notas": "- Conquistas em cada jogo: a porcentagem, com medalha de bronze, prata, ouro ou platina, na biblioteca e no backlog. Na PlayStation aparecem os troféus, no Xbox o G e na Epic o XP.\n- Filtro por medalha na biblioteca e no backlog, e a ordem \"Mais conquistas feitas\".\n- Montar pelas conquistas: agora lê também a EA e a Ubisoft.",
- "arquivo": "players-vault-1.61.0.pv",
- "tamanho": 2521562,
- "sha256": "781a20d7754722f413ecf892f0ecd81f18dad823b87aacfef047e33d3b9f9bd2",
+ "notas": "- Toda janela que abre tem um ✕ no canto de cima, que continua à vista quando você rola a página.\n- Clicar de novo na engrenagem fecha as Configurações.",
+ "arquivo": "players-vault-1.61.1.pv",
+ "tamanho": 2522278,
+ "sha256": "981792e733c4a9c0a6db0121d3a824cb2153b36bcb53d8296243dbade38c8ffa",
  "electron": "45.8.2"
 }
