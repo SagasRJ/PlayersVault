@@ -1,9 +1,9 @@
 {
- "versao": "1.58.1",
+ "versao": "1.59.0",
  "data": "2026-12-26",
- "notas": "- Nintendo: agora é só entrar e clicar no botão vermelho. O navegador pergunta se pode abrir o Player's Vault, você aceita e pronto. Copiar o link ficou só de reserva.\n- Epic, Amazon e PlayStation: o login mostra logo no começo a opção \"Entrar sem copiar nada\".",
- "arquivo": "players-vault-1.58.1.pv",
- "tamanho": 1940663,
- "sha256": "833932138e25453b64ddc692620635ca84dee1bc4dc43f93c301a971815f6907",
+ "notas": "- Montar pelas conquistas: agora lê também a Epic e a GOG, com o login que você já fez.\n- A PlayStation aparece como \"PlayStation e PS Plus (Essential, Extra e Deluxe)\": sempre leu tudo o que tem troféu, inclusive assinatura e disco.\n- Nintendo: é só entrar e clicar no botão vermelho. O navegador pergunta se pode abrir o Player's Vault, você aceita e pronto.\n- Epic, Amazon e PlayStation: o login mostra logo no começo a opção \"Entrar sem copiar nada\".",
+ "arquivo": "players-vault-1.59.0.pv",
+ "tamanho": 1945100,
+ "sha256": "b2f676efe622120723d50563a31470b3d122f45fb7993e00ca0895aac6804740",
  "electron": "45.8.2"
 }
