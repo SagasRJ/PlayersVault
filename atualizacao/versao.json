@@ -1,9 +1,9 @@
 {
- "versao": "1.70.0",
+ "versao": "1.70.1",
  "data": "2026-12-26",
- "notas": "- Compartilhar o backlog: em Backlog, Compartilhar, ligue a chave para ganhar uma página na internet. Só vê quem tiver o endereço. Vem desligado.\n- Você escolhe o nome, o endereço e o que aparece: fila, abandonados, horas e reviews. Logins, e-mail e o resto da biblioteca nunca vão.\n- A página se atualiza sozinha com o app aberto. Ao desligar, ela sai do ar e os dados são apagados do site.",
- "arquivo": "players-vault-1.70.0.pv",
- "tamanho": 2631712,
- "sha256": "8fec28d1685ad64c5e1d9935bd0f72e03dc10935fa607fa77388fe97366d2b85",
+ "notas": "- Montar pelas conquistas: quando falta a conquista do final, o app agora diz o nome dela e que a loja não a registrou para você.\n- Zerou mesmo assim? Clique em \"Zerei\". Dá para usar a data da sua última conquista naquele jogo.\n- Dragon's Dogma: Dark Arisen: corrigida a conquista que marca o fim, que é \"Mercy\" ou \"Closure\".",
+ "arquivo": "players-vault-1.70.1.pv",
+ "tamanho": 2632320,
+ "sha256": "0ee88d32b4fff18c9b4fc6582a3fcd96b32d7e02b967e2fbb41564caf7db0dbd",
  "electron": "45.8.2"
 }
