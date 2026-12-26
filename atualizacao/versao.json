@@ -1,9 +1,9 @@
 {
- "versao": "1.45.0",
+ "versao": "1.46.0",
  "data": "2026-12-25",
- "notas": "- Configurações: aba nova \"Plataformas\", com os aparelhos que você tem e o nome do perfil da Rockstar. Eles saíram da aba Geral.",
- "arquivo": "players-vault-1.45.0.pv",
- "tamanho": 1842165,
- "sha256": "585873f4e81beda556ee0bc64b57468e2676d25a8571ef74eefe2ba39975de22",
+ "notas": "- Backlog: adicione qualquer jogo de fora da sua biblioteca, como os que você jogou por assinatura e já saíram. Ele não conta como jogo seu.\n- Horas e última sessão da PlayStation e do Xbox, também nos jogos de assinatura.\n- Diário em cartões ou em lista. Com Ctrl ou Shift, selecione vários e mude mês, ano, estado e plataforma de uma vez.\n- Plataformas no Backlog, \"Onde joguei\" em cada jogo e gráfico de onde você mais jogou.\n- A busca do topo funciona dentro das Estatísticas e do Backlog. As Estatísticas ganharam filtros.\n- Um jogo que sai da biblioteca não perde mais as suas datas, nota e review.\n- \"Procurar o menor preço\" reconhece o Quick Save que você já tem.",
+ "arquivo": "players-vault-1.46.0.pv",
+ "tamanho": 1868624,
+ "sha256": "0060364316abc0ae419af06ef0d35d542d5f6118784314e39823be4057669950",
  "electron": "45.8.2"
 }
