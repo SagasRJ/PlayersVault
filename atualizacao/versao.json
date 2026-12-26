@@ -1,9 +1,9 @@
 {
- "versao": "1.39.0",
+ "versao": "1.40.0",
  "data": "2026-12-25",
- "notas": "- Página do jogo: tempo para zerar, com história, extras e 100%. Dados do IGDB.com, atualizados toda semana.\n- Quando o jogo não tem esse tempo, continua a estimativa pelas horas de quem jogou na Steam.",
- "arquivo": "players-vault-1.39.0.pv",
- "tamanho": 1835455,
- "sha256": "0eaa980ca0beb5738edeca6b656da318f5b35814fcc5d4f87cafd16d1a9af1c7",
+ "notas": "- Assinaturas: \"Ver na loja\" abre um menu ao lado para escolher a loja, com a opção de procurar o menor preço no Quick Save.\n- O destaque do botão e do menu segue a cor da paleta.\n- Assinaturas: reconhece melhor outras edições de jogos que você já tem, como Hollow Knight Voidheart Edition.",
+ "arquivo": "players-vault-1.40.0.pv",
+ "tamanho": 1837230,
+ "sha256": "73ca24eab37c48755623c5a7b008186ebc777689f9bc1903da2c702d650638de",
  "electron": "45.8.2"
 }
