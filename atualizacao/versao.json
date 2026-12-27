@@ -1,9 +1,9 @@
 {
- "versao": "1.76.1",
+ "versao": "1.77.0",
  "data": "2026-12-27",
- "notas": "- Expansões: as barrinhas coloridas mostram só as plataformas em que você tem a expansão. Antes, eram as do jogo.\n- Expansões: compras da Microsoft aparecem só na loja em que o jogo está, PC ou Xbox.\n- Conquistas: quando você já escolheu a conquista final de um jogo, o app não sugere mais trocar a data por causa de outra.\n- Expansões: quem baixou a primeira lista recebe a corrigida ao abrir o app.",
- "arquivo": "players-vault-1.76.1.pv",
- "tamanho": 2605919,
- "sha256": "5fa717c81bba9242393ed203ea98dc37347852fb3d483370fcf5c155ca327ad6",
+ "notas": "- Ubisoft: agora o app lê a sua conta pela internet, sem precisar do Ubisoft Connect instalado. Entre em Configurações, Lojas.\n- Ubisoft: as horas aparecem nos jogos em que a Ubisoft guarda esse dado.",
+ "arquivo": "players-vault-1.77.0.pv",
+ "tamanho": 2612375,
+ "sha256": "53b03a339436ab94b9cfb5fab9c20e8b89bac77fa9bea3ed3461fc4814eb583a",
  "electron": "45.8.2"
 }
