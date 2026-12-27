@@ -1,9 +1,9 @@
 {
- "versao": "1.77.1",
+ "versao": "1.78.0",
  "data": "2026-12-27",
- "notas": "- Conferir: nova resposta \"Não tenho, mas joguei\", para jogo emprestado, jogado na casa de alguém ou em outra conta. Ele sai da biblioteca e fica no backlog.\n- PlayStation: quando o app já sabe de onde veio a versão de PS5 ou PS4 pela PS Plus, não pergunta mais sobre a outra.\n- Jogos repetidos: o app não sugere mais juntar uma coletânea com um jogo só da mesma série.\n- Jogos repetidos: nos que estão fora da biblioteca, dá para dizer ali mesmo como você jogou, como \"Tive em disco ou cartucho\".",
- "arquivo": "players-vault-1.77.1.pv",
- "tamanho": 2613761,
- "sha256": "afc97ea4dcea924044d1864f9ffc4579057306fb85ef69039e4e43427958d838",
+ "notas": "- Ubisoft: o app não conclui mais que um jogo é seu quando ele pode ter vindo do Ubisoft+, que também vem no Game Pass. Esses jogos vão para Conferir, e lá dá para responder todos de uma vez.\n- Ubisoft: se você comprou o jogo na Steam ou na Epic, o app reconhece e não pergunta.\n- Ubisoft: quando a assinatura acaba e os jogos somem da sua conta, os do Ubisoft+ saem da biblioteca, e o que você anotou neles continua no backlog. Se o app não souber de onde veio, pergunta.",
+ "arquivo": "players-vault-1.78.0.pv",
+ "tamanho": 2616304,
+ "sha256": "568a60a5d8c858a2d4ab05b5f95659bf15b96bfaf5a87170c8705ce67ab892d3",
  "electron": "45.8.2"
 }
