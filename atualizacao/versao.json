@@ -1,9 +1,9 @@
 {
- "versao": "1.75.0",
+ "versao": "1.76.0",
  "data": "2026-12-27",
- "notas": "- Expansões: clicar em qualquer parte da linha abre só a expansão, com a data, a nota e o estado dela. A capa é a da própria expansão; se ela não tiver uma, aparece a do jogo.\n- Busca: siglas e números funcionam para qualquer jogo. \"GTA 5\" acha Grand Theft Auto V, e \"FF16\" acha Final Fantasy XVI. O que tem o texto digitado continua vindo primeiro.\n- Compartilhar: corrigida a causa de capas aparecerem em preto na página. O app confere se cada imagem abre antes de enviar e, se não abrir, procura em outra loja.\n- Backlog: \"Jogado\" saiu das opções de estado. Quem já tinha marcado não perde nada.",
- "arquivo": "players-vault-1.75.0.pv",
- "tamanho": 2584909,
- "sha256": "8169ca93a2936c8b110ff18b0ee7c40d41eaba7d2a4056d4716dfb48c4e89301",
+ "notas": "- Velocidade: trocar de aba ficou bem mais rápido, e a janela não trava mais quando volta depois de um tempo minimizada.\n- Horas: as da Steam agora vêm da sua conta, mesmo sem a Steam instalada, e valem também para o jogo que abre pela Ubisoft, Battle.net, Rockstar ou EA.\n- Expansões na biblioteca: ficam logo abaixo do jogo, com capa e página próprias, e você as acha buscando pelo nome delas.\n- Expansões: agora dá para escrever review.\n- Expansões: o app mostra quais são suas, compradas em qualquer loja, e quais você jogou, pelas conquistas. Quando a loja não informa, ele diz que não sabe, e você pode marcar.\n- Expansões: a lista de cada jogo também vem do IGDB, então elas não somem quando a loja muda o que vende.\n- Expansões: o painel mostra com qual conquista você zerou, e dá para trocar, como nos jogos. \"Usar a data dela\" põe o dia em que você a ganhou.\n- Compartilhar: as capas que faltam são procuradas várias ao mesmo tempo, e a página se atualiza mais rápido enquanto isso.\n- Capas: o app reconhece o mesmo jogo quando a loja troca as partes do nome de lugar, como em \"Senua's Saga: Hellblade II\" e \"Hellblade II: Senua's Saga\".",
+ "arquivo": "players-vault-1.76.0.pv",
+ "tamanho": 2605558,
+ "sha256": "aeec0d673ffb82540562a20a16e7f40a9eea9bc0194643c209fc59876c8c2e3a",
  "electron": "45.8.2"
 }
