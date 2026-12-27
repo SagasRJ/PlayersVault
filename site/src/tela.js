@@ -1,5 +1,6 @@
 import CLIENTE from './cliente.txt'
 import COMUM from './comum.txt'
+import BUSCA from './busca.txt'
 import CSS from './pagina.txt'
 import { PADRAO, CORES, tema as confere } from './regras.js'
 // O desenho das páginas. Nada do que a pessoa escreveu vira HTML: os textos entram pelo JSON e são postos na tela como texto.
@@ -25,5 +26,5 @@ export const html = (nonce, slug, dados, em) => {
 <footer><div class="w"><p>Feito com o Player's Vault. As capas pertencem aos donos de cada jogo.</p><p><a href="/privacidade">Privacidade</a></p><button id="den">Denunciar esta página</button><p id="dr" role="status" hidden></p></div></footer>
 <dialog id="ficha" aria-label="Detalhes do jogo"></dialog>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Denunciar esta página</h2><label>O que há de errado?<textarea id="mot" maxlength="500"></textarea></label><div class="bts"><button id="nao">Cancelar</button><button id="sim" class="f">Enviar</button></div></dialog>
-<script nonce="${nonce}" type="application/json" id="dados" data-slug="${esc(slug)}" data-em="${+em}">${dados.replace(/</g, '\\u003c')}</script><script nonce="${nonce}">${CLIENTE.replace('__COMUM__', () => COMUM).replace(/<\//g, '<\\/')}</script></body></html>`
+<script nonce="${nonce}" type="application/json" id="dados" data-slug="${esc(slug)}" data-em="${+em}">${dados.replace(/</g, '\\u003c')}</script><script nonce="${nonce}">${CLIENTE.replace('__COMUM__', () => COMUM).replace('__BUSCA__', () => BUSCA).replace(/<\//g, '<\\/')}</script></body></html>`
 }

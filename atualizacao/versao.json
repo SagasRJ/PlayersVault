@@ -1,9 +1,9 @@
 {
- "versao": "1.74.1",
- "data": "2026-12-26",
- "notas": "- Capas: corrigidas as causas de jogos ficarem sem capa. O app agora entende nomes com \"Super Deluxe Edition\", com \"and\" no lugar de \"&\" e com o número da série que a loja acrescenta, e lê a capa que a própria IndieGala mostra.\n- Quem está sem capa é procurado de novo ao abrir o app, sem esperar.\n- Jogos repetidos: também encontra os que só mudam no número da série.",
- "arquivo": "players-vault-1.74.1.pv",
- "tamanho": 2641845,
- "sha256": "082171193d1cdb77e61e63d3945d2daeff4ae89075686a9b57e44ca8dc7ec648",
+ "versao": "1.75.0",
+ "data": "2026-12-27",
+ "notas": "- Expansões: clicar em qualquer parte da linha abre só a expansão, com a data, a nota e o estado dela. A capa é a da própria expansão; se ela não tiver uma, aparece a do jogo.\n- Busca: siglas e números funcionam para qualquer jogo. \"GTA 5\" acha Grand Theft Auto V, e \"FF16\" acha Final Fantasy XVI. O que tem o texto digitado continua vindo primeiro.\n- Compartilhar: corrigida a causa de capas aparecerem em preto na página. O app confere se cada imagem abre antes de enviar e, se não abrir, procura em outra loja.\n- Backlog: \"Jogado\" saiu das opções de estado. Quem já tinha marcado não perde nada.",
+ "arquivo": "players-vault-1.75.0.pv",
+ "tamanho": 2584909,
+ "sha256": "8169ca93a2936c8b110ff18b0ee7c40d41eaba7d2a4056d4716dfb48c4e89301",
  "electron": "45.8.2"
 }
