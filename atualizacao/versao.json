@@ -1,9 +1,9 @@
 {
- "versao": "1.77.0",
+ "versao": "1.77.1",
  "data": "2026-12-27",
- "notas": "- Ubisoft: agora o app lê a sua conta pela internet, sem precisar do Ubisoft Connect instalado. Entre em Configurações, Lojas.\n- Ubisoft: as horas aparecem nos jogos em que a Ubisoft guarda esse dado.",
- "arquivo": "players-vault-1.77.0.pv",
- "tamanho": 2612375,
- "sha256": "53b03a339436ab94b9cfb5fab9c20e8b89bac77fa9bea3ed3461fc4814eb583a",
+ "notas": "- Conferir: nova resposta \"Não tenho, mas joguei\", para jogo emprestado, jogado na casa de alguém ou em outra conta. Ele sai da biblioteca e fica no backlog.\n- PlayStation: quando o app já sabe de onde veio a versão de PS5 ou PS4 pela PS Plus, não pergunta mais sobre a outra.\n- Jogos repetidos: o app não sugere mais juntar uma coletânea com um jogo só da mesma série.\n- Jogos repetidos: nos que estão fora da biblioteca, dá para dizer ali mesmo como você jogou, como \"Tive em disco ou cartucho\".",
+ "arquivo": "players-vault-1.77.1.pv",
+ "tamanho": 2613761,
+ "sha256": "afc97ea4dcea924044d1864f9ffc4579057306fb85ef69039e4e43427958d838",
  "electron": "45.8.2"
 }
