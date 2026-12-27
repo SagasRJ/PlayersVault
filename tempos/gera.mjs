@@ -22,12 +22,15 @@ async function pede(rota, corpo) {
   pare('O IGDB não respondeu em ' + rota)
 }
 // ---------- Expansões de história de cada jogo. Se algo aqui falhar, a tabela antiga continua valendo.
-const LIXO = /soundtrack|\bost\b|art ?book|wallpaper|\bskins?\b|costumes?|outfits?|cosmetic|\bpacks?\b|bundle|\bpass\b|upgrade|deluxe|supporter|\bdemo\b|weapons?\b|armou?rs?\b|vehicles?\b|\bcars?\b|emotes?\b|currency|coins?\b|credits\b|\bbonus|pre-?order|early (?:access|unlock)|texture|voice|dedicated server|\bpatch\b|\bupdate\b|\bmaps?\b|\bsets?\b/i
+const LIXO = /soundtrack|\bost\b|art ?book|wallpaper|\bskins?\b|costumes?|outfits?|cosmetic|\bpacks?\b|bundle|\bpass\b|upgrade|deluxe|supporter|\bdemo\b|weapons?\b|armou?rs?\b|vehicles?\b|\bcars?\b|emotes?\b|currency|coins?\b|credits\b|\bbonus|pre-?order|early (?:access|unlock)|texture|voice|dedicated server|\bpatch\b|\bupdate\b|\bmaps?\b|\bsets?\b|\bnew quests?\b|\bside quests?\b/i
 const HIST = /\bnew stor(?:y|ies)|\bstory (?:campaign|missions?|arc|expansion|chapter|dlc)|\bcampaign\b|\bnew chapter|\bepisode|\bquests?\b|\bstory\b|\bprequel|\bsequel|\bepilogue|\bset (?:before|after)\b|\bplay as\b|\bmissions?\b/i
 const limpo = s => String(s || '').replace(/[|~\t\r\n]+/g, ' ').replace(/ +/g, ' ').trim()
 const lista = async (rota, campos, onde) => { const r = []; for (let u = 0; ;) { const l = await pede(rota, `fields ${campos}; where id > ${u}${onde}; sort id asc; limit 500;`); if (!l.length) return r; r.push(...l); u = l.at(-1).id } }
 // game_type: 1 = DLC, 2 = expansão. Uma DLC só entra quando o nome e o resumo falam de história.
 const ehExp = x => !!x.name && x.first_release_date > 0 && x.first_release_date * 1000 <= Date.now() && !LIXO.test(x.name) && (x.game_type === 2 || x.game_type === 1 && HIST.test(x.summary || ''))
+// "Dragon's Dogma II: Dark Arisen" do jogo "Dragon's Dogma 2": o número vem escrito de outro jeito. Troca pelo nome do jogo, para o app reconhecer.
+const ROM = ['', '', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi'], pal = t => String(t).split(/\s+/).map(w => { const p = w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), i = ROM.indexOf(p); return i > 1 ? String(i) : p })
+const acerta = (n, jogo) => { const w = n.split(/\s+/), a = pal(n).slice(0, pal(jogo).length), b = pal(jogo); return w.length > b.length && a.join(' ') === b.join(' ') && !n.startsWith(jogo) ? jogo + ': ' + w.slice(b.length).join(' ').replace(/^[\s:–—-]+/, '') : n }
 async function expansoes() {
   const l = (await lista('games', 'name,game_type,parent_game,first_release_date,summary,cover.image_id', ' & parent_game != null & game_type = (1,2)')).filter(ehExp), pais = [...new Set(l.map(x => x.parent_game))].sort((a, b) => a - b), J = new Map(), S = new Map()
   const steam = async ids => { for (let i = 0; i < ids.length; i += 500) { const g = '(' + ids.slice(i, i + 500).join(',') + ')'; for (let o = 0; ; o += 500) { const r = await pede('external_games', `fields game,uid; where game = ${g} & external_game_source = 1; sort id asc; limit 500; offset ${o};`); for (const x of r) if (/^\d+$/.test(x.uid || '')) S.set(x.game, [...new Set([...(S.get(x.game) || []), x.uid])]); if (r.length < 500) break } } }
@@ -35,7 +38,7 @@ async function expansoes() {
   await steam(pais); await steam(l.map(x => x.id)); const m = new Map(); for (const x of l) m.set(x.parent_game, [...(m.get(x.parent_game) || []), x]); const linhas = []
   for (const [id, xs] of m) { const g = J.get(id), k = g && g.name && chave(g.name); if (!k) continue; const ano = x => x.first_release_date ? new Date(x.first_release_date * 1000).getUTCFullYear() : ''
     const outros = [...new Set((g.alternative_names || []).map(a => chave(a.name || '')).filter(a => a.length > 3 && a !== k))].slice(0, 12)
-    linhas.push([k, ano(g), (S.get(id) || []).join(','), outros.join(','), xs.sort((a, b) => a.first_release_date - b.first_release_date).map(x => [limpo(x.name), ano(x), (x.cover && x.cover.image_id) || '', (S.get(x.id) || [])[0] || ''].join('~')).join('\t')].join('|')) }
+    linhas.push([k, ano(g), (S.get(id) || []).join(','), outros.join(','), xs.sort((a, b) => a.first_release_date - b.first_release_date).map(x => [acerta(limpo(x.name), limpo(g.name)), ano(x), (x.cover && x.cover.image_id) || '', (S.get(x.id) || [])[0] || ''].join('~')).join('\t')].join('|')) }
   linhas.sort(); if (linhas.length < 500) throw Error('só ' + linhas.length + ' jogos com expansão'); const texto = '# Expansões de história. Dados: IGDB.com\n# nome|ano|steam|outros nomes|expansões (nome~ano~imagem~steam)\n' + linhas.join('\n') + '\n'
   fs.writeFileSync('tempos/expansoes.txt', texto); console.log('Expansões:', l.length, 'em', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB')
 }
