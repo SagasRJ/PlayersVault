@@ -1,9 +1,9 @@
 {
- "versao": "1.79.0",
+ "versao": "1.80.0",
  "data": "2026-12-27",
- "notas": "- Ubisoft: o app olha também os seus pedidos na loja da Ubisoft, inclusive os de R$ 0. O que está lá e na sua conta é marcado como seu, mesmo que antes estivesse como Ubisoft+.\n- Os pedidos são só mais uma confirmação: jogo que não está neles não sai da biblioteca nem vira assinatura.\n- Jogo do Ubisoft+ ou do EA Play que também vem no Game Pass agora mostra as duas etiquetas, e aparece nos dois filtros.\n- Em \"Como joguei\", novas opções: EA Play Pro e Ubisoft+ Premium.",
- "arquivo": "players-vault-1.79.0.pv",
- "tamanho": 2619455,
- "sha256": "c84043e9863e7f6d0c6f621f6d4d6a6d017a165ffd2ba925b974352581096f11",
+ "notas": "- PlayStation: os testes de 2 horas do PS Plus Deluxe não contam mais como jogo. O app confere na loja da Sony se a assinatura libera o jogo inteiro ou só um teste.\n- Teste que já estava na biblioteca como se fosse da PS Plus sai na próxima busca. O que você mesmo respondeu não muda.\n- Demos e versões de teste, de qualquer loja, ficam de fora da biblioteca e da lista de jogados.\n- Correção: Avatar: Frontiers of Pandora e outros jogos com \"Avatar\" no nome não entravam na biblioteca.",
+ "arquivo": "players-vault-1.80.0.pv",
+ "tamanho": 2622619,
+ "sha256": "953a2e89aaaccc805a6b8fda64735b334d5e87be427e2c24dc2f2054281887c7",
  "electron": "45.8.2"
 }
