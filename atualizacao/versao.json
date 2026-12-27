@@ -1,9 +1,9 @@
 {
- "versao": "1.76.0",
+ "versao": "1.76.1",
  "data": "2026-12-27",
- "notas": "- Velocidade: trocar de aba ficou bem mais rápido, e a janela não trava mais quando volta depois de um tempo minimizada.\n- Horas: as da Steam agora vêm da sua conta, mesmo sem a Steam instalada, e valem também para o jogo que abre pela Ubisoft, Battle.net, Rockstar ou EA.\n- Expansões na biblioteca: ficam logo abaixo do jogo, com capa e página próprias, e você as acha buscando pelo nome delas.\n- Expansões: agora dá para escrever review.\n- Expansões: o app mostra quais são suas, compradas em qualquer loja, e quais você jogou, pelas conquistas. Quando a loja não informa, ele diz que não sabe, e você pode marcar.\n- Expansões: a lista de cada jogo também vem do IGDB, então elas não somem quando a loja muda o que vende.\n- Expansões: o painel mostra com qual conquista você zerou, e dá para trocar, como nos jogos. \"Usar a data dela\" põe o dia em que você a ganhou.\n- Compartilhar: as capas que faltam são procuradas várias ao mesmo tempo, e a página se atualiza mais rápido enquanto isso.\n- Capas: o app reconhece o mesmo jogo quando a loja troca as partes do nome de lugar, como em \"Senua's Saga: Hellblade II\" e \"Hellblade II: Senua's Saga\".",
- "arquivo": "players-vault-1.76.0.pv",
- "tamanho": 2605558,
- "sha256": "aeec0d673ffb82540562a20a16e7f40a9eea9bc0194643c209fc59876c8c2e3a",
+ "notas": "- Expansões: as barrinhas coloridas mostram só as plataformas em que você tem a expansão. Antes, eram as do jogo.\n- Expansões: compras da Microsoft aparecem só na loja em que o jogo está, PC ou Xbox.\n- Conquistas: quando você já escolheu a conquista final de um jogo, o app não sugere mais trocar a data por causa de outra.\n- Expansões: quem baixou a primeira lista recebe a corrigida ao abrir o app.",
+ "arquivo": "players-vault-1.76.1.pv",
+ "tamanho": 2605919,
+ "sha256": "5fa717c81bba9242393ed203ea98dc37347852fb3d483370fcf5c155ca327ad6",
  "electron": "45.8.2"
 }
