@@ -1,9 +1,9 @@
 {
- "versao": "1.85.1",
+ "versao": "1.85.2",
  "data": "2026-12-28",
- "notas": "- Fotos do jogo: ao clicar na seta, a foto anterior some na hora e aparece \"Carregando\" até a próxima chegar. A foto seguinte já é buscada antes, então a troca fica mais rápida.",
- "arquivo": "players-vault-1.85.1.pv",
- "tamanho": 2676635,
- "sha256": "a719ff15a282cd1480e5381ad89ac4a8acf5fc3f97f13979213893209d2a3946",
+ "notas": "- Corrigido: um jogo podia aparecer duas vezes na mesma loja quando a loja escrevia o nome com um sinal a mais, como \">observer_\" e \"Observer\". Agora fica uma linha só, e o que já estava dobrado é arrumado ao abrir o app.\n- Os botões da página do jogo (Site oficial, Trailer no YouTube, HowLongToBeat, IGDB, Metacritic e lojas) agora abrem direto a página daquele jogo, e não mais uma busca.\n- Se a página não existe, ou se o app não tem certeza de que é a do jogo certo, o botão não aparece.",
+ "arquivo": "players-vault-1.85.2.pv",
+ "tamanho": 2685606,
+ "sha256": "d173ac31c2772e0ebe0412338f5757712b1e00df4d85b3cf39e9175b22129a5b",
  "electron": "45.8.2"
 }
