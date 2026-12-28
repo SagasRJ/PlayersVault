@@ -1,9 +1,9 @@
 {
- "versao": "1.82.0",
- "data": "2026-12-27",
- "notas": "- Números e letras mais fáceis de ler: no Fliperama, o 5 parecia S, o 2 parecia Z e o 8 parecia B; no Medieval e no Cordel, o 0 parecia a letra \"o\".\n- Painel e Mesa de som ganharam a cena animada que revela a capa do jogo em destaque.\n- Menu lateral, Compacto e Blocos agora também têm um jogo em destaque no topo da biblioteca. Dá para esconder na setinha, como nos outros.",
- "arquivo": "players-vault-1.82.0.pv",
- "tamanho": 2656030,
- "sha256": "56285cb3d643b3e2991b4526cceca6468349aa0dbb3d59ec2105853f328295a4",
+ "versao": "1.83.0",
+ "data": "2026-12-28",
+ "notas": "- O desenho dos botões de cada layout agora vale no aplicativo inteiro: cabeçalho, painel de filtros, página do jogo, Backlog, Assinaturas, Configurações e todas as janelas.\n- O jogo sugerido no topo mostra a capa inteira, sem cortar o título, em todos os layouts. O layout Original também ganhou a sugestão.\n- Jogos da Ubisoft que apareciam sem botão de instalar ou jogar agora têm. Em qualquer loja, quando o app não sabe o número do jogo, o botão abre a loja em vez de sumir.",
+ "arquivo": "players-vault-1.83.0.pv",
+ "tamanho": 2669704,
+ "sha256": "c5ca271e9c41cf2233ba37fc36c9e2f29a92631bf25e1c7be72271fa554d6774",
  "electron": "45.8.2"
 }
