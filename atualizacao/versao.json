@@ -1,9 +1,9 @@
 {
- "versao": "1.80.1",
+ "versao": "1.81.0",
  "data": "2026-12-27",
- "notas": "- Ubisoft: jogo que está nos seus pedidos agora aparece como seu mesmo quando o Ubisoft Connect do PC diz que ele veio do Ubisoft+.\n- Ao buscar na Ubisoft, o app mostra quantos pedidos leu e quantos jogos confirmou, ou avisa se não conseguiu abrir a página.",
- "arquivo": "players-vault-1.80.1.pv",
- "tamanho": 2622742,
- "sha256": "d2030e2328164c1f7433af0cafb850020bc1e9b0e0ea048fa27745a6bd4f5cc7",
+ "notas": "- Botões e caixas de escolha com a cara de cada layout: fitas VHS na Locadora, ingressos no Cinema, letra capitular no Medieval, teclas antigas no Refúgio atômico e outros. As listas abertas também seguem o tema.\n- O destaque da biblioteca ganhou uma cena animada por layout, que revela a capa do jogo. \"Sugerir outro\" fecha a cena, troca o jogo e abre de novo. Quem pediu menos movimento no Windows vê a capa direto.\n- A Locadora anos 90 agora também tem destaque.\n- Ubisoft: o app passa a ler os seus pedidos na página da conta, que a loja antiga não abria para todo mundo. Se a Ubisoft pedir a senha de novo, a janela dela aparece uma vez.\n- Pedido reembolsado ou cancelado, passe e moeda de jogo não contam como prova de compra.\n- Correções: em algumas paletas o botão Conferir quase sumia, e no destaque aparecia um \"0\" solto quando o jogo não tinha horas nem notas.",
+ "arquivo": "players-vault-1.81.0.pv",
+ "tamanho": 2655234,
+ "sha256": "8c4c80c1e4969a296f291021d44c1ededf68f0d56290e955cfde58b00966d87e",
  "electron": "45.8.2"
 }
