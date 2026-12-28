@@ -1,9 +1,9 @@
 {
- "versao": "1.83.0",
+ "versao": "1.84.0",
  "data": "2026-12-28",
- "notas": "- O desenho dos botões de cada layout agora vale no aplicativo inteiro: cabeçalho, painel de filtros, página do jogo, Backlog, Assinaturas, Configurações e todas as janelas.\n- O jogo sugerido no topo mostra a capa inteira, sem cortar o título, em todos os layouts. O layout Original também ganhou a sugestão.\n- Jogos da Ubisoft que apareciam sem botão de instalar ou jogar agora têm. Em qualquer loja, quando o app não sabe o número do jogo, o botão abre a loja em vez de sumir.",
- "arquivo": "players-vault-1.83.0.pv",
- "tamanho": 2669704,
- "sha256": "c5ca271e9c41cf2233ba37fc36c9e2f29a92631bf25e1c7be72271fa554d6774",
+ "notas": "- Textos mais fáceis de ler em todas as paletas: o app ajusta sozinho as cores fracas, também nas skins que você cria.\n- Corrigido: no layout Painel com a paleta Floresta, os botões do topo ficavam brancos no branco. O título do Fliperama também sumia em paletas claras.\n- No Medieval, o 0 dos títulos parecia um 8. Agora não parece mais.\n- Jogo sugerido sem capa: o nome aparece inteiro, mesmo quando é comprido. Capa deitada também aparece inteira.",
+ "arquivo": "players-vault-1.84.0.pv",
+ "tamanho": 2671882,
+ "sha256": "47e1e47ef48e2bbf8d9a6463b8560e73059b8c6d7c3be6e6149de15ec567c647",
  "electron": "45.8.2"
 }
