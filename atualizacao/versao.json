@@ -1,9 +1,9 @@
 {
- "versao": "1.81.0",
+ "versao": "1.82.0",
  "data": "2026-12-27",
- "notas": "- Botões e caixas de escolha com a cara de cada layout: fitas VHS na Locadora, ingressos no Cinema, letra capitular no Medieval, teclas antigas no Refúgio atômico e outros. As listas abertas também seguem o tema.\n- O destaque da biblioteca ganhou uma cena animada por layout, que revela a capa do jogo. \"Sugerir outro\" fecha a cena, troca o jogo e abre de novo. Quem pediu menos movimento no Windows vê a capa direto.\n- A Locadora anos 90 agora também tem destaque.\n- Ubisoft: o app passa a ler os seus pedidos na página da conta, que a loja antiga não abria para todo mundo. Se a Ubisoft pedir a senha de novo, a janela dela aparece uma vez.\n- Pedido reembolsado ou cancelado, passe e moeda de jogo não contam como prova de compra.\n- Correções: em algumas paletas o botão Conferir quase sumia, e no destaque aparecia um \"0\" solto quando o jogo não tinha horas nem notas.",
- "arquivo": "players-vault-1.81.0.pv",
- "tamanho": 2655234,
- "sha256": "8c4c80c1e4969a296f291021d44c1ededf68f0d56290e955cfde58b00966d87e",
+ "notas": "- Números e letras mais fáceis de ler: no Fliperama, o 5 parecia S, o 2 parecia Z e o 8 parecia B; no Medieval e no Cordel, o 0 parecia a letra \"o\".\n- Painel e Mesa de som ganharam a cena animada que revela a capa do jogo em destaque.\n- Menu lateral, Compacto e Blocos agora também têm um jogo em destaque no topo da biblioteca. Dá para esconder na setinha, como nos outros.",
+ "arquivo": "players-vault-1.82.0.pv",
+ "tamanho": 2656030,
+ "sha256": "56285cb3d643b3e2991b4526cceca6468349aa0dbb3d59ec2105853f328295a4",
  "electron": "45.8.2"
 }
