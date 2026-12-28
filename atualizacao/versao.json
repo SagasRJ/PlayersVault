@@ -1,9 +1,9 @@
 {
- "versao": "1.85.0",
+ "versao": "1.85.1",
  "data": "2026-12-28",
- "notas": "- Botões mais fáceis de entender em todas as abas: em cima, maior, o que você está vendo; embaixo, menor, os ajustes separados por nome (Filtrar, Ordenar, Ver como).\n- Jogo sugerido no layout Cinema: mais jogos mostram a imagem certa, também os antigos e os que a loja escreve com outro nome. Quando não existe imagem grande, aparece a capa do jogo em vez de um desenho.",
- "arquivo": "players-vault-1.85.0.pv",
- "tamanho": 2676017,
- "sha256": "04c7cf4571c7e96c066b91116267aae8d2510e7a0efd9ae562f58ab24b8be883",
+ "notas": "- Fotos do jogo: ao clicar na seta, a foto anterior some na hora e aparece \"Carregando\" até a próxima chegar. A foto seguinte já é buscada antes, então a troca fica mais rápida.",
+ "arquivo": "players-vault-1.85.1.pv",
+ "tamanho": 2676635,
+ "sha256": "a719ff15a282cd1480e5381ad89ac4a8acf5fc3f97f13979213893209d2a3946",
  "electron": "45.8.2"
 }
