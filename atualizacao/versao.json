@@ -1,9 +1,9 @@
 {
- "versao": "1.84.0",
+ "versao": "1.85.0",
  "data": "2026-12-28",
- "notas": "- Textos mais fáceis de ler em todas as paletas: o app ajusta sozinho as cores fracas, também nas skins que você cria.\n- Corrigido: no layout Painel com a paleta Floresta, os botões do topo ficavam brancos no branco. O título do Fliperama também sumia em paletas claras.\n- No Medieval, o 0 dos títulos parecia um 8. Agora não parece mais.\n- Jogo sugerido sem capa: o nome aparece inteiro, mesmo quando é comprido. Capa deitada também aparece inteira.",
- "arquivo": "players-vault-1.84.0.pv",
- "tamanho": 2671882,
- "sha256": "47e1e47ef48e2bbf8d9a6463b8560e73059b8c6d7c3be6e6149de15ec567c647",
+ "notas": "- Botões mais fáceis de entender em todas as abas: em cima, maior, o que você está vendo; embaixo, menor, os ajustes separados por nome (Filtrar, Ordenar, Ver como).\n- Jogo sugerido no layout Cinema: mais jogos mostram a imagem certa, também os antigos e os que a loja escreve com outro nome. Quando não existe imagem grande, aparece a capa do jogo em vez de um desenho.",
+ "arquivo": "players-vault-1.85.0.pv",
+ "tamanho": 2676017,
+ "sha256": "04c7cf4571c7e96c066b91116267aae8d2510e7a0efd9ae562f58ab24b8be883",
  "electron": "45.8.2"
 }
