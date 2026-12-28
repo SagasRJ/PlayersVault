@@ -1,9 +1,9 @@
 {
- "versao": "1.85.2",
+ "versao": "1.85.3",
  "data": "2026-12-28",
- "notas": "- Corrigido: um jogo podia aparecer duas vezes na mesma loja quando a loja escrevia o nome com um sinal a mais, como \">observer_\" e \"Observer\". Agora fica uma linha só, e o que já estava dobrado é arrumado ao abrir o app.\n- Os botões da página do jogo (Site oficial, Trailer no YouTube, HowLongToBeat, IGDB, Metacritic e lojas) agora abrem direto a página daquele jogo, e não mais uma busca.\n- Se a página não existe, ou se o app não tem certeza de que é a do jogo certo, o botão não aparece.",
- "arquivo": "players-vault-1.85.2.pv",
- "tamanho": 2685606,
- "sha256": "d173ac31c2772e0ebe0412338f5757712b1e00df4d85b3cf39e9175b22129a5b",
+ "notas": "- Corrigido: o botão \"Site oficial\" podia abrir uma propaganda quando o endereço do jogo venceu e passou a ser de outra pessoa. Agora o app abre a página antes, espera os desvios e só mostra o botão se ela for mesmo do jogo.\n- Corrigido: o botão \"Trailer no YouTube\" podia não aparecer em jogos que têm trailer. Se a primeira leitura não trouxer os vídeos, o app tenta de outro jeito.",
+ "arquivo": "players-vault-1.85.3.pv",
+ "tamanho": 2688129,
+ "sha256": "79d9ccd3c1a3b5b4edfeae60c9a825f0aa7058132c14920f062b7c3fd6b1d057",
  "electron": "45.8.2"
 }
