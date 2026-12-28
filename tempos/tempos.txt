@@ -1582,7 +1582,7 @@ cleanpaper|2023||60|60|60|1|
 clem|2024|1861440|180|300||1|clemthefirstattribute,clemexe
 cleoapiratestale|2021|1361230|180|270|480|2|cleoapiratestaleexe
 clickolding|2024|3011440||60|90|1|clickoldexe
-clickthebutton|2026|3946950|60|150|210|2|clickthebuttonexe
+clickthebutton|2026|3946950|60|130|180|3|clickthebuttonexe
 clickyland|2024|2751050|180|180|180|1|clickylandexe
 clidthesnail|2021|1597580|||420|1|clidthesnailexe
 clivebarkershellraiserrevival|2026|1551980||576||2|hellraiserexe
@@ -1683,7 +1683,7 @@ controlimnotcomingback|2026|4515660||60||1|hopecoreexe
 controlresonant|2026|3669870|1350|2000|2868|6|control2,game_x64_profexe
 controlthefoundation|2020|||360|430|2|controlexpansionpack1
 controlultimateedition|2020||940|1892|2895|11|컨트롤얼티밋에디션,controlアルティメットエティション
-control|2019|870780|810|1279|1868|17|project7,controlexe
+control|2019|870780|720|1279|1868|18|project7,controlexe
 conveniencestore|2020|1228520|120|120||1|conveniencestore夜勤事件
 conversationwithmisterrabbit|2021|1556610|60|60||1|
 convrgence|2026|2609610|480|900|1440|1|convrgenceexe
@@ -1845,7 +1845,7 @@ cubeescapebirthday|2016|||60||1|
 cubeescapecase23|2015|||120||1|
 cubeescapecollection|2020|1292940||578|600|5|cubeescapecollectionexe
 cubeescapeharveysbox|2015|||60||1|
-cubeescapeparadoxchapter2|2018|909150|120|150|180|2|
+cubeescapeparadoxchapter2|2018|909150|120|160|195|3|
 cubeescapeparadox|2018|909080|60|186||6|cubeescapeparadoxexe
 cubeescapeseasons|2015|||120||1|
 cubeescapetheatre|2016|||60||1|
@@ -2145,7 +2145,7 @@ demonssoulsdeluxeedition|2009||1800|3000|4800|1|
 demonssoulsdigitaldeluxeedition|2020||1200|1800|3300|1|
 demonssouls|2009||1892|2313||5|テモンスソウル,데몬즈소울
 demonssouls|2020||900|1893|2790|5|demonssoulsremake
-denshattack|2026|2524850|600|720|1500|1|denshattack_protoexe
+denshattack|2026|2524850|525|720|1500|2|denshattack_protoexe
 departedaway|2024|2564880|60|120|360|1|departedawayexe
 deponiadoomsday|2016|421050|||780|2|deponia4exe
 deponiathecompletejourney|2014|292910||2340|2400|3|deponiaexe
@@ -2326,6 +2326,7 @@ disneyspocahontas|1996|||126||1|pocahontas
 disneyspoohspartygameinsearchofthetreasure|2001||60|120|120|1|partytimewithwinniethepooh,disneyskumanopoohsanmorinodaikyousou,disneyspartymitwinniepuuh,disneyvenalafiestaconwinniethepooh,poohsannominnademorinodaikyousou,winnieloursoncestlarecre
 disneystarzan|1999|||120||1|disneystarzanactiongame,disneystarzanactionspiel,disneystarzanjuegodeaccion,disneystarzanactionspil,disneytarzanjeudaction,тарзан
 disneystheemperorsnewgroove|2000||||360|1|disneyanovaondadoimperador,disneylefolliedellimperatore,disneyselemperadorysuslocuras,disneyskeizerkuzco,disneystheemperorsnewgrooveactiongame,disneyseinkonigreichfureinlama,disneysetkongerikeforenlama,disneyskejsarensnyastil,emperorsnewgroove,kuzcolempereurmegalo
+disneystoystory|1995|||120|120|1|
 dispatch|2025|2592160|540|568|852|20|dispatchseason1
 dissidia012finalfantasy|2011||600|1200|3000|1|dissidiaduodecimfinalfantasy,最终幻想纷争012,dissidia012duodecimfinalfantasy
 dissidiaduodecimprologusfinalfantasy|2011||120|120|180|1|dissidia012prologusfinalfantasy
@@ -2367,6 +2368,7 @@ doctorwhotheedgeofreality|2021|1444920|240|300|360|1|
 doctorwhotheeternityclock|2012||390|525|720|2|
 doctorwhothelonelyassassins|2021|1508270|120|180|180|1|dwlaexe
 dododuckie|2026|3358170|240|300|360|1|dododuckexe
+dodonpachiii|2001||||60|1|dodonpachiiibeestorm
 doggydontcare|2026|2438180|120|180||1|doggydontcareexe
 doginthemachine|2026|4613180|720|1200|3000|2|doginthemachineexe
 dogwalk|2025|3775050|24|42||2|
@@ -2680,7 +2682,7 @@ dragonquestxiechoesofanelusiveage|2017|742120|3084|4027|6554|4|dragonquestxiecos
 dragonquestxinishienoryuunodenshouonline|2015||1200|2400|4200|1|dragonquestxloreoftheancientdragononline
 dragonquestxisechoesofanelusiveagedefinitiveedition|2019|1295510|2790|5192|6629|4|dragonquestxisechoesofanelusiveage,dragonquestxiechoesofanelusiveages,dq11s,dqxis,dragonquestxisecosdeunpasadoperdidoediciondefinitiva,dragonquestxisechidiuneraperdutaedizionedefinitiva,dragonquestxislescombattantsdeladestinee,dragonquestxisexe,dragonquestxisugisarishitokiomotometes,dragonquestxiinsearchoflosttimes
 dragonquestxisugisarishitokiwomotomete|2017||2400|3000|4200|1|dragonquestxiinsearchoflosttime,dragonquestxiechoesofanelusiveage
-dragonquestxmezameshiitsutsunoshuzokuoffline|2022||1800|3000|4200|1|dragonquestxawakeningofthefivewalkersoffline,dragonquestxoffline,dragonquestxawakeningofthefivetribesoffline,勇者斗恶龙x觉醒的五种族offline,勇者鬥惡龍x覺醒的五種族offline
+dragonquestxmezameshiitsutsunoshuzokuoffline|2022||1800|3000|4200|1|dragonquestxawakeningofthefivewalkersoffline,dragonquestxoffline,dragonquestxawakeningofthefivetribesoffline,dragonquest10offline,勇者斗恶龙x觉醒的五种族offline,勇者鬥惡龍x覺醒的五種族offline
 dragonquestxmezameshiitsutsunoshuzokuonline|2012||900|1800|3600|1|dragonquest10,dragonquestxonline,dragonquestxawakeningofthefivetribes,dragonquestxversion1,dq10
 dragonquestxmiraihenotobiratomadorominoshoujoonline|2024||1080|2100|3600|1|dragonquestxthedoortothefutureandthesleepinggirlonline,dragonquestxversion7
 dragonquestxnemureruyuushatomichibikinomeiyuuoffline|2023||2100|3000|4500|1|dragonquestxthesleepingheroandtheguidedalliesoffline
@@ -2857,6 +2859,7 @@ dyo|2018|791470|60|120|180|1|dyoexe
 dysmantle|2021|846770|1200|1800|3300|2|dysmantleexe
 dysonsphereprogram|2021|1366540||5310||2|戴森球计划,戴森球計劃,dspgameexe
 dyztopiaposthumanrpg|2023|2241200|900|1500|2100|1|gameexe
+dzombz|2023|1560200|5999940|5999940|5999940|1|
 earntodie2|2014|431590||600||1|earntodie_2exe
 earthandsky2anotherearthanothersky|2002|||91||1|
 earthandsky3luminoushorizon|2004|||147||1|
@@ -3013,6 +3016,7 @@ escapesimulator|2021|1435790|420|720|1200|2|escapesimulatorexe
 escapetalestheawakening|2024|2921150||325||1|escapetalestheawakeningexe
 escapethebackrooms|2025|1943950|||780|1|backroomsexe
 escapeuntilfriday|2020|1064010|60|120||1|escapeuntilfridayexe
+escapewhispervalley|2010||300|300||1|위스퍼계곡탈출
 escapists2|2017|641990,872840||1800||2|theescapists2exe
 eschalonbooki|2007|25600|||1500|2|eschalon_book_1exe
 eselmirandthefivemagicalgifts|2018|677850||360||1|eselmirexe
@@ -3490,6 +3494,7 @@ fivenightsatpinkies|2015||60|60|120000|1|
 fivesignals|2026|5033270||60||1|fivesignalsexe
 fiveyearsoldmemories|2024|2932550||60||1|
 fixfox|2022|1696220|||780|1|spacr,fixfoxexe
+fizandtherainbowplanet|2024|2299930|60|120|600|1|
 flameintheflood|2016|318600||840||1|더플레임인더플러드,rivergameexe
 flashanddie|2026|3985060||60||1|flashanddieexe
 flashbackthequestforidentity|1992|||392||1|flashback
@@ -3528,7 +3533,7 @@ followtheblackkitten|2022|1805390|60|120||1|следуизачернымкоти
 followthemeaning|2024|2720280||120||1|followthemeaningexe
 footballmanager2014|2013|231670||2340||1|fm14
 foragery|2024|2741480|120|180||1|
-forager|2019|751780|1650|2460||4|foragerexe
+forager|2019|751780|1400|2140||5|foragerexe
 forebloomedevergreenedition|2023|2589990||4800||1|forebloomedexe
 forefront|2026|2981220|3000|6000|15000|1|forefrontexe
 foreignlegionbucketsofblood|2009|36000|180|240|300|1|foreignlegionexe
@@ -3599,7 +3604,7 @@ freedomdiegesis|2016|||160||1|
 freedomfighters|2003|1347780||420||1|freedomthebattleforlibertyisland,launcherexe
 freedomplanet2|2022|595500|120|600|2400|1|fp2exe
 freedomplanet|2014|248310|154|268|610|10|fpexe
-freefire|2017||502740||1135560|14|garenaff,freefirebattlegrounds,garenafreefire
+freefire|2017||502740||1135560|15|garenaff,freefirebattlegrounds,garenafreefire
 freeones|2018|670350||210||2|
 freeride|2025|1597910|180|300|3120|1|freeridethepersonalitytest,freerideexe
 freespace2|1999|273620||1160||1|fs2exe
@@ -3675,6 +3680,8 @@ galvesadventure|2007||3|||1|
 gamblerstable|2026|3618390|120|960|1200|1|gamblerstableexe
 gameaboutcreatingtheuniverse|2026|4606920||120||1|
 gameaboutdiggingahole|2025|3244220|120|223|360|8|digginggameexe
+gameaboutfeedingablackholegooglyeyesupporterpack|2026|5086060|30|30|30|1|
+gameaboutfeedingablackhole|2025|3694480|120|240|360|1|gameaboutablackhole,gameaboutfeedingablackholeexe
 gamedecdefinitiveedition|2022|917720|660|900|1200|1|
 gamedec|2021||627|1230||3|게임덱
 gamedevstory|1997|1847240||420|720|2|게임개발스토리,ケーム発展国++,kairogamesexe
@@ -3698,7 +3705,7 @@ garfieldkartfuriousracing|2019|1085510|120|270|540|2|
 garn47|2024||100|200|540|3|
 garrysmod|2004|4000|560|2010080||7|gmod,gmod9,gmodexe
 gartenofbanban8antidevil|2025|2917040||1200||3|gartenofbanban8exe,gartenofbanbanviiiantidevil
-gartenofbanban|2023|2232840|60|60|60|3|garten_of_banbanexe
+gartenofbanban|2023|2232840|60|60|60|4|garten_of_banbanexe
 gasstationsimulator|2021|1149620|||2400|1|gasstationsimulatorカソリンスタントシミュレーター,gss2exe
 gatoroboto|2019|916730||540||1|
 gauntletdarklegacy|2000||840|1080|1320|1|gauntletlegendsdarklegacy
@@ -3730,6 +3737,7 @@ genshinimpact|2020||28110|49145|76312|8|genshinimpactmobile,gimobile,genshin,yua
 gentlemoon2|2016|488890|467|552|826|2|gentlemoon2exe
 geobingoio|2021||60|60|60|1|geobingo
 geometrydash|2013|322170|522955|740040|5000973|16|geometrydashexe,squaregame,geometryjump
+georganism|2011|||22||1|
 geronimostiltoninthekingdomoffantasy|2011||360|600||1|geronimostiltonnoreinodafantasiaovideojogo,geronimostiltoninthekingdomoffantasythevideogame
 gestaltsteamandcinder|2024|1231990||690||2|
 geteven|2017|299950|360|420|600|2|getevenexe
@@ -4427,11 +4435,11 @@ indika|2024|1373960|220|309|390|7|indikaexe
 industria|2021|1172650|120|302|420|5|industriaexe
 inertialdrifttwilightrivalsedition|2022||240|480|960|1|inertialdrifttwilightrivalsdlc
 inertialdrift|2020|1184480|240|480|960|1|이너셜드리프트
-infamous2|2011||||1560|1|
+infamous2|2011||||1560|1|дурнаярепутация2
 infamousfestivalofblood|2011||||180|1|infamous2festivalofblood
 infamousfirstlight|2014|||266|1380|3|
-infamoussecondson|2014|||964|1320|3|infamous3
-infamous|2009|||660|2040|2|truehero
+infamoussecondson|2014|||964|1320|3|infamous3,infamousвтороисын
+infamous|2009|||660|2040|2|truehero,дурнаярепутация
 infernax|2022|374190|360|900|1800|1|인페르낙스,infernaxインフェルナックス,infernaxexe
 infestationthenewz|2016|555570||43320||1|infestationnewz,infestationlauncherexe
 infidel|1983|||600||1|
@@ -4750,7 +4758,7 @@ kingsquestiiromancingthethrone|1985|||480|720|1|kingsquest2
 kingsquestquestforthecrown|1984|||60|780|2|kingsquest1
 kingsquestvabsencemakestheheartgoyonder|1990|||514||3|kingsquest5,國王密使v
 kingsquestviiithemaskofeternity|1998||532|||1|國王密使8永恆面具,kingsquest8maskederewigkeit,kingsquestmasquedeternite,kingsquestmascaradaeternidade,kingsquest8mascaradeeternidad,kingsquestמסכתהנצח,kingsquestthemaskofeternity,kingsquest8
-kingsquest|2015|345390|||3300|1|kingsquestthecompletecollection,kingsquestadventuresofgraham,kingsquestexe
+kingsquest|2015|345390||617|3300|2|kingsquestthecompletecollection,kingsquestadventuresofgraham,kingsquestexe
 kingstalefinalfantasyxv|2016||120|180|360|1|キンクステイルffxv
 kinitopet|2024|2075070||120||1|kinitopetexe
 kinsfolk|2026|2876610|60|60|60|1|kinsfolkexe
@@ -4844,7 +4852,7 @@ laserclayshootingsystem|1973||||60|1|laserclay
 lastbloodysnack|2023|2499880|40|90|180|1|lastbloodysnackexe
 lastcallbbs|2022|1511780|2596|2892|16980|2|lastcallbbsexe
 lastcampfire|2020|990630|200|360|390|7|
-lastcaretaker|2025|1783560||3600||1|voyageexe
+lastcaretaker|2025|1783560||5970||2|voyageexe
 lastcaseofjohnmorley|2025|3636620||180||1|thelastcaseofjmorleyexe
 lastcatintheuniverse|2026|4197890|120|120|180|1|lastcatintheuniverseexe
 lastchessstanding|2025||||60|1|
@@ -4963,7 +4971,7 @@ legendofzeldamajorasmask3d|2015||||3330|1|majorasmask3d,zeldanodensetsumajoranok
 legendofzeldamajorasmask|2000|||1405||3|zeldanodensetsumajoranokamen,majorasmask,tlozmm,lozmm,zeldagaiden,セルタの伝説外伝,塞尔达传说魔力面具
 legendofzeldaocarinaoftime3d|2011||1680|3300||2|zeldanodensetsutokinoocarina3d,ocarinaoftime3d,tlozoot3d,젤다시오3d,塞尔达传说时光之笛3d,saierdachuanshuoshiguangzhidi3d
 legendofzeldaocarinaoftime|1998||520|1861|2745|13|tlozoot,zeldachuanshuoshiguangzhidi,ocarinaoftime,tokinoocarina,塞尔达传说时之笛,zeldanodensetsutokinoocarina,tlozocarinaoftime,塞尔达传说时光之笛,젤다시오,zelda64
-legendofzeldaocarinaoftime|2026||1800||2153|6|zeldanodensetsutokinoocarina
+legendofzeldaocarinaoftime|2026||1800||2153|7|zeldanodensetsutokinoocarina
 legendofzeldaoracleofages|2001||||900|1|legendofzeldathemysteriousnutschapterofspacetime,tlozoracleofages,zeldaoracleofages,zeldanodensetsufushiginokinomijikuunoshou,zeldanodensetsufushiginokinomiyuukinoshou,legendofzeldamysticalseedofcourage
 legendofzeldaoracleofseasons|2001|||1500|1920|1|legendofzeldathemysteriousnutschapterofearth,tlozoracleofseasons,zeldaoracleofseasons,zeldanodensetsufushiginokinomidaichinoshou,zeldanodensetsufushiginokinomichikaranoshou,legendofzeldamysticalseedofpower
 legendofzeldaphantomhourglass|2007|||1229|1500|2|zeldauichonsolmonghwanuimoraesigye,塞尔达传说幻影沙漏,zeldanodensetsumugennosunadokei
@@ -5085,7 +5093,7 @@ likeadragonishin|2023|1805480|1440|1600|7934|5|likeadragonishinkiwami,yakuzaishi
 likeadragonpirateyakuzainhawaii|2025|3061810||1300|2700|4|likeadragon8gaidenpiratesinhawaii,likeadragongaidenpiratesinhawaii,人中之龍8外傳piratesinhawaii,人中之龙8外传piratesinhawaii,startupexe
 lilgatorgame|2022|1586800|120|220|318|5|lilgatorgameexe
 lilguardsman|2024|1924360|||720|1|lilguardsmanexe
-lilichildofgeos|2014|266490|||367|1|mazegamewin32shippingexe
+lilichildofgeos|2014|266490|||367|1|mazegamewin32shippingexe,lilichildofgeoscompleteedition
 lillylookingthrough|2013|250030|||156|1|lillylookingthroughexe
 limbfromlimb|2024|2866710|60|120||1|limbfromlimbexe
 limbo|2010|48000|155|237|376|25|limboexe
@@ -5173,6 +5181,7 @@ loopatranquilpuzzlegame|2014|370150|||5400|1|loopexe
 loophero|2021|1282730|1200|1560|2400|2|loopheroexe
 loopmancer|2022|1650810|480|720|1080|1|
 lootherodx|2015|294040|||20|1|lootherodxexe
+lootloop|2026|3972320|180|180|210|1|
 lordoftheringsreturntomoria|2023|2933130|3000|4500|6000|1|returntomoria
 lordoftheringsthereturnoftheking|2003|||360||1|derherrderringedieruckkehrdeskonigs,osenhordosaneisoregressodorei,leseigneurdesanneauxleretourduroi,lotrrotk,osenhordosaneisoretornodorei
 lordoftheringsthethirdage|2004|||1419||1|leseigneurdesanneauxletiersage,lotr,lotrtta
@@ -5310,6 +5319,7 @@ mafiaiiidefinitiveedition|2020||||2700|1|mafia3definitiveedition
 mafiaiii|2016|360430||2869||3|mafia3definitiveeditionexe,mafia3
 mafiaiijimmysvendetta|2010||||1163|1|
 mafiaiijoesadventure|2010||||360|1|
+mafiaiithebetrayalofjimmy|2010||||750|1|
 mafiaii|2010|50130||941|1988|11|mafia2,мафияii,мафия2,mafia2exe
 mafiatheoldcountrymanofhonor|2026|4492700||120||1|
 mafiatheoldcountry|2025|1941540|696|765|1300|16|mafiadawnestrony,mafiaelviejocontinente,mafiaterramadre,mafia4,mafiadomovina
@@ -5408,7 +5418,7 @@ mariostennis|1995|||60||1|mariosdreamtennis
 mariostopsclimatechange64|2019|||60||1|
 mariosvacationcourse64|2021||||120|1|mariosvacationcourse
 mariotennisopen|2012|||1080||1|mariotennis3ds,马力欧网球公开赛,maliouwangqiugongkaisai,mariowangqiugongkaisai
-mariovsdonkeykongminilandmayhem|2010|||426||1|mariovsdonkeykongpagailleaminiland
+mariovsdonkeykongminilandmayhem|2010|||450||1|mariovsdonkeykongpagailleaminiland
 mariovsdonkeykong|2024||240|624|666|2|
 markoftheninjaremastered|2018|860950|||1139|1|ninjaexe
 markoftheninja|2012|214560|450|572|1190|9|gameexe
@@ -6551,7 +6561,7 @@ pgatourpro|1997||6000|||1|
 phantasmagoria2apuzzleofflesh|1996|501970|300|300|300|1|phantasmagoriaobsessionsfatales,phantasmagoriaumenigmadesangue,phantasmagorialabordesgrauens,phantasmagoria2
 phantasystaronlineblueburst|2004||||30000|1|psobb,psoblueburst
 phantom2040|1995||360|420|540|1|
-phantombladezero|2026|4115450|1560|2180|3000|4|影之刃零,pbzexe
+phantombladezero|2026|4115450|1560|2180|2964|5|影之刃零,pbzexe
 pharaoh|1999||||14400|1|farao,pharao,faraon,pharaon
 phasmophobia|2020|739630||1260||1|
 phobosvectorprimethefirstring|2018||||180|1|
@@ -6766,8 +6776,9 @@ pool|1954||||60|1|
 popeye|1982|||60||1|
 popeye|1983|||60||1|
 poppyplaytimechapter2flyinaweb|2022|1817490|60240|||3|poppyplaytimechapter2
-poppyplaytimechapter4safehaven|2025|3008670|60|120|240|4|poppyplaytimesafehaven,poppyplaytime4,poppyplaytimechapter4
-poppyplaytimechapter5brokenthings|2026|4100940|120000|||2|poppyplaytimechapter5,poppyplaytime,poppyplaytime5,ホヒーフレイタイム壊れたもの
+poppyplaytimechapter3deepsleep|2024|2555190||216||2|poppyplaytimechapter3,poppyplaytimedeepsleep
+poppyplaytimechapter4safehaven|2025|3008670|60|210|240|5|poppyplaytimesafehaven,poppyplaytime4,poppyplaytimechapter4
+poppyplaytimechapter5brokenthings|2026|4100940|120000|||3|poppyplaytimechapter5,poppyplaytime,poppyplaytime5,ホヒーフレイタイム壊れたもの
 poppyplaytime|2021|1721470|330||390|7|poppyplaytimechapter1atightsqueeze,ホヒーフレイタイムチャフターワン
 populous|1989|2203860|120|480|1586|2|populousexe
 popupdungeon|2020|349730||2202||1|
@@ -6806,7 +6817,10 @@ powerstakesgrade1|1997||30|||1|ハワーステークスgrade1
 powerwashsimulator2|2025|2968420|2160|2460|2580|1|
 powerwashsimulatorhalloweenseasonal2024|2024|2562180||120||1|powerwashsimulatorhalloweenhousehalloween2024
 powerwashsimulator|2022|1290000|1590|2100|3120|2|冲就完事模拟器
-pragmata|2026|3357650|585|836|1440|14|pragmataexe
+pragmatadeluxeedition|2026||780|1020|1680|1|
+pragmatamegamanpack|2026|4093670|30|30|30|1|
+pragmatasheltervarietypack|2026|3859930|30|30|30|1|
+pragmata|2026|3357650|624|850|1474|15|pragmataexe
 precinct|2025|490110|300|750|960|2|
 pregnant|2021|1802460|60|60||1|pregnantexe
 preparednesspalsnuclearsurvival|2026||||90|1|
@@ -7620,7 +7634,10 @@ sheepandgates|1952||||60|1|
 sheepo|2020|1281790|240|240|390|2|sheepoexe
 sheepyashortadventure|2024|1568400||102|150|7|sheepy,sheepyashortadventureexe
 sheep|2000|||289||1|
+shelldiver|2025|3862670|180|180|180|1|shelldiverexe
 shelldom|2025|3477800|720|4620|4640|3|shelldomexe
+shellpartiiiparadiso|2025|3296790|||1800|1|天之少女
+shellpartiipurgatorio|2024|2712550|||2400|1|虚ノ少女newcastremasteredition,uronoshoujonewcastremasteredition,kns3,shellpart2purgatorio,shellparttwopurgatorio,虛之少女,虚之少女
 shelterfullofcats|2024|3087650|||120|1|shelterexe
 shelter|2013|244710|114|138||3|shelterexe
 shenmue|1999||2400|4800|7200|1|シェンムー,projectberkley,shenmueisshouyokosuka,シェンムー一章横須賀,莎木第一章橫須賀,virtuafighterrpg
@@ -7798,7 +7815,8 @@ sliceanddice|2021|1775490|240|1080|2700|1|sliceanddiceexe
 sliceofsea|2021|750290||720||1|sliceofseaexe
 slicetomeetyou|2026|4768660||360|420|1|
 slimerancher2|2025|1657630|660|1440|2460|1|슬라임랜처2,slimerancher2exe
-slimerancher|2017|433340|900|1110|1740|2|slimerancherexe
+slimeranchersecretstylepack|2019|1079180|30|60|90|1|
+slimerancher|2017|433340|900|1200|1960|3|slimerancherexe
 slitmouthed|2021|1710750|60|120||1|
 slitterhead|2024|2631250|480|1050|1320|2|野狗子slitterhead
 sloppygoat|2018|823360|||60|1|sloppygoatexe
@@ -7824,6 +7842,7 @@ smushicomehome|2023|1740300|180|220|300|1|shumicomehome,mushicomehome,smushicome
 snailbob2|2015|349760|60|90|240|1|snailbob2tinytroubles,snailbob2exe
 snailbob5lovestory|2014|||42|60|1|
 snailbob|2010||20|40|60|1|snailbob1
+snailbob|2012|||52|74|1|snailbob1arcadepuzzle,snailbob1adventuregame
 snakebirdcomplete|2023||||1212|1|
 snakepass|2017|544330|360|540|720|1|snakepassスネークハス,snakepassexe
 snatcher|1988||540|600|600|1|
@@ -8644,7 +8663,7 @@ terrafirmagreg|2020||18000|36000|60000|1|
 terraformers|2023|1244800|60|120||1|terraformersexe
 terrainvicta|2026|1176470||9000||1|地球不屈,テラインウィクタ,terrainvictaexe
 terranil|2023|1593030||450||2|伊始之地,terranilexe
-terraria|2011|105600|1526|4050|46200|10|테라리아,테라리아terraria,terrariaexe
+terraria|2011|105600|1725|4195|42120|11|테라리아,테라리아terraria,terrariaexe
 terraspace|2025|3535330||180||1|terraspaceexe
 terriblelizards|2026|2920220||372||1|terrible_lizardsexe
 terribleoldman|2015|1147030|60|60||2|
@@ -9187,6 +9206,7 @@ valley|2016|378610|240|||2|valleyexe
 valorant|2020||1565|31280|61880|10|projectares,projecta,特戰英豪
 vampirecrawlerstheturbowildcardfromvampiresurvivors|2026|3265700||1200|1440|2|vampirecrawlers,vampirecrawlersexe
 vampiremasterofdarkness|1992||||120|1|inthewakeofvampire
+vampireparty|2026|5711280|60|120|180|1|vampirepartyexe
 vampiresurvivorsantechamber|2025|3929770|120|180|240|1|
 vampiresurvivorsemeralddiorama|2025|3451100|480|660|840|1|
 vampiresurvivorsemergencymeeting|2023|2690330|420|480|540|1|
@@ -9263,6 +9283,7 @@ visceracleanupdetailthevulcanaffair|2018|982110|420|600|720|1|
 visceracleanupdetail|2015|246900|1440|3180|4800|1|udkexe
 visionsofmana|2024|2490990||2400||1|legendofthesacredswordvisionsofmana,seikendesetsuvisionsofmana,聖劍傳說visionsofmana,圣剑传说visionsofmana
 vissekom|2021|1542170|||60|1|fishbowl,vissekom_windowsexe
+vitalshell|2026|3741860|270|540|960|1|vitalshellexe
 vivapinata|2006||||3480|1|
 viveleroi2|2018|859530|60|60|60|1|viveleroi2exe
 vividstasis|2025|2093940|1140|3340|9360|3|vividstasisexe
@@ -9443,7 +9464,7 @@ wewishyouamerrychristmas|2009||60|120|180|1|
 whackyourboss|2004||||60|1|
 whateverland|2022|1175840,1299990|360|420||1|whateverlandexe
 whatneverwas|2019|866440||60||1|whatneverwasexe
-whatremainsofedithfinch|2017|501300|68|153||15|에디스핀치의유산,finchgameexe
+whatremainsofedithfinch|2017|501300|68|149|151|16|에디스핀치의유산,finchgameexe
 whatthecar?|2023|2727650|240|600|900|1|whatthecar?万物皆可赛车,whatthecar?萬物皆可賽車,whatthecarexe
 whatthegolf?|2019|785790||240||1|whatthegolfexe
 wheelchairtester|2023|2566130|1200|1800|3000|1|wheelchairtesterexe
@@ -9522,6 +9543,7 @@ witchfire|2024|3156770|720|1320|2880|1|witchfireexe
 witchintheforest|2017|1419740|||60|1|twitfexe
 witchit|2020|559650|120|240||1|witchhunt
 witchrise|2023|2193090||60|120|1|witchriseexe
+witchsheartutsukushikihanatoakumanonoroikanketsuhen|2024||||240|1|witchsheartbeautifulflowerdemonscurseconclusion,witchsheartlindafloramaldicaododemonoconclusao
 witchslovediary|2019|972160|||1800|1|
 withoutadawn|2025|3145620||60||1|withoutadawnexe
 withoutavoice|2020|1262190||120||1|withoutavoiceexe
@@ -9714,6 +9736,7 @@ youhave10seconds2|2016|521570||60||1|youhave10seconds2steamreleaseexe
 youhave10seconds|2016|510050||60||1|youhave10secondsfinalexe
 youhavetogotowork|2017||||5|1|
 youhavetowinthegame|2012|286100||120||1|thegameexe
+youknowthedrill|2026|3833760|240|300|420|1|yktdexe
 youmust|2021|1726730||81||1|you_mustexe
 yourefired|2018|843210||60||1|
 yourfriendhana|2017|610810|||72|1|your_friend_hanaexe
@@ -9723,7 +9746,9 @@ yourtimetoshineislandexistence|2019|||83||1|youdieextraeditionsurvivalisland,kim
 yourturntodiedeathgamebymajority|2017|2067780||1557||2|kimigashinetasuuketsudeathgame,네가죽어
 yourwingsmywings|2023|||60||1|
 youtuberslife|2016|428690|60|||4|youtuberslifeexe
-ysichronicles+|2013||1080|1200||1|
+ysiandiichronicles+|2013|223810,223870|900|1080|1440|1|
+ysichronicles+|2013||720|810||2|
+ysiichronicles+|2013||510|630|840|2|
 ysixmonstrumnox|2019|1351630,1732330|1800|3195||4|ysix,ys9monstrumnox,ys9exe
 ysorigin|2006|207350|110||600|2|
 ysviiilacrimosaofdana|2016|579180||4380||3|ys8exe
