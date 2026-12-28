@@ -1,9 +1,9 @@
 {
- "versao": "1.80.0",
+ "versao": "1.80.1",
  "data": "2026-12-27",
- "notas": "- PlayStation: os testes de 2 horas do PS Plus Deluxe não contam mais como jogo. O app confere na loja da Sony se a assinatura libera o jogo inteiro ou só um teste.\n- Teste que já estava na biblioteca como se fosse da PS Plus sai na próxima busca. O que você mesmo respondeu não muda.\n- Demos e versões de teste, de qualquer loja, ficam de fora da biblioteca e da lista de jogados.\n- Correção: Avatar: Frontiers of Pandora e outros jogos com \"Avatar\" no nome não entravam na biblioteca.",
- "arquivo": "players-vault-1.80.0.pv",
- "tamanho": 2622619,
- "sha256": "953a2e89aaaccc805a6b8fda64735b334d5e87be427e2c24dc2f2054281887c7",
+ "notas": "- Ubisoft: jogo que está nos seus pedidos agora aparece como seu mesmo quando o Ubisoft Connect do PC diz que ele veio do Ubisoft+.\n- Ao buscar na Ubisoft, o app mostra quantos pedidos leu e quantos jogos confirmou, ou avisa se não conseguiu abrir a página.",
+ "arquivo": "players-vault-1.80.1.pv",
+ "tamanho": 2622742,
+ "sha256": "d2030e2328164c1f7433af0cafb850020bc1e9b0e0ea048fa27745a6bd4f5cc7",
  "electron": "45.8.2"
 }
