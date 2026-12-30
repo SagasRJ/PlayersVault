@@ -1,0 +1,117 @@
+// A mesma tela do programa, no navegador. Aqui ficam as respostas que, no Windows, vêm do main.js.
+// Tudo mora no navegador da pessoa (IndexedDB). O que só o Windows sabe fazer responde com um aviso, nunca com erro solto.
+;(() => { // isolado: os nomes daqui não podem bater com os do programa
+const SO_PC = 'Isso só funciona no programa para Windows'
+const Loja = (() => {
+  let db; const abre = () => db ||= new Promise((ok, no) => { const r = indexedDB.open('players-vault', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => no(Error('o navegador não deixou guardar os dados')) })
+  const faz = async (modo, f) => { const d = await abre(); return new Promise((ok, no) => { const t = d.transaction('k', modo), r = f(t.objectStore('k')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error?.name === 'QuotaExceededError' ? Error('o navegador está sem espaço') : t.error || Error('não consegui guardar')) }) }
+  return { le: k => faz('readonly', s => s.get(k)), poe: (k, v) => faz('readwrite', s => s.put(v, k)), tira: k => faz('readwrite', s => s.delete(k)), limpa: () => faz('readwrite', s => s.clear()) }
+})()
+const VAZIA = { versao: 5, ignorados: [], ultima: {}, jogos: [], fora: [], cfg: {} }
+const W = { web: null, imgs: {}, urls: {}, ouve: {}, base: null }
+const emite = (q, ...x) => (W.ouve[q] || []).forEach(f => f(...x)), ouvir = q => f => { (W.ouve[q] ||= []).push(f) }
+const bom = async f => { try { return { ok: await f() } } catch (e) { return { erro: e.message || String(e) } } }, naoDa = async () => ({ erro: SO_PC })
+const blobUrl = (nome, b64) => { const t = /\.(png|webp|gif|avif)$/.exec(nome)?.[1] || 'jpeg', b = Uint8Array.from(atob(b64), c => c.charCodeAt(0)); return URL.createObjectURL(new Blob([b], { type: 'image/' + t })) }
+const abreUrl = u => { window.open(u, '_blank', 'noopener,noreferrer'); return true }
+const baixa = (nome, dado, tipo = 'text/plain;charset=utf-8') => { const a = document.createElement('a'); a.href = URL.createObjectURL(dado instanceof Blob ? dado : new Blob([dado], { type: tipo })); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); return nome }
+const escolhe = aceita => new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = aceita; i.onchange = () => ok(i.files[0] || null); i.oncancel = () => ok(null); i.click() })
+const lerB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f) })
+async function reduz(f, quadrada, max, tipo) {
+  const im = await createImageBitmap(f).catch(() => { throw Error('esse arquivo não é uma imagem') }), l = Math.min(im.width, im.height), c = document.createElement('canvas'), w0 = quadrada ? l : im.width, h0 = quadrada ? l : im.height, k = Math.min(1, max / w0)
+  c.width = Math.round(w0 * k); c.height = Math.round(h0 * k); c.getContext('2d').drawImage(im, quadrada ? (im.width - l) / 2 : 0, quadrada ? (im.height - l) / (im.height > im.width ? 4 : 2) : 0, w0, h0, 0, 0, c.width, c.height)
+  return c.toDataURL(tipo, .85).split(',')[1]
+}
+// Endereço de cada capa: a que a pessoa escolheu, a da loja que o programa já conhecia, ou a da Steam pelo número.
+const steamCapa = id => 'https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/' + id + '/library_600x900.jpg'
+function capasDe(b) {
+  const r = {}, w = W.web || {}; for (const g of [...b.jogos, ...(b.fora || [])]) { const u = w.capas?.[g.id] || (w.d?.[g.id]?.sid && steamCapa(w.d[g.id].sid)); if (u) r[g.id] = u }
+  for (const [k, u] of Object.entries(w.capas || {})) if (k.includes('~')) r[k] = u
+  for (const [k, x] of Object.entries(W.imgs)) if (k.startsWith('c:')) r[k.slice(2)] = W.urls[k] ||= blobUrl(x.n, x.b); return r
+}
+const imgDoPerfil = n => { const k = 'p:' + n, x = W.imgs[k]; return x ? W.urls[k] ||= blobUrl(x.n, x.b) : '' }
+// Confere um save, venha de onde vier. É a mesma peneira do save.js.
+async function abreSave(f) {
+  if (f.size > 3e8) throw Error('esse arquivo é grande demais para ser um save'); let s
+  try { s = JSON.parse(await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text()) } catch { throw Error('esse arquivo não é um save do Player\'s Vault, ou está danificado') }
+  return confereSave(s)
+}
+function confereSave(s) {
+  const t = x => typeof x === 'string', b = s && s.tipo === 'players-vault-save' && s.base; if (!b || !Array.isArray(b.jogos)) throw Error('esse arquivo não é um save do Player\'s Vault')
+  b.jogos = b.jogos.filter(g => g && t(g.id) && t(g.nome) && Array.isArray(g.l)); for (const g of b.jogos) { g.l = g.l.filter(l => l && t(l.f) && t(l.t) && Array.isArray(l.c)); for (const l of g.l) { l.c = l.c.filter(t); if (!t(l.lic)) l.lic = 'conferir' } if (g.x && typeof g.x !== 'object') delete g.x } b.jogos = b.jogos.filter(g => g.l.length)
+  b.fora = (Array.isArray(b.fora) ? b.fora : []).filter(g => g && t(g.id) && t(g.nome) && g.x && typeof g.x === 'object' && g.fora && typeof g.fora === 'object').map(g => ({ ...g, l: [] }))
+  b.ignorados = Array.isArray(b.ignorados) ? b.ignorados.filter(t) : []; b.cfg = b.cfg && typeof b.cfg === 'object' ? b.cfg : {}; b.ultima = b.ultima && typeof b.ultima === 'object' ? b.ultima : {}; b.versao = Math.max(5, +b.versao || 5); return s
+}
+// Save antigo, sem a parte do site: aproveita o que dá das informações que ele já levava.
+function webDoInfo(info, b) {
+  const d = {}, capas = {}, N = Nucleo; for (const g of [...b.jogos, ...b.fora]) { const o = { ...((info.d || {})[g.id] || {}) }; delete o.k; delete o.q; delete o.v; const s = (info.s || {})[g.id]; if (s && s.k === N.chave(g.nome) && /^\d+$/.test(String(s.id || ''))) o.sid = String(s.id); let min = 0; for (const l of g.l) { const u = (info.u || {})[l.f + '|' + N.chave(l.t)]; if (u) { min = Math.max(min, u.min || 0); if ((u.ult || '') > (o.ult || '')) o.ult = u.ult } } if (min) o.min = min; o.alvos = []; d[g.id] = o
+    for (const n of [g.nome, ...g.l.map(l => l.t)]) { const u = (info.dicas || {})[N.chave(n)]; if (typeof u === 'string' && /^https:/.test(u)) { capas[g.id] = u; break } } }
+  return { v: 0, d, capas }
+}
+async function aplicaSave(s) {
+  const imgs = {}; for (const [n, b] of Object.entries(s.imgs || {})) if (typeof b === 'string' && /^(foto|capa)-[a-z0-9]+\.(png|jpeg)$/.test(n)) imgs['p:' + n] = { n, b }
+  for (const [id, y] of Object.entries((s.info || {}).c || {})) if (y && y.x && typeof y.b === 'string' && /\.(jpeg|png|webp|gif|avif)$/.test(y.x.a || '')) imgs['c:' + id] = { n: y.x.a, b: y.b }
+  const skins = Object.entries(s.skins || {}).flatMap(([arquivo, x]) => { try { return [{ arquivo, skin: JSON.parse(x) }] } catch { return [] } })
+  const web = s.web && s.web.d ? s.web : webDoInfo(s.info || {}, s.base), ant = await Loja.le('base'); if (ant && ant.jogos.length) await Loja.poe('antes', { quando: new Date().toISOString(), base: ant })
+  await Loja.poe('imgs', imgs); await Loja.poe('skins', skins); await Loja.poe('web', web); await Loja.poe('base', s.base); return { jogos: s.base.jogos.length }
+}
+async function montaSave() {
+  const b = await Loja.le('base') || VAZIA, imgs = {}, c = {}; for (const [k, x] of Object.entries(W.imgs)) if (k[0] === 'p') imgs[x.n] = x.b; else c[k.slice(2)] = { x: { a: x.n, k: '', m: 1 }, b: x.b }
+  const s = { tipo: 'players-vault-save', v: 1, quando: new Date().toISOString(), base: b, imgs, skins: Object.fromEntries((await Loja.le('skins') || []).map(x => [x.arquivo, JSON.stringify(x.skin)])), info: { c }, web: W.web }
+  return new Response(new Blob([JSON.stringify(s)]).stream().pipeThrough(new CompressionStream('gzip'))).blob()
+}
+const guardaImg = async (k, n, b) => { W.imgs[k] = { n, b }; if (W.urls[k]) URL.revokeObjectURL(W.urls[k]); delete W.urls[k]; await Loja.poe('imgs', W.imgs) }
+// Capa e número na Steam de um jogo posto na mão: quem pergunta é o nosso site, porque a Steam não responde direto ao navegador.
+const pedidas = new Set()
+async function procuraCapas(ids) {
+  for (const id of ids) { if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || capasDe({ jogos: [g] })[id]) continue
+    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (r.status === 429) return; const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], sid: String(j.id), ...(j.ano ? { ano: j.ano } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { return } }
+}
+const TIPOS_F = ['Steam', 'Epic', 'GOG', 'Ubisoft', 'EA', 'Battle.net', 'Rockstar', 'Amazon', 'Microsoft', 'itch.io', 'PlayStation', 'Xbox', 'Nintendo']
+window.estante = {
+  async carregar() { const [b, imgs, web] = await Promise.all([Loja.le('base'), Loja.le('imgs'), Loja.le('web')]); W.imgs = imgs || {}; W.web = web || null; W.base = b || structuredClone(VAZIA)
+    return { capas: capasDe(W.base), dados: W.web?.d || {}, base: structuredClone(W.base), fontes: Object.fromEntries(TIPOS_F.map(f => [f, { tipo: 'login', dica: '', extra: false, conta: false }])), ubiPlus: [], noPC: [], lojasPC: [] } },
+  async salvar(b) { W.base = structuredClone(b); await Loja.poe('base', W.base); emite('salvou'); return true },
+  buscar: async () => ({}), cancelar: async () => {},
+  async capas(a, x) {
+    if (a === 'primeiro') { procuraCapas(x || []); return }
+    if (a === 'trocar') { const f = await escolhe('image/*'); if (!f) return ''; try { await guardaImg('c:' + x, 'web-' + Date.now().toString(36) + '.jpeg', await reduz(f, false, 600, 'image/jpeg')); emite('capa', { id: x, a: capasDe({ jogos: [] })[x] }); return 'ok' } catch { return 'erro' } }
+    if (a === 'tirar' || a === 'denovo') { delete W.imgs['c:' + x]; await Loja.poe('imgs', W.imgs); const u = capasDe({ jogos: [{ id: x }] })[x]; emite('capa', { id: x, a: a === 'tirar' ? '' : u }); return true }
+    if (a === 'info') return W.web?.d?.[x?.id ?? x] || null
+    return null
+  },
+  aoCapa: ouvir('capa'), aoCapas: ouvir('capas'), aoDado: ouvir('dado'), aoDados: ouvir('dados'), aoAssin: ouvir('assin'), aoQuick: ouvir('quick'), aoInstalados: ouvir('inst'), aoGog: ouvir('gog'), aoAtualizar: ouvir('atu'), aoMinhasX: ouvir('mx'), aoConq: ouvir('conq'), aoBuscar: ouvir('busca'), aoSalvar: ouvir('salvou'),
+  abrir: async ({ f, id, nome }) => { const q = encodeURIComponent(N.limpa(nome)), u = { Steam: /^\d+$/.test(id || '') ? 'https://store.steampowered.com/app/' + id : 'https://store.steampowered.com/search/?term=' + q, PlayStation: 'https://store.playstation.com/pt-br/search/' + q, Xbox: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Microsoft: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Nintendo: 'https://www.nintendo.com/pt-br/search/#q=' + q, Epic: 'https://store.epicgames.com/pt-BR/browse?q=' + q, GOG: 'https://www.gog.com/pt/games?query=' + q, Ubisoft: 'https://store.ubisoft.com/br/search?q=' + q, EA: 'https://www.ea.com/pt-br/games', 'Battle.net': 'https://shop.battle.net', Rockstar: 'https://store.rockstargames.com', Amazon: 'https://luna.amazon.com', 'itch.io': 'https://itch.io/search?q=' + q, Humble: 'https://www.humblebundle.com/store/search?search=' + q, Fanatical: 'https://www.fanatical.com/pt/search?search=' + q, IndieGala: 'https://www.indiegala.com', GamersGate: 'https://www.gamersgate.com' }[f] || 'https://www.google.com/search?q=' + q + '+' + encodeURIComponent(f); return abreUrl(u) }, atalho: async () => false, local: async () => false, desinstalar: async () => '', playnite: naoDa, gog: naoDa, quickSave: async () => false, pasta: async () => '', sair: async () => true, addons: naoDa,
+  assin: async () => W.web?.ass || { jogos: [], extra: {}, fontes: {}, lendo: false },
+  verNaLoja: async u => /^https:/.test(u) && abreUrl(u),
+  link: async x => { const u = x && x.u; return typeof u === 'string' && /^https:/.test(u) ? abreUrl(u) : false },
+  site: i => bom(async () => abreUrl(['https://howlongtobeat.com/', 'https://backloggd.com/settings/', 'https://www.grouvee.com/export/', 'https://infinitebacklog.net/', 'https://www.completionator.com/'][i])),
+  textoCopiado: () => bom(() => navigator.clipboard.readText()), abreTexto: () => bom(async () => { const f = await escolhe('.csv,.json,.tsv,.txt,.md'); return f ? (await f.text()).slice(0, 1e7) : '' }),
+  exportar: async t => t && typeof t.lista === 'string' ? !!baixa('jogos zerados.txt', '\ufeff' + t.lista.replace(/\r?\n/g, '\r\n')) : baixa('players-vault.csv', '\ufeff' + t, 'text/csv;charset=utf-8'),
+  skins: (a, x) => bom(async () => { const l = await Loja.le('skins') || []
+    if (a === 'lista') return l; if (a === 'salvar') { const f = x.arquivo || (String(x.skin?.nome || 'skin').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'skin') + ' ' + Date.now().toString(36) + '.json'; await Loja.poe('skins', [...l.filter(s => s.arquivo !== f), { arquivo: f, skin: x.skin }]); return f }
+    if (a === 'apagar') { await Loja.poe('skins', l.filter(s => s.arquivo !== x)); return true } if (a === 'exportar') return !!baixa((x.nome || 'skin') + '.json', JSON.stringify(x, null, 2), 'application/json')
+    if (a === 'importar') { const f = await escolhe('.json'); if (!f) return []; if (f.size > 9e6) throw Error('esse arquivo é grande demais para ser uma skin'); return [{ nome: f.name.replace(/\.json$/i, ''), skin: JSON.parse((await f.text()).replace(/^\uFEFF/, '')) }] }
+    if (a === 'imagem') { const f = await escolhe('image/*'); return f ? 'data:image/jpeg;base64,' + await reduz(f, false, 2200, 'image/jpeg') : '' } return true }),
+  perfil: (a, x) => bom(async () => { if (a === 'foto' || a === 'capa') { const f = await escolhe('image/*'); if (!f) return ''; const png = a === 'foto', n = a + '-' + Date.now().toString(36) + (png ? '.png' : '.jpeg'); await guardaImg('p:' + n, n, await reduz(f, png, png ? 512 : 1920, png ? 'image/png' : 'image/jpeg')); return n }
+    if (a === 'limpar') { for (const k of Object.keys(W.imgs)) if (k[0] === 'p' && !x.includes(k.slice(2))) delete W.imgs[k]; await Loja.poe('imgs', W.imgs); return true } throw Error(SO_PC) }),
+  save: a => bom(async () => { if (a === 'info') return { teste: false, web: true, pasta: '', quando: '' }; if (a === 'procura') return null
+    if (a === 'exportar') return baixa('Players Vault.save', await montaSave(), 'application/octet-stream'); if (a === 'abrir') { const f = await escolhe('.save'); if (!f) return ''; const r = await aplicaSave(await abreSave(f)); location.reload(); return r } return '' }),
+  atualiza: async a => a === 'chegou' ? {} : { ok: { atual: '', auto: false, nova: null } },
+  fora: (a, x) => bom(async () => a === 'jogados' ? W.web?.jogados || [] : a === 'geracoes' ? [] : a === 'procura' ? { l: [] } : a === 'retro' ? { l: [], n: 0 } : true),
+  horas: () => bom(async () => W.web?.horas || { PlayStation: { n: 0, h: 0 }, Xbox: { n: 0, h: 0 }, Nintendo: {} }),
+  conq: (a, x) => bom(async () => { const c = W.web?.conq || {}; if (a === 'info') return { info: c.info || {}, l: c.l || [], ex: c.ex || [], ini: c.ini || [], sf: c.sf || [] }; if (a === 'ganhas' || a === 'umJogo') return c.ganhas || {}; if (a === 'progresso') return c.progresso || []; if (a === 'minhasX') return c.minhasX || {}; if (a === 'dlcs') return { h: [], l: [] }; if (a === 'posse') return {}; if (a === 'semfim') return []
+    if (a === 'guia') return abreUrl('https://www.google.com/search?q=' + encodeURIComponent(x + ' trueachievements "Story Completed" achievement')); throw Error(SO_PC) }),
+  conta: (a, x) => bom(async () => {
+    if (a === 'le') return await Loja.le('conta') || null; if (a === 'guarda') { await Loja.poe('conta', x); return true } if (a === 'esquece') { await Loja.tira('conta'); await Loja.tira('ult'); return true }
+    if (a === 'ult') { if (x === undefined) return await Loja.le('ult') || null; if (x === null) await Loja.tira('ult'); else await Loja.poe('ult', x); return true }
+    if (a === 'copia') { const b = await Loja.le('base'); if (b && b.jogos.length) await Loja.poe('antes', { quando: new Date().toISOString(), base: b }); return true } if (a === 'web') return null
+    if (a === 'recebe') { await Loja.poe('web', W.web = x.web || W.web); const im = Object.fromEntries(Object.entries(W.imgs).filter(([, v]) => /^web-/.test(v.n))); for (const [n, b] of Object.entries(x.imgs || {})) im['p:' + n] = { n, b }; for (const [id, y] of Object.entries(x.c || {})) im['c:' + id] ||= { n: y.x.a, b: y.b }; W.imgs = im; await Loja.poe('imgs', im); const l = await Loja.le('skins') || [], tem = new Set(l.map(s => s.arquivo)); for (const [arquivo, t] of Object.entries(x.skins || {})) if (!tem.has(arquivo)) try { l.push({ arquivo, skin: JSON.parse(t) }) } catch {} await Loja.poe('skins', l); emite('recebeu', { capas: capasDe(W.base), d: W.web?.d || {}, ass: W.web?.ass }); return true }
+    if (a === 'pede') { let r; try { r = await fetch(x.rota, { method: x.m || 'GET', headers: { ...x.h, ...(x.j ? { 'content-type': 'application/json' } : {}) }, body: x.j ? JSON.stringify(x.j) : x.b ? Uint8Array.from(atob(x.b), c => c.charCodeAt(0)) : undefined, cache: 'no-store' }) } catch { throw Error('Não consegui falar com o site. Confira a internet.') }
+      const t = r.headers.get('content-type') || '', rev = +r.headers.get('x-rev') || 0; if (/octet-stream/.test(t)) { const u = new Uint8Array(await r.arrayBuffer()); let b = ''; for (let i = 0; i < u.length; i += 32768) b += String.fromCharCode(...u.subarray(i, i + 32768)); return { s: r.status, rev, b: btoa(b) } } const j = await r.json().catch(() => ({ erro: 'servidor' })); return { s: r.status, rev: j.rev ?? rev, j } }
+    throw Error('pedido desconhecido') }), aoReceber: ouvir('recebeu'),
+  lojas: () => bom(async () => ({})), pagina: () => bom(async () => ({ pronto: false, ligada: false, ops: {} }))
+}
+Object.assign(window, { imgDoPerfil, PonteWeb: { Loja, W, emite, abreSave, aplicaSave, confereSave, montaSave, capasDe } })
+})()
+
+const logoUrl = f => 'https://www.google.com/s2/favicons?sz=128&domain=' + ({ Steam: 'store.steampowered.com', Epic: 'store.epicgames.com', GOG: 'www.gog.com', Ubisoft: 'store.ubisoft.com', 'Battle.net': 'shop.battle.net', Microsoft: 'www.microsoft.com', Xbox: 'www.xbox.com', EA: 'www.ea.com', Rockstar: 'www.rockstargames.com', PlayStation: 'store.playstation.com', Nintendo: 'www.nintendo.com', Amazon: 'luna.amazon.com', 'itch.io': 'itch.io', Humble: 'www.humblebundle.com', Fanatical: 'www.fanatical.com', IndieGala: 'www.indiegala.com', GamersGate: 'www.gamersgate.com' }[f] || 'example.invalid')

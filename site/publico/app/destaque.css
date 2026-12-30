@@ -1,0 +1,30 @@
+/* Onde a cena de cada layout fica no destaque. O desenho e os tempos são da pasta "cenas", que não se edita aqui. */
+.cenaN{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;position:relative}.cenaN .cn{text-align:center}
+.dBloco.comCn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 34px;align-items:center;width:100%;min-width:0}
+/* O nome no lugar da capa e a capa inteira vêm da pasta "cenas"; daqui vão só as cores da paleta. */
+.cenaN{--destaque:var(--acao);--sobreDestaque:var(--acaot)}
+/* Capa deitada no arco do castelo: longe das pedras dos lados. */
+.cenaN .cn.deitada[data-cena=medieval] .cn-f img{left:8%;width:84%}
+/* Depois de aberta, a cena fica parada: esconder e mostrar o destaque não repete a animação. */
+.cn.pronta *,.cn.pronta *::before{animation:none!important}.cn[data-cena=cartaz].pronta .cn-1{opacity:0}
+[data-layout=refugio] .dBloco.comCn{grid-template-columns:420px minmax(0,1fr);gap:0;align-items:stretch}[data-layout=refugio] .cenaN .cn{width:350px;max-width:none;margin-left:46px}
+[data-layout=revista] .dBloco.comCn{grid-template-columns:minmax(0,1fr);gap:0}[data-layout=revista] .cenaN{justify-items:end;padding:22px 26px 6px 0;overflow:hidden}[data-layout=revista] .cenaN .cn{width:300px}
+[data-layout=cyberpunk] .dBloco.comCn{grid-template-columns:minmax(0,40%) minmax(0,1fr)}[data-layout=cyberpunk] .comCn>.dTexto{width:auto;order:1}[data-layout=cyberpunk] .comCn>.cenaN{order:2}
+[data-layout=medieval] .dBloco.comCn,[data-layout=terminal] .dBloco.comCn{grid-template-columns:minmax(0,1fr)}[data-layout=terminal] .cenaN{justify-items:start}
+[data-layout=fliperama] .dBloco.comCn{grid-template-columns:minmax(0,1fr) auto}[data-layout=fliperama] .comCn>.dTexto{max-width:none;order:1}[data-layout=fliperama] .comCn>.cenaN{order:2;margin-right:22px}
+[data-layout=cordel] .dBloco.comCn{grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:18px 30px}
+/* Locadora: uma prateleira própria, abaixo do cabeçalho. O resto da tela não muda. */
+[data-layout=locadora] #frente{display:grid;gap:12px;padding:18px 24px 0;container-type:inline-size}[data-layout=locadora] #frente:has(#bDest[hidden]){padding:0}
+[data-layout=locadora] #destaque{background:var(--papel);color:var(--tinta);border:3px solid var(--risco);box-shadow:6px 6px 0 var(--risco);padding:22px 28px;margin-right:6px;overflow:visible}[data-layout=locadora] #destaque[hidden]{display:none}[data-layout=locadora] #destaque h2{font-size:clamp(26px,3.4vw,46px);line-height:1.08;padding-bottom:.14em}
+@container (max-width:1240px){[data-layout=fliperama] .cenaN .cn{width:300px}}
+@container (max-width:900px){[data-layout=refugio] .dBloco.comCn{grid-template-columns:292px minmax(0,1fr)}[data-layout=refugio] .cenaN .cn{width:246px;margin-left:30px}[data-layout=cyberpunk] .dBloco.comCn{grid-template-columns:minmax(0,1fr) 290px}[data-layout=cyberpunk] .cenaN .cn{width:290px}}
+@container (max-width:700px){.dBloco.comCn,#frente #destaque .dBloco.comCn{grid-template-columns:minmax(0,1fr)}#frente .comCn>.cenaN{order:0;margin:0}#frente .comCn>.dTexto{order:1}[data-layout=revista] .cenaN{justify-items:center;padding:16px 0 4px 40px}}
+/* Painel e Mesa: a cena entra no lugar da arte. Menu lateral, Compacto e Blocos: destaque próprio, sem mexer no cabeçalho. */
+[data-layout=painel] .dBloco.comCn{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--acao);border-radius:var(--r2);padding:18px 18px 0;align-content:start}[data-layout=painel] .comCn>.dTexto{padding:14px 2px 20px}[data-layout=painel] .cenaN .cn{width:100%;max-width:340px}
+[data-layout=mesa] .dBloco.comCn{grid-template-columns:minmax(0,1fr);gap:14px}[data-layout=mesa] .cenaN{justify-items:start}[data-layout=mesa] .cenaN .cn{width:100%;max-width:340px}
+[data-layout=original] #frente,[data-layout=lateral] #frente,[data-layout=compacta] #frente,[data-layout=blocos] #frente{display:grid;gap:12px;padding:18px 24px 0;container-type:inline-size}
+[data-layout=original] #destaque,[data-layout=lateral] #destaque,[data-layout=compacta] #destaque,[data-layout=blocos] #destaque{background:var(--papel);border:1px solid var(--risco);border-radius:var(--r2);padding:20px 26px}[data-layout=blocos] #destaque{border:0;border-radius:var(--r3)}
+[data-layout=original] #destaque h2,[data-layout=lateral] #destaque h2,[data-layout=compacta] #destaque h2,[data-layout=blocos] #destaque h2{font-size:clamp(26px,3.2vw,44px);line-height:1.1}
+:is([data-layout=original],[data-layout=lateral],[data-layout=compacta],[data-layout=blocos]) #destaque[hidden]{display:none}:is([data-layout=original],[data-layout=lateral],[data-layout=compacta],[data-layout=blocos]) #frente:has(#bDest[hidden]){padding:0}
+/* Cinema: a capa no lugar da imagem larga, quando o jogo não tem uma. */
+.cena:has(.aFundo){background-image:none!important}.cena .aFundo,.cena .aLarga{position:absolute;inset:0}.cena .aFundo{filter:blur(26px) brightness(.62) saturate(1.15);transform:scale(1.15)}.cena .aCapa{position:absolute;right:9%;top:4%;width:auto!important;height:62%!important;aspect-ratio:auto;object-fit:contain!important;border-radius:var(--r1);box-shadow:0 10px 34px #000a}

@@ -1,0 +1,24 @@
+// O que muda na tela quando ela roda no site: some o que depende do Windows e entra "Trazer meus jogos".
+document.body.classList.add('web')
+const BAIXAR = '/baixar'
+const semBotoes = (c, textos) => { for (const b of c.querySelectorAll('button')) if (textos.some(t => t.test(b.textContent))) b.remove() }
+async function importaDoPrograma() { const r = await window.estante.save('abrir'); if (r.erro) avisar(r.erro) }
+telaBusca = function () {
+  const d = $('#busca'), op = (tit, txt, bot, f, forte) => el('div', { class: 'caixa trz' }, el('div', {}, el('b', {}, tit), el('p', {}, txt)), el('button', { class: forte ? 'forte' : '', onclick: f }, bot)), vai = f => () => { d.close(); f() }
+  d.replaceChildren(el('h2', {}, 'Trazer meus jogos'),
+    typeof telaConta === 'function' ? op('Entrar na minha conta', 'O jeito mais fácil: o programa lê as lojas no seu computador e a lista aparece aqui sozinha.', 'Entrar ou criar', vai(() => telaConta()), true) : '',
+    op('Importar do programa', 'No programa, abra Configurações, Geral, Seu save e clique em "Salvar uma cópia…". Depois escolha aqui esse arquivo.', 'Escolher arquivo', importaDoPrograma),
+    op('Colar ou importar uma lista', 'De um texto, planilha ou de sites como HowLongToBeat e Backloggd.', 'Colar lista', vai(() => { mudaAba('log', true); telaCola() })),
+    op('Adicionar um por um', 'Escreva o nome e a loja. A capa aparece sozinha quando a Steam tem o jogo.', 'Adicionar jogo', vai(() => ficha())),
+    el('p', { class: 'dicaT' }, 'As lojas não deixam um site ler os seus jogos. Por isso a leitura da Steam, PlayStation, Epic e outras acontece no ', el('a', { href: BAIXAR }, 'programa para Windows'), ', que é gratuito.'),
+    el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Fechar'))); if (!d.open) d.showModal()
+}
+blocoAtu = () => el('div', { class: 'caixa', id: 'cAtu' }, el('p', {}, el('b', {}, 'Você está no site. '), 'O programa para Windows lê as suas lojas e abre os jogos.'), el('div', { class: 'cons' }, el('a', { class: 'botA', href: BAIXAR }, 'Baixar o programa')))
+blocoSave = () => el('div', { class: 'grupoS' }, el('h3', {}, 'Seus dados neste navegador'), el('div', { class: 'caixa', id: 'cSave' }, el('p', {}, 'A sua lista fica guardada neste navegador. Se você limpar os dados dele, ela some daqui.'), el('div', { class: 'cons' }, el('button', { onclick: () => window.estante.save('exportar') }, 'Salvar uma cópia…'), el('button', { id: 'svAbre', onclick: importaDoPrograma }, 'Importar do programa…'))))
+{ const antes = confGeral; confGeral = c => { antes(c); let some = false; for (const e of [...c.children]) { if (e.tagName === 'H3') some = /^(Horas do Playnite|Lojas e logins|Backlog automático|Horas )/.test(e.textContent); if (some) e.remove() } semBotoes(c, [/^Abrir pasta dos dados/, /^Tentar de novo as que faltam/]) } }
+$('#bBusca').textContent = 'Trazer jogos'
+// Toque longo abre o menu do jogo no iPhone, que não avisa o clique direito.
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) { let t = 0, p; const para = () => clearTimeout(t); addEventListener('touchstart', e => { para(); if (e.touches.length > 1) return; const o = e.touches[0], alvo = e.target; p = [o.clientX, o.clientY]; t = setTimeout(() => alvo.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: p[0], clientY: p[1] })), 550) }, { passive: true }); addEventListener('touchmove', e => { const o = e.touches[0]; if (p && Math.hypot(o.clientX - p[0], o.clientY - p[1]) > 10) para() }, { passive: true }); addEventListener('touchend', para); addEventListener('touchcancel', para) }
+window.estante.aoReceber(x => { CP = x.capas; D = x.d; pintar(); if (x.ass) chegouAss(x.ass) })
+// Capa que não abriu: volta a mostrar o nome do jogo no lugar da imagem quebrada.
+const ruins = new Set(); addEventListener('error', e => { const i = e.target; if (!(i instanceof HTMLImageElement)) return; const c = i.closest('.capa[data-id]'), id = c && c.dataset.id; if (id && CP[id] && i.src === new URL(CP[id], location.href).href) { ruins.add(CP[id]); delete CP[id]; clearTimeout(tRuim); tRuim = setTimeout(() => B && $('dialog[open]') === null && pintar(), 400) } else i.style.visibility = 'hidden' }, true); let tRuim = 0

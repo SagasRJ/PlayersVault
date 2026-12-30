@@ -1,0 +1,42 @@
+/* Só no site */
+.web .ctabs [data-c=lojas],.web .ctabs [data-c=addons],.web #bAtu,.web #lgPag{display:none!important}
+.trz{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:10px 0}.trz p{margin:4px 0 0;max-width:52ch}.trz button{flex:none}.botA{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--acao);color:var(--acaot);font-weight:600;text-decoration:none}
+@media(max-width:560px){.trz{flex-direction:column;align-items:stretch}}
+/* Celular: cabeçalho enxuto e as abas embaixo, ao alcance do polegar */
+@media(max-width:700px){
+html,body{overflow-x:clip}
+.web{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+.web header{padding:8px 12px 0!important;margin:0!important;width:auto!important;border-radius:0}
+.web .topoH{margin:0 0 8px!important;min-height:44px;gap:8px;padding:0!important}
+.web .setas{display:none!important}
+.web .logo{flex:1;min-width:0}.web header h1{display:block!important;min-width:0}.web header h1 svg{height:17px!important;max-width:100%}.web .logo>svg{width:34px!important;height:34px!important}
+.web #bPerfil{flex:none}
+.web .topoH #abas{position:fixed;inset:auto 0 0 0;z-index:40;display:flex;gap:0;margin:0!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--topo);border:0;border-top:1px solid color-mix(in srgb,var(--topot) 22%,transparent);border-radius:0;box-shadow:none}
+.web .topoH #abas button{flex:1;flex-direction:column;gap:2px;min-height:52px;padding:2px;font-size:12px;line-height:1.1;letter-spacing:0;border-radius:6px;transform:none;justify-content:center;min-width:0}
+.web .topoH #abas button span{display:block!important;font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;clip:auto!important;opacity:1!important}
+.web header .linha{display:grid!important;grid-template-columns:1fr 1fr 46px;gap:8px;padding:0!important}.web header .linha #q{grid-column:1/-1;width:100%;min-width:0;max-width:none}.web header .linha button{width:auto;min-width:0;padding:0 8px;font-size:14px;white-space:nowrap}.web #bMais{display:grid;place-items:center;padding:0!important}.web #bMais span{display:none}
+.web nav#plat{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important;margin-inline:0!important}.web nav#plat::-webkit-scrollbar{display:none}.web nav#plat>*{flex:none}
+.web .filtros{padding-inline:12px!important}.web main,.web #ass,.web #est,.web #log,.web #perfil,.web #frente{padding-inline:12px!important;margin-inline:0!important}
+.web .filaUm{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}.web .filaUm>*{flex:none}
+.web .filaDois{display:flex!important;flex-wrap:wrap;gap:10px}.web .filaDois .gp{max-width:100%;flex-wrap:wrap;border:0;padding-inline:0}.web .gp select{max-width:46vw}
+.web .grade{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:12px 10px!important}
+.web dialog{max-width:100vw!important;width:min(640px,100vw)!important;max-height:100dvh!important;margin:auto!important}
+.web .capaPV{width:100%;height:auto;object-fit:contain}
+.web #painel,.web #lgLado{left:0;width:100%!important;max-width:none;bottom:calc(60px + env(safe-area-inset-bottom))!important}
+.web.comDet main{display:block!important}.web #detalhe{position:static!important;max-height:none!important;margin-bottom:16px}
+.web #lista:not(.grade):not(.lado)>li:not(.gr){grid-template-columns:44px minmax(0,1fr)!important}.web #lista:not(.grade):not(.lado)>li:not(.gr)>:nth-child(n+3){grid-column:2}
+.web #aviso,.web #andamento{bottom:calc(72px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px)}
+.web .ctabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}
+.web input,.web select,.web textarea{font-size:16px!important}
+.web header{position:sticky!important;inset:0 0 auto 0!important;display:block!important;overflow:visible!important}.web .topoH{display:flex!important}.web main,.web #ass,.web #est,.web #log,.web #perfil,.web #frente,.web .filtros{margin-left:0!important}
+.web[data-layout=lateral] #abas{flex-direction:row}.web[data-layout=lateral]{padding-left:0!important}.web .topoH #abas button{border-left:0!important}
+.web .filaDois .rot{display:none}.web .filaDois .gp{margin-inline:0!important;border:0!important}
+.web #frente{grid-template-columns:minmax(0,1fr)!important}.web[data-layout=medieval] #frente{margin:12px!important;padding:16px 46px!important}.web #frente>*{grid-column:1!important;grid-row:auto!important}
+.web[data-layout=lateral] nav#plat{display:flex;flex-direction:row}
+.web #menu{max-width:calc(100vw - 12px);max-height:calc(100dvh - 80px);overflow:auto}.web #menu .sub{position:static!important;box-shadow:none;border:0;margin-left:18px;width:auto;max-height:none}
+.web .filaDois>.gp{left:0!important;padding-left:0!important;margin-right:0!important}
+.web #tem.bvD .capaPV{height:auto!important;aspect-ratio:5/2}
+.web .lays:not(.bv){display:grid;grid-template-columns:1fr 1fr}.web .lays:not(.bv) button{width:auto}
+.web #bDest{z-index:1}.web #bMais::before,.web #bMais::after{display:none!important}
+.web #menu{inset:auto 8px calc(72px + env(safe-area-inset-bottom)) 8px!important;width:auto!important;max-width:none}.web #menu button{min-height:44px}
+}

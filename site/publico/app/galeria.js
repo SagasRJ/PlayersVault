@@ -1,0 +1,10 @@
+// Avatares e capas prontos: desenhos próprios, guardados dentro do app. No perfil ficam como 'g:nome'.
+const AVATARES = { mascara: 'Sobrevivente', robo: 'Robô', astro: 'Astronauta', cavaleiro: 'Cavaleiro', mago: 'Mago', ninja: 'Ninja', samurai: 'Samurai', pirata: 'Pirata', viking: 'Viking', vampiro: 'Vampira', alien: 'Alienígena', dragao: 'Dragão', caveira: 'Caveira', fantasma: 'Fantasma', mumia: 'Múmia', pixel: 'Herói de pixels', controle: 'Controle', gosma: 'Gosma', gato: 'Gato', raposa: 'Raposa', panda: 'Panda', coruja: 'Coruja', polvo: 'Polvo', cacto: 'Cacto', p1: 'Fone azul', p2: 'Cachos', p3: 'Cabelo rosa', p4: 'Barba ruiva', p5: 'Boné', p6: 'Óculos', p7: 'Véu', p8: 'Vovó gamer' }
+const CAPASP = { ermo: 'Ermo', cidade: 'Cidade ao luar', neon: 'Cidade neon', castelo: 'Castelo à noite', espaco: 'Espaço', retro: 'Estrada retrô', serra: 'Serra ao entardecer', aurora: 'Aurora', mata: 'Floresta na névoa', mar: 'Fundo do mar', deserto: 'Dunas', blocos: 'Mundo de blocos', colecao: 'Coleção na estante', botoes: 'Botões', circuito: 'Circuito', ondas: 'Ondas coloridas' }
+const imgPerfil = (x, tipo) => x.startsWith('g:') ? 'galeria/' + (tipo === 'foto' ? 'av-' + (AVATARES[x.slice(2)] ? x.slice(2) : 'p1') : 'cp-' + (CAPASP[x.slice(2)] ? x.slice(2) : 'ermo')) + '.svg' : '' + imgDoPerfil(x)
+// Grade para escolher. "muda" recebe a escolha; a marcada é a que estiver em p.
+function galeria(p, tipo, muda) {
+  const lista = tipo === 'foto' ? AVATARES : CAPASP, g = el('div', { class: 'gal ' + (tipo === 'foto' ? 'galF' : 'galC'), role: 'group', 'aria-label': tipo === 'foto' ? 'Avatares prontos' : 'Capas prontas' })
+  const marca = () => { for (const b of g.children) b.setAttribute('aria-pressed', String(p[tipo] === 'g:' + b.dataset.g)) }
+  g.append(...Object.entries(lista).map(([k, t]) => { const i = el('img', { alt: '', loading: 'lazy', draggable: false }); i.src = imgPerfil('g:' + k, tipo); return el('button', { 'data-g': k, title: t, 'aria-label': t, onclick: () => { p[tipo] = 'g:' + k; marca(); muda() } }, i) })); marca(); g.marca = marca; return g
+}
