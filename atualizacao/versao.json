@@ -1,9 +1,9 @@
 {
- "versao": "1.89.0",
+ "versao": "1.89.1",
  "data": "2026-12-30",
- "notas": "- O Player's Vault agora também abre no navegador, inclusive no celular: playersvault.sagasrj.workers.dev\n- Conta (em Configurações, Geral): a biblioteca, o backlog e o visual ficam iguais no programa e no site. Não precisa de e-mail.\n- \"Salvar uma cópia…\" agora leva capas e informações para importar no site.",
- "arquivo": "players-vault-1.89.0.pv",
- "tamanho": 2734483,
- "sha256": "6a60e2c42bc770c46e684d1a4ed3c4dd8af952b0ca53d3165ac1da8a83aba430",
+ "notas": "- O botão da primeira tela agora diz \"Entrar ou criar conta\".",
+ "arquivo": "players-vault-1.89.1.pv",
+ "tamanho": 2734332,
+ "sha256": "595269b26a6e6a0ebbb808e6e432cc3832fd25ab676b9b8ec1367fc418c5f835",
  "electron": "45.8.2"
 }

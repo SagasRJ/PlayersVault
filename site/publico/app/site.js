@@ -6,7 +6,7 @@ async function importaDoPrograma() { const r = await window.estante.save('abrir'
 telaBusca = function () {
   const d = $('#busca'), op = (tit, txt, bot, f, forte) => el('div', { class: 'caixa trz' }, el('div', {}, el('b', {}, tit), el('p', {}, txt)), el('button', { class: forte ? 'forte' : '', onclick: f }, bot)), vai = f => () => { d.close(); f() }
   d.replaceChildren(el('h2', {}, 'Trazer meus jogos'),
-    typeof telaConta === 'function' ? op('Entrar na minha conta', 'O jeito mais fácil: o programa lê as lojas no seu computador e a lista aparece aqui sozinha.', 'Entrar ou criar', vai(() => telaConta()), true) : '',
+    typeof telaConta === 'function' ? op('Entrar ou criar conta', 'O jeito mais fácil: o programa lê as lojas no seu computador e a lista aparece aqui sozinha.', 'Entrar ou criar', vai(() => telaConta()), true) : '',
     op('Importar do programa', 'No programa, abra Configurações, Geral, Seu save e clique em "Salvar uma cópia…". Depois escolha aqui esse arquivo.', 'Escolher arquivo', importaDoPrograma),
     op('Colar ou importar uma lista', 'De um texto, planilha ou de sites como HowLongToBeat e Backloggd.', 'Colar lista', vai(() => { mudaAba('log', true); telaCola() })),
     op('Adicionar um por um', 'Escreva o nome e a loja. A capa aparece sozinha quando a Steam tem o jogo.', 'Adicionar jogo', vai(() => ficha())),
