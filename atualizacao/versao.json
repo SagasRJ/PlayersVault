@@ -1,9 +1,9 @@
 {
- "versao": "1.88.0",
+ "versao": "1.88.1",
  "data": "2026-12-30",
- "notas": "- Quem quiser pode apoiar o projeto com um Pix: botão \"Apoiar\" no topo das Configurações e um quadro no fim da biblioteca. Um convite aparece uma única vez. É opcional e não libera nada a mais.",
- "arquivo": "players-vault-1.88.0.pv",
- "tamanho": 2724196,
- "sha256": "65c3455cc05eea8339c7cea53c3963608b8c016640f2c7c1be8c3865a37d6af3",
+ "notas": "- Ajuste no texto do quadro de apoio.",
+ "arquivo": "players-vault-1.88.1.pv",
+ "tamanho": 2724106,
+ "sha256": "9dcfe93cd5fdf2e43d18096c0bb5591576c80e0a34fc15110e3bf9319a60db6a",
  "electron": "45.8.2"
 }
