@@ -1,9 +1,9 @@
 {
- "versao": "1.87.1",
+ "versao": "1.88.0",
  "data": "2026-12-30",
- "notas": "- PS Plus: só conta como vazamento a notícia que diz que a informação veio do billbil-kun. Se a fonte for outra pessoa, ou não estiver clara, o jogo não aparece.\n- PS Plus: o app entende melhor como cada site escreve os vazamentos e deixa passar menos jogos.",
- "arquivo": "players-vault-1.87.1.pv",
- "tamanho": 2716680,
- "sha256": "173cdeb77d5734b7265e6f8b750343948a1f9c03659bd2e0b51ff073ce22a63c",
+ "notas": "- Quem quiser pode apoiar o projeto com um Pix: botão \"Apoiar\" no topo das Configurações e um quadro no fim da biblioteca. Um convite aparece uma única vez. É opcional e não libera nada a mais.",
+ "arquivo": "players-vault-1.88.0.pv",
+ "tamanho": 2724196,
+ "sha256": "65c3455cc05eea8339c7cea53c3963608b8c016640f2c7c1be8c3865a37d6af3",
  "electron": "45.8.2"
 }
