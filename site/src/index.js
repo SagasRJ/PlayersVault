@@ -46,6 +46,7 @@ export class Banco extends DurableObject {
   cPoe(u, a, p, rev, b, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; if (!this.cabe('g' + u, 3000)) return { erro: 'limite' }; const x = this.q('SELECT rev FROM parte WHERE u = ? AND p = ?', u, p)[0], at = x ? x.rev : 0; if (rev !== -1 && rev !== at) return { erro: 'mudou' }
     this.ctx.storage.transactionSync(() => { this.q('DELETE FROM pedaco WHERE u = ? AND p = ?', u, p); for (let i = 0, k = 0; i < b.byteLength; i += PED) this.q('INSERT INTO pedaco VALUES (?, ?, ?, ?)', u, p, k++, b.slice(i, i + PED)); this.q('INSERT OR REPLACE INTO parte VALUES (?, ?, ?, ?)', u, p, at + 1, b.byteLength) }); return { rev: at + 1 } }
   cSenha(u, a, na, kw, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; this.q('UPDATE conta SET a = ?, kw = ? WHERE u = ?', na, kw, u); return { ok: true } }
+  cTira(u, a, p, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte']) this.q('DELETE FROM ' + t + ' WHERE u = ? AND p = ?', u, p); return { ok: true } }
   cApaga(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte', 'conta']) this.q('DELETE FROM ' + t + ' WHERE u = ?', u); return { ok: true } }
 }
 
@@ -57,11 +58,15 @@ async function corpo(req, max) { if (+req.headers.get('content-length') > max) r
 
 const HEX = /^[a-f0-9]{64}$/, ST = { senha: 401, limite: 429, mudou: 409, existe: 409.1 }
 const RC = r => J(r, r.erro === 'existe' ? 400 : r.erro ? Math.floor(ST[r.erro] || 400) : 200)
+// A mesma conta vale no Quick Save, que mora em outro endereço. Pode ser aberto a qualquer origem: não há cookie, e sem o nome e a prova da senha nada responde.
+const deFora = r => { r = new Response(r.body, r); for (const [k, v] of [['access-control-allow-origin', '*'], ['access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS'], ['access-control-allow-headers', 'authorization, content-type, x-rev'], ['access-control-expose-headers', 'x-rev'], ['access-control-max-age', '86400']]) r.headers.set(k, v); return r }
+// Partes: b e w são do Player's Vault; q é do Quick Save. Um nunca mexe na parte do outro.
 async function conta(req, p, url, ip, db) {
   if (p === '/api/conta/cria' || p === '/api/conta/entra') { if (req.method !== 'POST') return J({ erro: 'nao' }, 405); const b = await corpo(req, 2000), nome = b && slug(b.u); if (!b || !slugBom(nome) || nome !== b.u) return J({ erro: 'nome' }, 400); if (!HEX.test(b.a)) return J({ erro: 'senha' }, 400); const a = await sha(b.a); if (p.endsWith('entra')) return RC(await db.cEntra(nome, a, ip)); if (typeof b.kw !== 'string' || b.kw.length > 200) return J({ erro: 'dados' }, 400); return RC(await db.cCria(nome, a, b.kw, ip)) }
-  const k = /^Perfil ([a-z0-9-]{3,30}):([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'senha' }, 401); const nome = k[1], a = await sha(k[2]), d = /^\/api\/conta\/dados\/([bw])$/.exec(p)
+  const k = /^Perfil ([a-z0-9-]{3,30}):([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'senha' }, 401); const nome = k[1], a = await sha(k[2]), d = /^\/api\/conta\/dados\/([bwq])$/.exec(p)
   if (d && req.method === 'GET') { const r = await db.cLe(nome, a, d[1], +url.searchParams.get('rev') || 0, ip); return r.b ? new Response(new Blob(r.b), { headers: { 'content-type': 'application/octet-stream', 'x-rev': String(r.rev), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } }) : RC(r) }
   if (d && req.method === 'PUT') { if (+req.headers.get('content-length') > MAXC) return J({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (!b.byteLength) return J({ erro: 'dados' }, 400); if (b.byteLength > MAXC) return J({ erro: 'grande' }, 413); return RC(await db.cPoe(nome, a, d[1], Number(req.headers.get('x-rev')) || 0, b, ip)) }
+  if (d && req.method === 'DELETE') return RC(await db.cTira(nome, a, d[1], ip))
   if (p === '/api/conta/senha' && req.method === 'POST') { const b = await corpo(req, 2000); return b && HEX.test(b.a) && typeof b.kw === 'string' && b.kw.length <= 200 ? RC(await db.cSenha(nome, a, await sha(b.a), b.kw, ip)) : J({ erro: 'dados' }, 400) }
   if (p === '/api/conta' && req.method === 'DELETE') return RC(await db.cApaga(nome, a, ip)); return J({ erro: 'nao' }, 404)
 }
@@ -81,7 +86,7 @@ export default {
       if (p.startsWith('/api/')) {
         if (p === '/api/denuncia' && req.method === 'POST') { if (req.headers.get('sec-fetch-site') !== 'same-origin') return J({ erro: 'nao' }, 403); const b = await corpo(req, 5000), m = String((b && b.motivo) || '').slice(0, 500).trim(); return b && m ? J(await db.denuncia(slug(b.slug), m, ip)) : J({ erro: 'dados' }, 400) }
         if (p === '/api/jogo' && req.method === 'GET') return await jogo(u, ip, db)
-        if (p.startsWith('/api/conta')) return await conta(req, p, u, ip, db)
+        if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db))
         // O resto é só do programa: a chave secreta fica no PC da pessoa e aqui só existe o resumo dela.
         const k = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'chave' }, 401); const dono = await sha(k[1])
         if (p === '/api/pagina' && req.method === 'PUT') { const b = await corpo(req, MAX), d = pagina(b), s = slug(b && b.slug); if (!d) return J({ erro: 'dados' }, 400); if (!slugBom(s)) return J({ erro: 'nome' }, 400); const t = JSON.stringify(d); if (t.length > MAX) return J({ erro: 'grande' }, 413); return J(await db.salvar(dono, s, t, ip)) }
