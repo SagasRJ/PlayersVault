@@ -1,9 +1,9 @@
 {
- "versao": "1.89.1",
+ "versao": "1.89.2",
  "data": "2026-12-30",
- "notas": "- O botão da primeira tela agora diz \"Entrar ou criar conta\".",
- "arquivo": "players-vault-1.89.1.pv",
- "tamanho": 2734332,
- "sha256": "595269b26a6e6a0ebbb808e6e432cc3832fd25ab676b9b8ec1367fc418c5f835",
+ "notas": "- Correção: entrar com uma conta criada no site trocava o perfil e o visual do computador. Agora ficam os do lado que tem os seus jogos.\n- Se isso já aconteceu com você, o programa oferece os de antes ao abrir.",
+ "arquivo": "players-vault-1.89.2.pv",
+ "tamanho": 2735304,
+ "sha256": "829390a2769814fc3372591faa13c53df05147717c0a034bdf0cc01960869dd4",
  "electron": "45.8.2"
 }

@@ -17,6 +17,7 @@ const Conta = (() => {
   const tres = (u, m, d, vence) => J(m) === J(d) ? m : J(u) === J(m) ? d : J(u) === J(d) ? m : vence === 'm' ? m : d
   function objeto(u = {}, m = {}, d = {}, vence, fora) { const r = {}; for (const k of new Set([...Object.keys(m), ...Object.keys(d)])) { const v = fora && fora.has(k) ? m[k] : tres(u[k], m[k], d[k], vence); if (v !== undefined) r[k] = v } return r }
   const poeMapa = b => new Map([...b.jogos.map(g => [g.id, { q: 'jogos', g }]), ...(b.fora || []).map(g => [g.id, { q: 'fora', g }])])
+  // Na primeira vez não há "como estava": perfil e visual ficam com o lado que tem mais jogos, para uma conta recém-criada e vazia não trocar os do computador.
   // u = como estava na última vez em que os dois combinaram; m = aqui; d = na conta. Só um lado mudou: vale ele. Os dois mudaram o mesmo jogo: junta campo por campo.
   function mescla(u, m, d) {
     const U = u ? poeMapa(u) : new Map(), M = poeMapa(m), D = poeMapa(d), r = { ...d, jogos: [], fora: [] }
@@ -27,7 +28,7 @@ const Conta = (() => {
       if (v) r[v.q].push(v.g) }
     const ord = new Map(m.jogos.map((g, i) => [g.id, i])); r.jogos.sort((a, b) => (ord.get(a.id) ?? 1e9) - (ord.get(b.id) ?? 1e9))
     const iu = new Set((u && u.ignorados) || []), im = new Set(m.ignorados), id = new Set(d.ignorados); r.ignorados = [...new Set([...im, ...id])].filter(x => !(iu.has(x) && (!im.has(x) || !id.has(x))))
-    r.cfg = objeto(u?.cfg, m.cfg, d.cfg, u ? 'm' : 'd', LOCAIS); r.ultima = {}; for (const k of new Set([...Object.keys(m.ultima || {}), ...Object.keys(d.ultima || {})])) r.ultima[k] = [(m.ultima || {})[k] || '', (d.ultima || {})[k] || ''].sort().pop(); return r
+    r.cfg = objeto(u?.cfg, m.cfg, d.cfg, u || m.jogos.length > d.jogos.length ? 'm' : 'd', LOCAIS); r.ultima = {}; for (const k of new Set([...Object.keys(m.ultima || {}), ...Object.keys(d.ultima || {})])) r.ultima[k] = [(m.ultima || {})[k] || '', (d.ultima || {})[k] || ''].sort().pop(); return r
   }
   // Metade da lista sumiu de uma vez: é mais provável um arquivo perdido do que a pessoa ter tirado tudo. Aí nada é apagado, e a lista daqui ganha uma cópia.
   const sumiu = (era, b) => !!era && era.jogos.length > 9 && b.jogos.length < era.jogos.length / 2
@@ -51,14 +52,18 @@ const Conta = (() => {
     } catch (e) { conta({ indo: false, erro: e.s === 401 ? 'A senha desta conta mudou, ou a conta foi apagada. Saia e entre de novo.' : e.message }) }
   }
   const roda = forca => fila = fila.then(() => vai(forca)).catch(() => {})
-  async function liga() { const r = await window.estante.conta('le'); E = r.ok || null; if (E) roda(true); conta({}) }
+  async function liga() { const r = await window.estante.conta('le'); E = r.ok || null; if (E && !E.v) await devolve(); if (E) roda(true); conta({}) }
+  // Até a 1.89.1, entrar com uma conta criada no site trocava o perfil e o visual do computador. Pergunta uma vez se a pessoa quer os de antes.
+  const VISUAL = ['perfil', 'layout', 'skins', 'tem', 'vista', 'lojaTexto', 'ordemPlat', 'ordemAbas']
+  async function devolve() { const a = (await window.estante.conta('antigo', VISUAL.map(k => [k, B.cfg[k]]))).ok; E.v = 2; await guarda(); if (!a) return; const d = $('#contaD'), nome = a.cfg.perfil && a.cfg.perfil.nick
+    await new Promise(ok => { d.addEventListener('close', ok, { once: true }); d.replaceChildren(el('h2', {}, 'Quer o seu perfil de antes?'), el('p', {}, 'Ao entrar na conta, o perfil e o visual deste computador podem ter sido trocados pelos do site. Encontrei os de antes' + (nome ? ', com o nome ' : ''), nome ? el('b', {}, nome) : '', '. Os seus jogos não mudam.'), el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Ficar como está'), el('button', { class: 'forte', id: 'ctVolta', onclick: async () => { for (const k of VISUAL) if (k in a.cfg) B.cfg[k] = a.cfg[k]; await window.estante.salvar(B); Skin.aplica(); pintaBotaoPerfil(); topo(); d.close(); avisar('Perfil e visual de volta') } }, 'Usar os de antes'))); d.showModal() }) }
   setInterval(() => { if (!E || !B || document.hidden) return; if (J(paraMandar(B)) !== ultB || Date.now() - olhou > 3e5) roda(false) }, 20000)
   addEventListener('focus', () => { if (E && Date.now() - olhou > 6e4) roda(false) })
-  async function cria(nome, senha) { const u = nomeC(nome); if (u.length < 3) throw Error(DIZ.nome); if (senha.length < 8) throw Error('Use pelo menos 8 letras ou números na senha.'); const k = await chaves(u, senha), dk = crypto.getRandomValues(new Uint8Array(32)); await pede('/api/conta/cria', { m: 'POST', j: { u, a: k.prova, kw: b64c(await fecha(k.cad, dk)) } }); E = { u, prova: k.prova, dk: b64c(dk), rb: 0, rw: 0 }; ult = null; await window.estante.conta('ult', null); await guarda(); await vai(true); return u }
+  async function cria(nome, senha) { const u = nomeC(nome); if (u.length < 3) throw Error(DIZ.nome); if (senha.length < 8) throw Error('Use pelo menos 8 letras ou números na senha.'); const k = await chaves(u, senha), dk = crypto.getRandomValues(new Uint8Array(32)); await pede('/api/conta/cria', { m: 'POST', j: { u, a: k.prova, kw: b64c(await fecha(k.cad, dk)) } }); E = { u, prova: k.prova, dk: b64c(dk), rb: 0, rw: 0, v: 2 }; ult = null; await window.estante.conta('ult', null); await guarda(); await vai(true); return u }
   // Entra e diz o que há dos dois lados, para a pessoa escolher quando as duas bibliotecas são diferentes.
-  async function entra(nome, senha) { const u = nomeC(nome), k = await chaves(u, senha), r = await pede('/api/conta/entra', { m: 'POST', j: { u, a: k.prova } }); const dk = await abre(k.cad, deB64(r.j.kw)); E = { u, prova: k.prova, dk: b64c(dk), rb: 0, rw: 0 }; ult = null; const d = await desce('b', 0), aqui = B.jogos.length, la = d.o ? d.o.jogos.length : 0, ids = new Set(d.o ? d.o.jogos.map(g => g.id) : []), iguais = B.jogos.filter(g => ids.has(g.id)).length
+  async function entra(nome, senha) { const u = nomeC(nome), k = await chaves(u, senha), r = await pede('/api/conta/entra', { m: 'POST', j: { u, a: k.prova } }); const dk = await abre(k.cad, deB64(r.j.kw)); E = { u, prova: k.prova, dk: b64c(dk), rb: 0, rw: 0, v: 2 }; ult = null; const d = await desce('b', 0), aqui = B.jogos.length, la = d.o ? d.o.jogos.length : 0, ids = new Set(d.o ? d.o.jogos.map(g => g.id) : []), iguais = B.jogos.filter(g => ids.has(g.id)).length
     if (aqui && la && iguais < Math.min(aqui, la) / 2) { const x = E; E = null; return { aqui, la, usa: async qual => { E = x; await window.estante.conta('copia'); if (qual === 'conta') { E.rb = d.rev; ult = d.o; await troca({ ...d.o, cfg: { ...d.o.cfg, ...Object.fromEntries([...LOCAIS].filter(k => k in B.cfg).map(k => [k, B.cfg[k]])) } }) } else { E.rb = await sobe('b', d.rev, JSON.parse(J(paraMandar(B)))); ult = JSON.parse(J(paraMandar(B))) } await window.estante.conta('ult', ult); await guarda(); await vai(true) } } }
-    await window.estante.conta('ult', null); await guarda(); if (!aqui && la) await window.estante.conta('copia'); await vai(true); return null }
+    await window.estante.conta('ult', null); await guarda(); await window.estante.conta('copia'); await vai(true); return null }
   async function novaSenha(s) { if (s.length < 8) throw Error('Use pelo menos 8 letras ou números na senha.'); const k = await chaves(E.u, s); await pede('/api/conta/senha', { m: 'POST', h: auth(), j: { a: k.prova, kw: b64c(await fecha(k.cad, deB64(E.dk))) } }); E.prova = k.prova; await guarda() }
   const sai = async () => { E = null; ult = null; await window.estante.conta('esquece'); conta({ erro: '', em: 0 }) }, apaga = async () => { await pede('/api/conta', { m: 'DELETE', h: auth() }); await sai() }
   return { liga, cria, entra, sai, apaga, novaSenha, roda, mescla, sumiu, quem: () => E && E.u, st: () => st, aoMudar: f => { ouve.push(f) }, _nome: nomeC, _chaves: chaves }

@@ -301,5 +301,7 @@ app.whenReady().then(async () => { try {
     ok('conta: junta as mudanças dos dois lados sem perder nada', JSON.stringify(r) === JSON.stringify(['a{"est":"zerado"},b{"est":"jogando"},d{"nota":90,"fav":true},n{}', 'cinema', 'pc', 'y', 4, 'original', 'x', true, false]), JSON.stringify(r))
     ok('conta: a senha não aparece no que vai para o servidor', await js(`Conta._chaves('ana','minha-senha-1').then(k=>/^[a-f0-9]{64}$/.test(k.prova)&&k.cad.byteLength===32&&!k.prova.includes('minha')&&[...new Uint8Array(k.cad)].map(x=>x.toString(16).padStart(2,'0')).join('')!==k.prova)`))
     await js(`document.querySelectorAll('dialog[open]').forEach(d=>d.close());telaConf('geral')`); ok('Configurações: tem o bloco da conta', await js(`!!document.querySelector('#cConta #ctAbre')`)); await js(`$('#conf').close()`) }
+  { const r = await js(`(()=>{const g=i=>({id:'p'+i,nome:'p'+i,l:[],x:{},mod:''}),b=(n,c)=>({jogos:[...Array(n)].map((_,i)=>g(i)),fora:[],ignorados:[],ultima:{},cfg:c}),pc=b(5,{layout:'cinema',perfil:{nick:'PC'}}),site=b(0,{layout:'refugio',perfil:{nick:''}});return [Conta.mescla(null,pc,site).cfg,Conta.mescla(null,site,pc).cfg].map(c=>c.layout+c.perfil.nick).join()})()`)
+    ok('conta criada vazia no site não troca o perfil nem o visual do computador', r === 'cinemaPC,cinemaPC', r) }
   ok('nenhum erro nas telas', !erros.length, erros.slice(0, 3).join(' / ')) } catch (e) { ruins++; console.log('FALHOU: a prova parou: ' + (e.stack || e)) }
   console.log(ruins ? 'PROVA REPROVADA ' + ruins + ' de ' + n : 'PROVA OK ' + n); app.exit(ruins ? 1 : 0) })
