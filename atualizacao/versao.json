@@ -1,9 +1,9 @@
 {
- "versao": "1.90.1",
+ "versao": "1.90.2",
  "data": "2026-12-30",
- "notas": "- Correção: capas de alguns jogos antigos, vindas da Wikipédia, sumiam das listas depois de fechar o programa e não apareciam para os outros.\n- Conta: quem já entrou vê \"Conectado como\", e a tela da conta não começa mais pela troca de senha.",
- "arquivo": "players-vault-1.90.1.pv",
- "tamanho": 2755906,
- "sha256": "34b3c491b90aab532d000e95fb6da2f27137b416601dc76df9324486b6a65513",
+ "notas": "- Correção: no site, quem já tinha entrado na conta via a tela de entrar toda vez que abria. Agora ele mostra que você está conectado e o que falta para os jogos aparecerem.",
+ "arquivo": "players-vault-1.90.2.pv",
+ "tamanho": 2756489,
+ "sha256": "a38bb67b81ce2207386afee83b426ba17713b9992fe1ae57089e127e2b7a9a38",
  "electron": "45.8.2"
 }
