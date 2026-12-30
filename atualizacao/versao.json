@@ -1,9 +1,9 @@
 {
- "versao": "1.86.1",
+ "versao": "1.86.2",
  "data": "2026-12-30",
- "notas": "- Corrigido: na PS Plus, \"Chegaram agora\", \"Saem em breve\" e \"Vão chegar\" não apareciam. Os que chegaram agora vêm da página oficial da PlayStation; as saídas e os próximos vêm de uma lista mantida junto com o app.\n- Assinaturas: o botão de atualizar foi para o alto, à direita, abaixo da engrenagem, e virou um símbolo.",
- "arquivo": "players-vault-1.86.1.pv",
- "tamanho": 2696921,
- "sha256": "6db0b7199a508ca1fcb339b6ec79a4aed0116b51091335a4460f57a776edfaa5",
+ "notas": "- PS Plus: o app agora descobre sozinho os jogos que saem e os que vão chegar, lendo sites brasileiros que publicam a lista da Sony todo mês. Não depende mais de uma lista atualizada à mão.\n- PS Plus: o prazo para resgatar os jogos do mês do Essential é calculado pelo calendário da Sony.\n- PS Plus: perto das datas em que a Sony costuma anunciar, o app procura a cada duas horas até achar, mesmo que o anúncio adiante ou atrase.",
+ "arquivo": "players-vault-1.86.2.pv",
+ "tamanho": 2702481,
+ "sha256": "9dae8a1521060e7f70d0dcce235d2c91428e7a15bad11885b5a51cd8e280145c",
  "electron": "45.8.2"
 }
