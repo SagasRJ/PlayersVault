@@ -1,9 +1,9 @@
 {
- "versao": "1.86.2",
+ "versao": "1.87.0",
  "data": "2026-12-30",
- "notas": "- PS Plus: o app agora descobre sozinho os jogos que saem e os que vão chegar, lendo sites brasileiros que publicam a lista da Sony todo mês. Não depende mais de uma lista atualizada à mão.\n- PS Plus: o prazo para resgatar os jogos do mês do Essential é calculado pelo calendário da Sony.\n- PS Plus: perto das datas em que a Sony costuma anunciar, o app procura a cada duas horas até achar, mesmo que o anúncio adiante ou atrase.",
- "arquivo": "players-vault-1.86.2.pv",
- "tamanho": 2702481,
- "sha256": "9dae8a1521060e7f70d0dcce235d2c91428e7a15bad11885b5a51cd8e280145c",
+ "notas": "- PS Plus: em \"Vão chegar\", o app agora mostra também os vazamentos do billbil-kun, com o plano, a data prevista e o link da notícia. Só aparece o jogo que dois sites diferentes confirmam, e nunca como certo.\n- PS Plus: quando a Sony anuncia, o aviso vira \"Confirmado pela Sony\", com a data de entrada. O vazamento que não estiver na lista dela some sozinho.\n- PS Plus: se o jogo que vai chegar já é seu, está no seu backlog ou nos favoritos, o aviso destaca isso.",
+ "arquivo": "players-vault-1.87.0.pv",
+ "tamanho": 2711634,
+ "sha256": "dc2fe196edcbb7042b318a883400b4a6f73de98588e1829a08ab175341b192f6",
  "electron": "45.8.2"
 }
