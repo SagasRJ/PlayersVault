@@ -1,9 +1,9 @@
 {
- "versao": "1.86.0",
+ "versao": "1.86.1",
  "data": "2026-12-30",
- "notas": "- Assinaturas: a PS Plus agora também mostra os jogos que chegaram, os que saem e os que vão chegar, com a data. Os que vão chegar aparecem quando a Sony anuncia, poucos dias antes.\n- Assinaturas: três botões em cima, \"Todos\", \"PS Plus\" e \"Game Pass\". Clicar em um serviço mostra tudo dele e abre os planos embaixo; clicar de novo recolhe.\n- Nos jogos do mês do Essential, o aviso é \"Resgate até\", porque quem já resgatou não perde o jogo enquanto assinar.\n- Corrigido: com um serviço escolhido, \"Saem em breve\" podia mostrar um jogo que estava saindo só do outro serviço.",
- "arquivo": "players-vault-1.86.0.pv",
- "tamanho": 2693488,
- "sha256": "89616ebabce8c147e7f1dc5fdd79c88737d341005b57ae281e5ce80f26c4fef0",
+ "notas": "- Corrigido: na PS Plus, \"Chegaram agora\", \"Saem em breve\" e \"Vão chegar\" não apareciam. Os que chegaram agora vêm da página oficial da PlayStation; as saídas e os próximos vêm de uma lista mantida junto com o app.\n- Assinaturas: o botão de atualizar foi para o alto, à direita, abaixo da engrenagem, e virou um símbolo.",
+ "arquivo": "players-vault-1.86.1.pv",
+ "tamanho": 2696921,
+ "sha256": "6db0b7199a508ca1fcb339b6ec79a4aed0116b51091335a4460f57a776edfaa5",
  "electron": "45.8.2"
 }
