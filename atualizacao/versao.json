@@ -1,9 +1,9 @@
 {
- "versao": "1.85.3",
- "data": "2026-12-28",
- "notas": "- Corrigido: o botão \"Site oficial\" podia abrir uma propaganda quando o endereço do jogo venceu e passou a ser de outra pessoa. Agora o app abre a página antes, espera os desvios e só mostra o botão se ela for mesmo do jogo.\n- Corrigido: o botão \"Trailer no YouTube\" podia não aparecer em jogos que têm trailer. Se a primeira leitura não trouxer os vídeos, o app tenta de outro jeito.",
- "arquivo": "players-vault-1.85.3.pv",
- "tamanho": 2688129,
- "sha256": "79d9ccd3c1a3b5b4edfeae60c9a825f0aa7058132c14920f062b7c3fd6b1d057",
+ "versao": "1.86.0",
+ "data": "2026-12-30",
+ "notas": "- Assinaturas: a PS Plus agora também mostra os jogos que chegaram, os que saem e os que vão chegar, com a data. Os que vão chegar aparecem quando a Sony anuncia, poucos dias antes.\n- Assinaturas: três botões em cima, \"Todos\", \"PS Plus\" e \"Game Pass\". Clicar em um serviço mostra tudo dele e abre os planos embaixo; clicar de novo recolhe.\n- Nos jogos do mês do Essential, o aviso é \"Resgate até\", porque quem já resgatou não perde o jogo enquanto assinar.\n- Corrigido: com um serviço escolhido, \"Saem em breve\" podia mostrar um jogo que estava saindo só do outro serviço.",
+ "arquivo": "players-vault-1.86.0.pv",
+ "tamanho": 2693488,
+ "sha256": "89616ebabce8c147e7f1dc5fdd79c88737d341005b57ae281e5ce80f26c4fef0",
  "electron": "45.8.2"
 }
