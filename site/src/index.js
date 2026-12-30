@@ -96,7 +96,7 @@ export class Banco extends DurableObject {
 
 const J = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 function H(corpo, s, nonce) {
-  return new Response(corpo, { status: s, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': s === 200 ? 'public, max-age=30' : 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex, nofollow', 'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: ${IMGS}; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` } })
+  return new Response(corpo, { status: s, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': s === 200 ? 'public, max-age=30' : 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex, nofollow', 'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${IMGS}; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` } })
 }
 async function corpo(req, max) { if (+req.headers.get('content-length') > max) return null; const b = await req.arrayBuffer(); if (b.byteLength > max) return null; try { return JSON.parse(new TextDecoder().decode(b)) } catch { return null } }
 

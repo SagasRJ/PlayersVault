@@ -6,7 +6,7 @@ async function importaDoPrograma() { const r = await window.estante.save('abrir'
 telaBusca = function () {
   const d = $('#busca'), op = (tit, txt, bot, f, forte) => el('div', { class: 'caixa trz' }, el('div', {}, el('b', {}, tit), el('p', {}, txt)), el('button', { class: forte ? 'forte' : '', onclick: f }, bot)), vai = f => () => { d.close(); f() }
   d.replaceChildren(el('h2', {}, 'Trazer meus jogos'),
-    typeof telaConta === 'function' ? op('Entrar ou criar conta', 'O jeito mais fácil: o programa lê as lojas no seu computador e a lista aparece aqui sozinha.', 'Entrar ou criar', vai(() => telaConta()), true) : '',
+    Conta.quem() ? op('Conectado como ' + Conta.quem(), 'Os jogos vêm do programa, no computador: entre lá com esta mesma conta. Se já entrou, sincronize.', 'Abrir a conta', vai(() => telaConta()), true) : typeof telaConta === 'function' ? op('Entrar ou criar conta', 'O jeito mais fácil: o programa lê as lojas no seu computador e a lista aparece aqui sozinha.', 'Entrar ou criar', vai(() => telaConta()), true) : '',
     op('Importar do programa', 'No programa, abra Configurações, Geral, Seu save e clique em "Salvar uma cópia…". Depois escolha aqui esse arquivo.', 'Escolher arquivo', importaDoPrograma),
     op('Colar ou importar uma lista', 'De um texto, planilha ou de sites como HowLongToBeat e Backloggd.', 'Colar lista', vai(() => { mudaAba('log', true); telaCola() })),
     op('Adicionar um por um', 'Escreva o nome e a loja. A capa aparece sozinha quando a Steam tem o jogo.', 'Adicionar jogo', vai(() => ficha())),
@@ -23,4 +23,4 @@ window.estante.aoReceber(x => { CP = x.capas; D = x.d; pintar(); if (x.ass) cheg
 // Capa que não abriu: volta a mostrar o nome do jogo no lugar da imagem quebrada.
 const ruins = new Set(); addEventListener('error', e => { const i = e.target; if (!(i instanceof HTMLImageElement)) return; const c = i.closest('.capa[data-id]'), id = c && c.dataset.id; if (id && CP[id] && i.src === new URL(CP[id], location.href).href) { ruins.add(CP[id]); delete CP[id]; clearTimeout(tRuim); tRuim = setTimeout(() => B && $('dialog[open]') === null && pintar(), 400) } else i.style.visibility = 'hidden' }, true); let tRuim = 0
 // Chave para o Quick Save. Só no site, por enquanto.
-{ const c = el('div', { class: 'chavePQ', role: 'navigation', 'aria-label': 'Trocar de aplicativo' }, el('span', { 'aria-current': 'page' }, "Player's Vault"), el('a', { href: 'https://quick-save.pages.dev/', title: 'Ir para o Quick Save' }, 'Quick Save')); document.querySelector('header').prepend(c) }
+{ const c = el('div', { class: 'chavePQ', role: 'navigation', 'aria-label': 'Trocar de aplicativo' }, el('span', { 'aria-current': 'page' }, document.querySelector('.logo>svg').cloneNode(true), "Player's Vault"), el('a', { href: 'https://quick-save.pages.dev/', title: 'Ir para o Quick Save' }, el('img', { src: '/app/arte/quicksave.png', alt: '' }), 'Quick Save')); document.querySelector('header').prepend(c) }

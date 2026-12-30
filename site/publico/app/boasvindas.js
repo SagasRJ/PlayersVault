@@ -9,7 +9,7 @@ function boasVindas(refaz) {
   const jaUsei = () => {
     const cx = el('div', { class: 'bvS' }), usa = a => async () => { const r = await window.estante.save(a); if (r.erro) avisar(r.erro) }
     const abre = el('button', { id: 'bvAbre', onclick: usa('abrir') }, 'Abrir o meu save…')
-    cx.append(el('span', {}, 'Já usou o app antes? Traga de volta seus jogos, estrelas e zerados.'), el('span', { class: 'junto2' }, haConta() ? el('button', { class: 'forte', id: 'bvConta', onclick: () => telaConta() }, 'Entrar ou criar conta') : '', abre))
+    cx.append(el('span', {}, 'Já usou o app antes? Traga de volta seus jogos, estrelas e zerados.'), el('span', { class: 'junto2' }, haConta() ? botaoConta({ id: 'bvConta' }) : '', abre))
     window.estante.save('procura').then(r => { const s = r.ok; if (!s || !s.jogos || !cx.isConnected) return; cx.classList.add('tem')
       cx.replaceChildren(el('span', {}, el('b', {}, 'Encontrei o seu save' + (s.nome ? ', ' + s.nome : '') + '. '), qts(s.jogos, 'jogo') + ', ' + qts(s.zerados, 'zerado') + ' e ' + qts(s.notas, 'nota') + ', de ' + new Date(s.quando).toLocaleDateString('pt-BR') + '.'), el('span', { class: 'junto2' }, el('button', { class: 'forte', id: 'bvUsa', onclick: usa('achado') }, 'Restaurar'), abre)) }); return cx
   }

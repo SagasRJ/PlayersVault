@@ -1,9 +1,9 @@
 {
- "versao": "1.90.0",
+ "versao": "1.90.1",
  "data": "2026-12-30",
- "notas": "- Listas, no Backlog: sem ordem, em ordem ou de jogo do ano, com qualquer jogo de qualquer época, seu ou não. Cada uma pode ser pública ou só sua.\n- Amigos, no Backlog: ligue o seu perfil público para seguir pessoas, ser seguido e ver o que elas zeram, começam, avaliam e listam.\n- Você decide se o perfil é aberto ou só para quem aprovar, e pode remover, bloquear e denunciar.",
- "arquivo": "players-vault-1.90.0.pv",
- "tamanho": 2755658,
- "sha256": "896c35429948719d1f4883a3410e0580a16fa82dc16cfbeef1f5426e8d68f7e0",
+ "notas": "- Correção: capas de alguns jogos antigos, vindas da Wikipédia, sumiam das listas depois de fechar o programa e não apareciam para os outros.\n- Conta: quem já entrou vê \"Conectado como\", e a tela da conta não começa mais pela troca de senha.",
+ "arquivo": "players-vault-1.90.1.pv",
+ "tamanho": 2755906,
+ "sha256": "34b3c491b90aab532d000e95fb6da2f27137b416601dc76df9324486b6a65513",
  "electron": "45.8.2"
 }
