@@ -97,7 +97,7 @@ window.estante = {
   save: a => bom(async () => { if (a === 'info') return { teste: false, web: true, pasta: '', quando: '' }; if (a === 'procura') return null
     if (a === 'exportar') return baixa('Players Vault.save', await montaSave(), 'application/octet-stream'); if (a === 'abrir') { const f = await escolhe('.save'); if (!f) return ''; const r = await aplicaSave(await abreSave(f)); location.reload(); return r } return '' }),
   atualiza: async a => a === 'chegou' ? {} : { ok: { atual: '', auto: false, nova: null } },
-  fora: (a, x) => bom(async () => a === 'jogados' ? W.web?.jogados || [] : a === 'geracoes' ? [] : a === 'procura' ? { l: [] } : a === 'retro' ? { l: [], n: 0 } : true),
+  fora: (a, x) => bom(async () => a === 'jogados' ? W.web?.jogados || [] : a === 'geracoes' ? (await retroWeb()).GER : a === 'procura' ? { l: ((await fetch('/api/busca?n=' + encodeURIComponent(x)).then(r => r.json()).catch(() => ({}))).l || []), falhou: 0 } : a === 'retro' ? (await retroWeb()).procura(x || {}) : true),
   horas: () => bom(async () => W.web?.horas || { PlayStation: { n: 0, h: 0 }, Xbox: { n: 0, h: 0 }, Nintendo: {} }),
   conq: (a, x) => bom(async () => { const c = W.web?.conq || {}; if (a === 'info') return { info: c.info || {}, l: c.l || [], ex: c.ex || [], ini: c.ini || [], sf: c.sf || [] }; if (a === 'ganhas' || a === 'umJogo') return c.ganhas || {}; if (a === 'progresso') return c.progresso || []; if (a === 'minhasX') return c.minhasX || {}; if (a === 'dlcs') return { h: [], l: [] }; if (a === 'posse') return {}; if (a === 'semfim') return []
     if (a === 'guia') return abreUrl('https://www.google.com/search?q=' + encodeURIComponent(x + ' trueachievements "Story Completed" achievement')); throw Error(SO_PC) }),
@@ -109,9 +109,43 @@ window.estante = {
     if (a === 'pede') { let r; try { r = await fetch(x.rota, { method: x.m || 'GET', headers: { ...x.h, ...(x.j ? { 'content-type': 'application/json' } : {}) }, body: x.j ? JSON.stringify(x.j) : x.b ? Uint8Array.from(atob(x.b), c => c.charCodeAt(0)) : undefined, cache: 'no-store' }) } catch { throw Error('Não consegui falar com o site. Confira a internet.') }
       const t = r.headers.get('content-type') || '', rev = +r.headers.get('x-rev') || 0; if (/octet-stream/.test(t)) { const u = new Uint8Array(await r.arrayBuffer()); let b = ''; for (let i = 0; i < u.length; i += 32768) b += String.fromCharCode(...u.subarray(i, i + 32768)); return { s: r.status, rev, b: btoa(b) } } const j = await r.json().catch(() => ({ erro: 'servidor' })); return { s: r.status, rev: j.rev ?? rev, j } }
     throw Error('pedido desconhecido') }), aoReceber: ouvir('recebeu'),
-  lojas: () => bom(async () => ({})), pagina: () => bom(async () => ({ pronto: false, ligada: false, ops: {} }))
+  lojas: () => bom(async () => ({})), pagina: (a, x) => bom(async () => a === 'capas' ? capasPub(x) : ({ pronto: false, ligada: false, ops: {} }))
 }
+const capasPub = l => { const c = capasDe(W.base || { jogos: [] }), r = {}; for (const { id } of l) if (/^https:/.test(c[id] || '')) r[id] = c[id]; return r }
 Object.assign(window, { imgDoPerfil, PonteWeb: { Loja, W, emite, abreSave, aplicaSave, confereSave, montaSave, capasDe } })
 })()
 
 const logoUrl = f => 'https://www.google.com/s2/favicons?sz=128&domain=' + ({ Steam: 'store.steampowered.com', Epic: 'store.epicgames.com', GOG: 'www.gog.com', Ubisoft: 'store.ubisoft.com', 'Battle.net': 'shop.battle.net', Microsoft: 'www.microsoft.com', Xbox: 'www.xbox.com', EA: 'www.ea.com', Rockstar: 'www.rockstargames.com', PlayStation: 'store.playstation.com', Nintendo: 'www.nintendo.com', Amazon: 'luna.amazon.com', 'itch.io': 'itch.io', Humble: 'www.humblebundle.com', Fanatical: 'www.fanatical.com', IndieGala: 'www.indiegala.com', GamersGate: 'www.gamersgate.com' }[f] || 'example.invalid')
+
+let retroP = null; const retroWeb = () => retroP ||= fetch('/app/retro.gz').then(async r => { if (!r.ok) throw Error('A lista de jogos antigos não abriu agora.'); const TXT = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text(); return montaRetro(TXT) }).catch(e => { retroP = null; throw e })
+function montaRetro(TXT) {
+// Jogos retrô (do PlayStation 2 para trás, e a geração do 3 à parte): a lista de nomes, consoles e anos vai no app, sem internet. As capas vêm de fora, só quando aparecem.
+// Dados: libretro-database (CC BY-SA 4.0). Capas: thumbnails.libretro.com.
+const GER = [['2ª geração', ['Atari 2600', 'Atari 5200', 'ColecoVision', 'Intellivision', 'Odyssey']], ['3ª geração, 8 bits', ['Nintendinho', 'Master System', 'Atari 7800']],
+  ['4ª geração, 16 bits', ['Super Nintendo', 'Mega Drive', 'Sega CD', 'Sega 32X', 'PC Engine', 'Neo Geo CD', 'Game Boy', 'Game Gear', 'Atari Lynx']], ['5ª geração', ['PlayStation 1', 'Nintendo 64', 'Saturn', '3DO', 'Atari Jaguar', 'Virtual Boy', 'Game Boy Color', 'Neo Geo Pocket', 'WonderSwan']],
+  ['6ª geração', ['PS2', 'GameCube', 'Xbox original', 'Dreamcast', 'Game Boy Advance']], ['7ª geração', ['PS3', 'Xbox 360', 'Wii', 'Nintendo DS', 'PSP']], ['Computadores antigos', ['PC', 'MSX', 'Commodore 64', 'Amiga']], ['Fliperama', ['Fliperama']]]
+const plano = t => String(t).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/['’.]/g, '').replace(/&/g, ' and ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+// "Legend of Zelda, The - A Link to the Past" vira "The Legend of Zelda: A Link to the Past".
+const bonito = b => b.replace(/^(.+?), (The|A|An|Les|Le|La|Die|Das|Der|El|Los|Las|Il)(?= - |$)/, '$2 $1').replace(' - ', ': ')
+let D = null, solta
+function abre() {
+  if (!D) { const t = TXT, i = t.indexOf('\n'), c = JSON.parse(t.slice(0, i))
+    D = { ...c, l: t.slice(i + 1).split('\n').map(x => { const [b, ano, j, s] = x.split('\t'), p = plano(bonito(b)); return { b, ano: +ano || 0, j: !!j, s, p, sis: s.split(';').map(y => parseInt(y, 10)) } }) } }
+  clearTimeout(solta); solta = setTimeout(() => { D = null }, 5 * 60000); if (solta.unref) solta.unref(); return D // sem uso, devolve a memória
+}
+const ficha = (d, x) => { const arte = {}; for (const y of x.s.split(';')) { const [s, p, t, b] = y.split(','); if (t === undefined) continue; const n = (b ? b.replace(/\x01/g, ';').replace(/\x02/g, ',') : x.b) + d.tags[+t]; arte[d.sis[+s]] = 'https://thumbnails.libretro.com/' + encodeURIComponent(d.pastas[+p]) + '/Named_Boxarts/' + encodeURIComponent(n.replace(/[&*/:`<>?\\|"]/g, '_')) + '.png' } return arte }
+// ger: números das gerações marcadas; vazio = até o PlayStation 2. A do PlayStation 3 só entra se for marcada.
+function procura({ q, ger } = {}) {
+  const d = abre(), pal = plano(String(q || '').slice(0, 80)).split(' ').filter(Boolean); if (!pal.join('') || pal.join('').length < 2) return { l: [], tot: 0 }
+  const quer = new Set((Array.isArray(ger) && ger.length ? ger : [0, 1, 2, 3, 4, 6, 7]).flatMap(i => (GER[i] || [0, []])[1]).map(c => d.sis.indexOf(c))), alvo = pal.join(' '), r = []
+  const ini = pal.map(w => ' ' + w)
+  for (const x of d.l) { if (!x.sis.some(s => quer.has(s))) continue; const p = ' ' + x.p; let ok = true; for (const w of ini) if (!p.includes(w)) { ok = false; break } if (!ok) continue
+    r.push([(x.p === alvo || x.p === 'the ' + alvo ? 0 : x.p.startsWith(alvo) || x.p.startsWith('the ' + alvo) ? 2 : 2.5) + (x.j ? 1.5 : 0) + (x.s.includes(',') ? 0 : 1.5) - Math.min(x.sis.length, 5) * 0.12, x]) }
+  r.sort((a, b) => a[0] - b[0] || a[1].p.length - b[1].p.length || a[1].p.localeCompare(b[1].p))
+  return { tot: r.length, l: r.slice(0, 60).map(([, x]) => { const arte = ficha(d, x), c = [...new Set(x.sis)].map(s => d.sis[s]), da = c.filter(k => quer.has(d.sis.indexOf(k))), k = da.find(y => arte[y]) || c.find(y => arte[y]); return { n: bonito(x.b), c, da, ano: x.ano || undefined, img: k && arte[k], arte } }) }
+}
+// Reserva das capas: o mesmo acervo no GitHub.
+const reserva = u => { const m = /^https:\/\/thumbnails\.libretro\.com\/([^/]+)\/(.+)$/.exec(u); return m ? 'https://raw.githubusercontent.com/libretro-thumbnails/' + decodeURIComponent(m[1]).replace(/ /g, '_') + '/master/' + m[2] : '' }
+return { procura, GER, reserva }
+
+}

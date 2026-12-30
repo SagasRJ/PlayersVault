@@ -1,6 +1,7 @@
 // Páginas públicas de backlog do Player's Vault. Tudo mora num banco só (Durable Object com SQLite, do plano grátis).
 import { DurableObject } from 'cloudflare:workers'
-import { slug, slugBom, pagina, IMGS } from './regras.js'
+import Fora from './app/fora.cjs'
+import { slug, slugBom, pagina, perfil, IMGS } from './regras.js'
 import { html, simples, privacidade, baixar } from './tela.js'
 const MAX = 1_900_000, PED = 1_500_000, MAXC = 12_000_000, DIA = 864e5
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')
@@ -16,6 +17,12 @@ export class Banco extends DurableObject {
     this.q('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)')
     this.q('CREATE TABLE IF NOT EXISTS conta (u TEXT PRIMARY KEY, a TEXT NOT NULL, kw TEXT NOT NULL, em INTEGER NOT NULL)')
     this.q('CREATE TABLE IF NOT EXISTS parte (u TEXT NOT NULL, p TEXT NOT NULL, rev INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (u, p))')
+    this.q('CREATE TABLE IF NOT EXISTS perfil (u TEXT PRIMARY KEY, nome TEXT NOT NULL, busca TEXT NOT NULL, foto TEXT NOT NULL, cor TEXT NOT NULL, aprova INTEGER NOT NULL, dados TEXT NOT NULL, em INTEGER NOT NULL)')
+    this.q('CREATE TABLE IF NOT EXISTS segue (de TEXT NOT NULL, para TEXT NOT NULL, ok INTEGER NOT NULL, em INTEGER NOT NULL, PRIMARY KEY (de, para))')
+    this.q('CREATE INDEX IF NOT EXISTS segue_para ON segue (para)')
+    this.q('CREATE TABLE IF NOT EXISTS bloq (u TEXT NOT NULL, quem TEXT NOT NULL, PRIMARY KEY (u, quem))')
+    this.q('CREATE TABLE IF NOT EXISTS ativ (id INTEGER PRIMARY KEY, u TEXT NOT NULL, t TEXT NOT NULL, n TEXT NOT NULL, d TEXT NOT NULL, em INTEGER NOT NULL)')
+    this.q('CREATE INDEX IF NOT EXISTS ativ_u ON ativ (u, id)')
     this.q('CREATE TABLE IF NOT EXISTS pedaco (u TEXT NOT NULL, p TEXT NOT NULL, i INTEGER NOT NULL, b BLOB NOT NULL, PRIMARY KEY (u, p, i))')
   }
   // Freio por endereço: guarda só um resumo dele, que vale um dia e some.
@@ -34,9 +41,9 @@ export class Banco extends DurableObject {
     return { ok: true, slug: s, adm: this.adm(dono) }
   }
   apagar(dono) { const p = this.q('SELECT slug FROM pag WHERE dono = ?', dono)[0]; if (p) { this.q('DELETE FROM den WHERE slug = ?', p.slug); this.q('DELETE FROM pag WHERE dono = ?', dono) } return { ok: true } }
-  denuncia(s, motivo, ip) { if (!this.ver(s)) return { erro: 'nao' }; if (!this.cabe('d' + ip, 5)) return { erro: 'limite' }; this.q('INSERT INTO den (slug, motivo, em) VALUES (?, ?, ?)', s, motivo, Date.now()); this.q('DELETE FROM den WHERE id NOT IN (SELECT id FROM den ORDER BY id DESC LIMIT 500)'); return { ok: true } }
+  denuncia(s, motivo, ip) { if (s.startsWith('u/') ? !this.q('SELECT 1 FROM perfil WHERE u = ?', s.slice(2))[0] : !this.ver(s)) return { erro: 'nao' }; if (!this.cabe('d' + ip, 5)) return { erro: 'limite' }; this.q('INSERT INTO den (slug, motivo, em) VALUES (?, ?, ?)', s, motivo, Date.now()); this.q('DELETE FROM den WHERE id NOT IN (SELECT id FROM den ORDER BY id DESC LIMIT 500)'); return { ok: true } }
   painel(dono) { if (!this.adm(dono)) return { erro: 'nao' }; return { ok: true, paginas: this.q('SELECT COUNT(*) n FROM pag')[0].n, den: this.q('SELECT id, slug, motivo, em FROM den ORDER BY id DESC LIMIT 200') } }
-  resolver(dono, s, tirar) { if (!this.adm(dono)) return { erro: 'nao' }; if (tirar) { const p = this.q('SELECT dono FROM pag WHERE slug = ?', s)[0]; if (p && p.dono !== dono) { this.q('INSERT OR REPLACE INTO fora VALUES (?, ?)', p.dono, Date.now()); this.q('DELETE FROM pag WHERE slug = ?', s) } } this.q('DELETE FROM den WHERE slug = ?', s); return { ok: true } }
+  resolver(dono, s, tirar) { if (!this.adm(dono)) return { erro: 'nao' }; if (tirar && s.startsWith('u/')) { this.q('INSERT OR REPLACE INTO fora VALUES (?, ?)', s, Date.now()); this.q('DELETE FROM perfil WHERE u = ?', s.slice(2)); this.q('DELETE FROM ativ WHERE u = ?', s.slice(2)) } else if (tirar) { const p = this.q('SELECT dono FROM pag WHERE slug = ?', s)[0]; if (p && p.dono !== dono) { this.q('INSERT OR REPLACE INTO fora VALUES (?, ?)', p.dono, Date.now()); this.q('DELETE FROM pag WHERE slug = ?', s) } } this.q('DELETE FROM den WHERE slug = ?', s); return { ok: true } }
   // ---------- Contas: aqui só há dados fechados. Quem abre é o aparelho da pessoa, com a senha dela.
   cCria(u, a, kw, ip) { if (!this.cabe('k' + ip, 5)) return { erro: 'limite' }; if (this.q('SELECT 1 FROM conta WHERE u = ?', u)[0]) return { erro: 'existe' }; if (this.ctx.storage.sql.databaseSize > 4e9) return { erro: 'cheio' }; this.q('INSERT INTO conta VALUES (?, ?, ?, ?)', u, a, kw, Date.now()); return { ok: true } }
   cQuem(u, a) { const r = this.q('SELECT a, kw FROM conta WHERE u = ?', u)[0]; return r && r.a === a ? r : null }
@@ -47,7 +54,44 @@ export class Banco extends DurableObject {
     this.ctx.storage.transactionSync(() => { this.q('DELETE FROM pedaco WHERE u = ? AND p = ?', u, p); for (let i = 0, k = 0; i < b.byteLength; i += PED) this.q('INSERT INTO pedaco VALUES (?, ?, ?, ?)', u, p, k++, b.slice(i, i + PED)); this.q('INSERT OR REPLACE INTO parte VALUES (?, ?, ?, ?)', u, p, at + 1, b.byteLength) }); return { rev: at + 1 } }
   cSenha(u, a, na, kw, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; this.q('UPDATE conta SET a = ?, kw = ? WHERE u = ?', na, kw, u); return { ok: true } }
   cTira(u, a, p, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte']) this.q('DELETE FROM ' + t + ' WHERE u = ? AND p = ?', u, p); return { ok: true } }
-  cApaga(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte', 'conta']) this.q('DELETE FROM ' + t + ' WHERE u = ?', u); return { ok: true } }
+  cApaga(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte', 'conta', 'perfil', 'ativ', 'bloq']) this.q('DELETE FROM ' + t + ' WHERE u = ?', u); this.q('DELETE FROM bloq WHERE quem = ?', u); this.q('DELETE FROM segue WHERE de = ? OR para = ?', u, u); this.q('DELETE FROM den WHERE slug = ?', 'u/' + u); return { ok: true } }
+  // ---------- Pessoas: seguir, listas públicas e novidades. Só existe para quem liga o perfil público, e só com o que ela marcou.
+  cartao(u) { const r = this.q('SELECT nome, foto, cor FROM perfil WHERE u = ?', u)[0]; return r ? { u, nome: r.nome, foto: r.foto, cor: r.cor } : { u, sem: 1 } }
+  bloqueados(a, b) { return !!this.q('SELECT 1 FROM bloq WHERE (u = ? AND quem = ?) OR (u = ? AND quem = ?)', a, b, b, a)[0] }
+  // quem = '' é um visitante sem conta, na página da internet.
+  sPerfil(u, quem) { const r = this.q('SELECT * FROM perfil WHERE u = ?', u)[0]; if (!r || quem && this.bloqueados(u, quem)) return { erro: 'nao' }; const s = quem ? this.q('SELECT ok FROM segue WHERE de = ? AND para = ?', quem, u)[0] : null, k = { ...this.cartao(u), aprova: r.aprova, sigo: s ? (s.ok ? 2 : 1) : 0, seg: this.q('SELECT COUNT(*) n FROM segue WHERE para = ? AND ok = 1', u)[0].n, segue: this.q('SELECT COUNT(*) n FROM segue WHERE de = ? AND ok = 1', u)[0].n, em: r.em }; return r.aprova && quem !== u && !(s && s.ok) ? { ...k, fechado: 1 } : { ...k, dados: r.dados } }
+  // Compara com o que estava no ar e anota o que é novidade. Data antiga não é novidade, e muita coisa de uma vez vira uma linha só.
+  novidades(u, V, D) {
+    const nv = [], ch = g => g.n + '|' + g.f, antes = new Map(V ? V.jogos.map(g => [ch(g), g]) : []), limite = new Date(Date.now() - 45 * DIA).toISOString().slice(0, 10)
+    if (V && V.ops === D.ops) for (const g of D.jogos) { const a = antes.get(ch(g)); if (['zerado', 'completo', 'largado', 'jogando'].includes(g.e) && (!a || a.e !== g.e)) { if (g.e === 'jogando' || !g.d || (g.d + '-99').slice(0, 10) >= limite) nv.push([g.e, g]) } else if (a && g.t !== undefined && g.t !== a.t && g.e !== 'quero') nv.push(['nota', g]) }
+    const lv = new Set(V ? V.listas.map(l => l.id) : []), nl = V ? D.listas.filter(l => !lv.has(l.id)) : [], t = Date.now(), poe = (k, n, d) => { this.q('DELETE FROM ativ WHERE u = ? AND n = ?', u, n); this.q('INSERT INTO ativ (u, t, n, d, em) VALUES (?, ?, ?, ?, ?)', u, k, n, JSON.stringify(d), t) }
+    if (nv.length > 12) poe('muitos', '#muitos', { q: nv.length }); else for (const [k, g] of nv) poe(k, ch(g), { n: g.n, c: g.c, ...(g.t !== undefined ? { t: g.t } : {}), ...(g.p ? { p: g.p } : {}) }); for (const l of nl.slice(0, 5)) poe('lista', '#' + l.id, { id: l.id, nome: l.nome, tipo: l.tipo, q: l.itens.length, c: l.itens.map(i => i.c).filter(Boolean).slice(0, 4) })
+    // O que a pessoa tirou, mudou ou deixou privado some também das novidades.
+    const jg = new Map(D.jogos.map(g => [ch(g), g])), li = new Set(D.listas.map(l => '#' + l.id)); for (const x of this.q('SELECT id, t, n FROM ativ WHERE u = ?', u)) { const g = jg.get(x.n); if (x.t === 'muitos' ? false : x.t === 'lista' ? !li.has(x.n) : !g || (x.t === 'nota' ? g.t === undefined : g.e !== x.t)) this.q('DELETE FROM ativ WHERE id = ?', x.id) }
+    this.q('DELETE FROM ativ WHERE u = ? AND id NOT IN (SELECT id FROM ativ WHERE u = ? ORDER BY id DESC LIMIT 80)', u, u)
+  }
+  social(u, a, ip, f, x) {
+    const k = this.cEntra(u, a, ip); if (k.erro) return k; const eu = this.q('SELECT u, nome, aprova, em FROM perfil WHERE u = ?', u)[0], q = x.u || ''
+    if (f === 'eu') { const l = (s, c) => this.q(s, u).map(r => ({ ...this.cartao(r[c]), ok: r.ok })); return { perfil: eu ? { nome: eu.nome, aprova: eu.aprova, em: eu.em } : null, fora: !!this.q('SELECT 1 FROM fora WHERE dono = ?', 'u/' + u)[0], sigo: l('SELECT para, ok FROM segue WHERE de = ? ORDER BY em DESC LIMIT 1000', 'para'), seg: l('SELECT de, ok FROM segue WHERE para = ? ORDER BY ok, em DESC LIMIT 1000', 'de'), bloq: l('SELECT quem FROM bloq WHERE u = ? LIMIT 1000', 'quem') } }
+    if (f === 'poe') { if (this.q('SELECT 1 FROM fora WHERE dono = ?', 'u/' + u)[0]) return { erro: 'bloqueada' }; if (!this.cabe('p' + u, 400)) return { erro: 'limite' }; const D = x.d, v = this.q('SELECT dados FROM perfil WHERE u = ?', u)[0], V = v ? JSON.parse(v.dados) : null
+      // Um aparelho pode não ter a capa que o outro tinha: a que já estava no ar fica.
+      if (V) { const c = new Map([...V.jogos, ...V.listas.flatMap(l => l.itens)].filter(g => g.c).map(g => [g.n, g.c])); for (const g of [...D.jogos, ...D.listas.flatMap(l => l.itens)]) if (!g.c && c.has(g.n)) g.c = c.get(g.n) }
+      const t = JSON.stringify(D); if (t.length > MAX) return { erro: 'grande' }; if (this.ctx.storage.sql.databaseSize > 4e9) return { erro: 'cheio' }
+      this.ctx.storage.transactionSync(() => { this.novidades(u, V, D); this.q('INSERT OR REPLACE INTO perfil VALUES (?, ?, ?, ?, ?, ?, ?, ?)', u, D.nome, slug(D.nome), D.foto, D.cor, x.aprova ? 1 : 0, t, Date.now()); if (eu && eu.aprova && !x.aprova) this.q('UPDATE segue SET ok = 1 WHERE para = ?', u) }); return { ok: true } }
+    if (f === 'tira') { this.q('DELETE FROM perfil WHERE u = ?', u); this.q('DELETE FROM ativ WHERE u = ?', u); return { ok: true } }
+    if (f === 'aceita') { this.q('UPDATE segue SET ok = 1 WHERE de = ? AND para = ?', q, u); return { ok: true } }
+    if (f === 'remove') { this.q('DELETE FROM segue WHERE de = ? AND para = ?', q, u); return { ok: true } }
+    if (f === 'deixa') { this.q('DELETE FROM segue WHERE de = ? AND para = ?', u, q); return { ok: true } }
+    if (f === 'bloqueia') { if (q === u || !this.cabe('q' + u, 200)) return { erro: 'limite' }; this.q('INSERT OR IGNORE INTO bloq VALUES (?, ?)', u, q); this.q('DELETE FROM segue WHERE (de = ? AND para = ?) OR (de = ? AND para = ?)', u, q, q, u); return { ok: true } }
+    if (f === 'solta') { this.q('DELETE FROM bloq WHERE u = ? AND quem = ?', u, q); return { ok: true } }
+    if (f === 'denuncia') { if (!this.q('SELECT 1 FROM perfil WHERE u = ?', q)[0]) return { erro: 'nao' }; if (!this.cabe('d' + ip, 5)) return { erro: 'limite' }; this.q('INSERT INTO den (slug, motivo, em) VALUES (?, ?, ?)', 'u/' + q, x.motivo, Date.now()); return { ok: true } }
+    if (!eu) return { erro: 'perfil' } // daqui em diante, só quem também tem perfil público
+    if (f === 'segue') { const p = this.q('SELECT aprova FROM perfil WHERE u = ?', q)[0]; if (!p || q === u || this.bloqueados(u, q)) return { erro: 'nao' }; if (!this.cabe('f' + u, 200)) return { erro: 'limite' }; this.q('INSERT OR IGNORE INTO segue VALUES (?, ?, ?, ?)', u, q, p.aprova ? 0 : 1, Date.now()); return { ok: true, pediu: p.aprova } }
+    if (f === 'busca') { if (!this.cabe('b' + u, 600)) return { erro: 'limite' }; const s = slug(x.q); if (s.length < 2) return { l: [] }; return { l: this.q("SELECT u FROM perfil WHERE (u >= ? AND u < ?) OR (busca >= ? AND busca < ?) ORDER BY u = ? DESC, u LIMIT 40", s, s + '~', s, s + '~', s).map(r => r.u).filter(r => r !== u && !this.bloqueados(u, r)).slice(0, 15).map(r => this.cartao(r)) } }
+    if (f === 'p') return this.sPerfil(q, u)
+    if (f === 'feed') return { l: this.q('SELECT a.u, a.t, a.d, a.em, p.nome, p.foto, p.cor FROM segue s JOIN ativ a ON a.u = s.para JOIN perfil p ON p.u = s.para WHERE s.de = ? AND s.ok = 1 ORDER BY a.id DESC LIMIT 80', u).map(r => ({ ...r, d: JSON.parse(r.d) })) }
+    return { erro: 'nao' }
+  }
 }
 
 const J = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
@@ -70,6 +114,25 @@ async function conta(req, p, url, ip, db) {
   if (p === '/api/conta/senha' && req.method === 'POST') { const b = await corpo(req, 2000); return b && HEX.test(b.a) && typeof b.kw === 'string' && b.kw.length <= 200 ? RC(await db.cSenha(nome, a, await sha(b.a), b.kw, ip)) : J({ erro: 'dados' }, 400) }
   if (p === '/api/conta' && req.method === 'DELETE') return RC(await db.cApaga(nome, a, ip)); return J({ erro: 'nao' }, 404)
 }
+// Página comum ("ana") ou perfil de conta ("u/ana").
+const nomeP = s => /^u\//.test(String(s)) ? 'u/' + slug(String(s).slice(2)) : slug(s)
+const POST = new Set(['segue', 'deixa', 'aceita', 'remove', 'bloqueia', 'solta', 'denuncia']), GET = new Set(['eu', 'feed', 'busca', 'p'])
+async function social(req, f, url, ip, db) {
+  const k = /^Perfil ([a-z0-9-]{3,30}):([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'senha' }, 401); const a = await sha(k[2]), R = r => r.dados ? new Response('{"p":' + JSON.stringify({ ...r, dados: undefined }) + ',"d":' + r.dados + '}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } }) : J(f === 'p' && !r.erro ? { p: r } : r, r.erro === 'senha' ? 401 : r.erro === 'limite' ? 429 : r.erro ? 400 : 200)
+  if (GET.has(f) && req.method === 'GET') return R(await db.social(k[1], a, ip, f, { u: slug(url.searchParams.get('u')), q: (url.searchParams.get('q') || '').slice(0, 60) }))
+  if (f === 'perfil' && req.method === 'DELETE') return R(await db.social(k[1], a, ip, 'tira', {}))
+  if (f === 'perfil' && req.method === 'PUT') { const b = await corpo(req, MAX), d = perfil(b); return d ? R(await db.social(k[1], a, ip, 'poe', { d, aprova: b.aprova === true })) : J({ erro: 'dados' }, 400) }
+  if (POST.has(f) && req.method === 'POST') { const b = await corpo(req, 4000), q = slug(b && b.u), m = String((b && b.motivo) || '').slice(0, 500).trim(); return !slugBom(q) || f === 'denuncia' && !m ? J({ erro: 'dados' }, 400) : R(await db.social(k[1], a, ip, f, { u: q, motivo: m })) }
+  return J({ erro: 'nao' }, 404)
+}
+// Procura por nome, para pôr numa lista ou no backlog um jogo que a pessoa não tem. 
+// As mesmas fontes do programa (PlayStation, Nintendo e Wikipédia); só a da Steam é outra, para já trazer a capa em pé.
+Fora._FONTES.steam = async n => { const q = await (await fetch('https://store.steampowered.com/api/storesearch/?l=english&cc=BR&term=' + encodeURIComponent(n), { signal: AbortSignal.timeout(8000) })).json(), ids = (q.items || []).filter(i => i.type === 'app').slice(0, 12).map(i => ({ appid: i.id })); if (ids.length) { const a = await (await fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=' + encodeURIComponent(JSON.stringify({ ids, context: { language: 'english', country_code: 'BR' }, data_request: { include_assets: true, include_release: true } })), { signal: AbortSignal.timeout(8000) })).json(); return ((a.response || {}).store_items || []).filter(s => s.name && s.type === 0).map(s => { const t = s.assets || {}, ano = s.release && s.release.steam_release_date ? new Date(s.release.steam_release_date * 1000).getUTCFullYear() : undefined; return { n: s.name, ano, c: ['PC'], img: t.library_capsule && t.asset_url_format ? 'https://shared.cloudflare.steamstatic.com/store_item_assets/' + t.asset_url_format.replace('${FILENAME}', t.library_capsule) : undefined } }) }; return [] }
+async function procura(url, ip, db) {
+  const n = (url.searchParams.get('n') || '').trim().slice(0, 80); if (lisa(n).length < 2) return J({ l: [] }); const chave = new Request('https://jogo.interno/busca/' + encodeURIComponent(lisa(n))), c = globalThis.caches && caches.default, g = c && await c.match(chave); if (g) return g; if (!await db.cabe('j' + ip, 400)) return J({ erro: 'limite' }, 429)
+  const { l, falhou } = await Fora.procura(n)
+  const z = new Response(JSON.stringify({ l, falhou }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + (falhou ? 3600 : 604800), 'x-content-type-options': 'nosniff' } }); if (c) await c.put(chave, z.clone()); return z
+}
 // Número e capa na Steam de um jogo escrito à mão no site. Só vale nome igual. A resposta fica guardada na borda por um mês.
 const lisa = t => String(t).normalize('NFKD').replace(/\p{M}/gu, '').replace(/[™®©]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
 async function jogo(url, ip, db) {
@@ -84,16 +147,18 @@ export default {
     const ip = (await sha(new Date().toISOString().slice(0, 10) + '|' + (req.headers.get('cf-connecting-ip') || ''))).slice(0, 24)
     try {
       if (p.startsWith('/api/')) {
-        if (p === '/api/denuncia' && req.method === 'POST') { if (req.headers.get('sec-fetch-site') !== 'same-origin') return J({ erro: 'nao' }, 403); const b = await corpo(req, 5000), m = String((b && b.motivo) || '').slice(0, 500).trim(); return b && m ? J(await db.denuncia(slug(b.slug), m, ip)) : J({ erro: 'dados' }, 400) }
+        if (p === '/api/denuncia' && req.method === 'POST') { if (req.headers.get('sec-fetch-site') !== 'same-origin') return J({ erro: 'nao' }, 403); const b = await corpo(req, 5000), m = String((b && b.motivo) || '').slice(0, 500).trim(); return b && m ? J(await db.denuncia(nomeP(b.slug), m, ip)) : J({ erro: 'dados' }, 400) }
         if (p === '/api/jogo' && req.method === 'GET') return await jogo(u, ip, db)
+        if (p === '/api/busca' && req.method === 'GET') return await procura(u, ip, db)
         if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db))
+        if (p.startsWith('/api/social/')) return await social(req, p.slice(12), u, ip, db)
         // O resto é só do programa: a chave secreta fica no PC da pessoa e aqui só existe o resumo dela.
         const k = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'chave' }, 401); const dono = await sha(k[1])
         if (p === '/api/pagina' && req.method === 'PUT') { const b = await corpo(req, MAX), d = pagina(b), s = slug(b && b.slug); if (!d) return J({ erro: 'dados' }, 400); if (!slugBom(s)) return J({ erro: 'nome' }, 400); const t = JSON.stringify(d); if (t.length > MAX) return J({ erro: 'grande' }, 413); return J(await db.salvar(dono, s, t, ip)) }
         if (p === '/api/pagina' && req.method === 'DELETE') return J(await db.apagar(dono))
         if (p === '/api/livre' && req.method === 'GET') { const s = slug(u.searchParams.get('slug')); return J({ slug: s, livre: slugBom(s) && await db.livre(s, dono) }) }
         if (p === '/api/painel' && req.method === 'GET') return J(await db.painel(dono))
-        if (p === '/api/painel' && req.method === 'POST') { const b = await corpo(req, 1000); return J(b ? await db.resolver(dono, slug(b.slug), b.tirar === true) : { erro: 'dados' }) }
+        if (p === '/api/painel' && req.method === 'POST') { const b = await corpo(req, 1000); return J(b ? await db.resolver(dono, nomeP(b.slug), b.tirar === true) : { erro: 'dados' }) }
         return J({ erro: 'nao' }, 404)
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 })
@@ -102,6 +167,7 @@ export default {
       if (p === '/') return H(simples(nonce, "Player's Vault", 'Todos os seus jogos num lugar só. Use aqui no navegador, também no celular, ou baixe o programa para Windows, que lê as suas lojas sozinho.', true), 200, nonce)
       if (p === '/baixar') return H(baixar(nonce), 200, nonce)
       if (p === '/privacidade') return H(privacidade(nonce), 200, nonce)
+      if (p.startsWith('/u/')) { const s = decodeURIComponent(p.slice(3)).toLowerCase(), r = slugBom(s) ? await db.sPerfil(s, '') : { erro: 1 }; return r.dados ? H(html(nonce, 'u/' + s, r.dados, r.em), 200, nonce) : H(simples(nonce, r.fechado ? 'Perfil só para seguidores' : 'Esta página não está no ar', r.fechado ? 'Esta pessoa escolheu quem pode ver. Peça para seguir pelo Player\'s Vault.' : 'O endereço pode estar errado, ou a pessoa parou de compartilhar.'), r.fechado ? 403 : 404, nonce) }
       const s = decodeURIComponent(p.slice(1)).toLowerCase(), r = slugBom(s) ? await db.ver(s) : null
       return r ? H(html(nonce, s, r.dados, r.em), 200, nonce) : H(simples(nonce, 'Esta página não está no ar', 'O endereço pode estar errado, ou a pessoa parou de compartilhar.'), 404, nonce)
     } catch { return p.startsWith('/api/') ? J({ erro: 'servidor' }, 500) : H(simples(nonce, 'Algo falhou', 'Tente de novo daqui a pouco.'), 500, nonce) }

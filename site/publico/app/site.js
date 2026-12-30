@@ -22,3 +22,5 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacInt
 window.estante.aoReceber(x => { CP = x.capas; D = x.d; pintar(); if (x.ass) chegouAss(x.ass) })
 // Capa que não abriu: volta a mostrar o nome do jogo no lugar da imagem quebrada.
 const ruins = new Set(); addEventListener('error', e => { const i = e.target; if (!(i instanceof HTMLImageElement)) return; const c = i.closest('.capa[data-id]'), id = c && c.dataset.id; if (id && CP[id] && i.src === new URL(CP[id], location.href).href) { ruins.add(CP[id]); delete CP[id]; clearTimeout(tRuim); tRuim = setTimeout(() => B && $('dialog[open]') === null && pintar(), 400) } else i.style.visibility = 'hidden' }, true); let tRuim = 0
+// Chave para o Quick Save. Só no site, por enquanto.
+{ const c = el('div', { class: 'chavePQ', role: 'navigation', 'aria-label': 'Trocar de aplicativo' }, el('span', { 'aria-current': 'page' }, "Player's Vault"), el('a', { href: 'https://quick-save.pages.dev/', title: 'Ir para o Quick Save' }, 'Quick Save')); document.querySelector('header').prepend(c) }
