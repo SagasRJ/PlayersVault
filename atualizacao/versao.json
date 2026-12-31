@@ -1,9 +1,9 @@
 {
- "versao": "1.94.0",
+ "versao": "1.94.1",
  "data": "2026-12-31",
- "notas": "- Jogo do ano: além dos que você jogou, a tela mostra os lançamentos mais conhecidos do ano escolhido, de qualquer época, com capa. Escolher um deles não o coloca na sua biblioteca.\n- Ano de lançamento: mais jogos com o ano certo, inclusive os retrô e os que têm o número escrito de outro jeito (\"2\" e \"II\").",
- "arquivo": "players-vault-1.94.0.pv",
- "tamanho": 2780102,
- "sha256": "2a88ad08ae185e2011e2a188c4473c11d4894dd484b26f92d71441b0d3ec286f",
+ "notas": "- Capas: a procura por capas em pé agora espera a lista de capas chegar, para não deixar nenhuma fonte de fora. Quem está sem capa é procurado de novo.\n- Celular: em Configurações, Lojas, os botões não passam mais da borda em nenhum visual.",
+ "arquivo": "players-vault-1.94.1.pv",
+ "tamanho": 2780133,
+ "sha256": "2c109f43bfdcc622d0090f38e80baca94ddb2e1b27407a50e21b13e2b3649c2f",
  "electron": "45.8.2"
 }
