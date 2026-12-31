@@ -2868,6 +2868,7 @@ backstreetwarriors|2024||coagni|PC
 backthen|2023|1573860|co7k1z|PC,PS5
 backtobed|2014|308040|co1klw|PS3,PS4,PC,Wii U,PS Vita,Switch
 backtothedawn|2025|1735700|coa4pz|Xbox Series,Switch 2,PC,PS5,Xbox One,Switch
+backtothefuturepartiiandiii|1990||co8d4q|NES
 backtothefuturepartiii|1991||co4ebq|MD
 backtothefuturepartii|1990||co4qlv|
 backtothefuturethegame30thanniversaryedition|2015||co8jbr|PS4,PC,Xbox 360,Xbox One
@@ -4481,7 +4482,6 @@ bombermangeneration|2002||co2w96|GC
 bombermanhero|1998||co6nww|Wii,N64
 bombermanii|1991||co4o46|NES
 bombermanjetters|2002||co5gh1|GC,PS2
-bombermanland2|2003||co5u5y|GC,PS2
 bombermanlandtouch2|2007||co69oc|DS
 bombermanlandtouch|2006||co7ki9|DS
 bombermanland|2007||co2kir|Wii
@@ -6338,6 +6338,7 @@ circuitsuperstars|2021|1097130|co53he|Xbox Series,PS4,PC,Xbox One,Switch
 circuits|2014|282760|co270z|PS4,PC,Xbox One,Switch
 circusatari|1979||co90wv|
 circusbabysdiner|2019||co4kef|PC
+circuscaper|1990||co6ntr|NES
 circuscharlie|1984||co6o3d|NES
 circuselectrique|2022|1666250|co4al1|Xbox Series,PS4,PC,PS5,Xbox One,Switch
 circusempire|2005||co9jbt|PC
@@ -6548,7 +6549,6 @@ clockwork|2016|509210|weexpnnspwnppy3dylrh|PC
 clonedroneinthedangerzone|2021|597170|co6f1a|Xbox Series,PS4,PC,Xbox One,Switch
 clonedroneinthehyperdome|2024|2401230|co91ic|PC
 clonehero|2022||cobyi5|PC
-clones|2010|72400|co3nbi|PC
 cloningclyde|2006|91800|co2om1|PC,Xbox 360
 closecombat4battleofthebulge|1999|2916190|coa4hn|PC
 closecombatfirsttofight|2005||co7yl0|Xbox original,Wii,PC
@@ -10410,6 +10410,7 @@ drmarioonlinerx|2008||co9lpf|Wii
 drmarioworld|2019||co1m44|
 drmario|1990||cobnx1|Wii U,NES
 drmario|1990||cobxjn|3DS,GBC
+drmario|1998||co47p9|
 drmuto|2002||co1oug|Xbox original,GC,PS2
 drod4gunthroandtheepicblunder|2016|314330|co2q2p|PC
 drodthesecondsky|2014|351320|co3ozm|PC
@@ -14000,6 +14001,7 @@ gargoylesremastered|2023|1928020|co71wz|PS4,PC,Xbox One,Switch
 gargoyles|1995||co3hfk|SNES,MD
 garn47|2024||co9zzc|PC
 garoumarkofthewolves|1999|366240|co2eya|PS4,PC,PS Vita,Xbox 360,DC,PS2
+garrykitchensbattletank|1990||co4rpa|
 garrykitchenssuperbattletankwarinthegulf|1992||co3gns|SNES,MD,GBC
 garrysmod|2004|4000|co8pgw|PC
 garshasptempleofthedragon|2012|99410|co869y|PC
@@ -19383,6 +19385,7 @@ legacy|2024||co8t5h|
 legaldungeon|2019|1013750|co2qjq|PS4,PC,Xbox One,Switch
 legasista|2012||co1z6l|PS3
 legbreaker|2020||co4n4w|PC
+legendaryaxeii|1990||co6iem|
 legendaryaxe|1988||co88fb|
 legendaryeleven|2018|839300|co7qe2|PS4,PC,Xbox One,Switch
 legendarygary|2018|688070|co26q7|PC
@@ -20395,6 +20398,7 @@ love|2014|269270|co2272|PC,Xbox One,Switch
 lovish|2026|2959010|co8y1m|Xbox Series,PS4,PC,PS5,Switch
 lowblow|1990||co7wzp|
 lowbudgetrepairs|2026|3167920|cocobn|PC,PS5
+lowgmanthelowgravityman|1990||co2qlw|NES
 lowmagicage|2017|576770|co2544|PC
 lowpolyracing|2020||co2b26|PC
 lowroad|2017|603700|co23dj|PC,Switch
@@ -21489,6 +21493,7 @@ megaman11|2018|742300,1154180|co1zyu|PS4,PC,Xbox One,Switch
 megaman2thepowerfighters|1996||co6k7w|
 megaman2|1989||co5x42|3DS,Wii,Wii U,NES
 megaman3|1990||co55ce|3DS,Wii,Wii U,NES
+megaman3|1994||co64rt|MD
 megaman4|1991||co5ssy|3DS,Wii,Wii U,NES
 megaman5|1992||co5x45|3DS,Wii,Wii U,NES
 megaman64|2000||co5qb3|N64
@@ -25332,6 +25337,7 @@ outthere|2014||co21f8|
 outwarddefinitiveedition|2022||coayf2|Xbox Series,PS4,PC,PS5,Switch
 outward|2019|794260|co1iui|PS4,PC,PS5,Xbox One
 outworldstation|2026|3242950|co9pua|PC
+outzone|1990|2022920|co2s8h|PC
 over9000zombies|2015|273500|co3qqe|PC
 overbite|2016||co4cjc|PC
 overblood|1996||co7htx|PS3,PS1,PSP
@@ -25532,6 +25538,7 @@ pakocarchasesimulator|2014|559870|co24q3|PC
 pako|2014||glndkc0cieoqwrlcnzwl|
 paladinsquest|1992||co8kyq|SNES
 paladins|2017|444090|cocsmo|PS4,PC,Xbox One,Switch
+palamedes|1990||co6ose|NES
 palavrascruzadasoglobo|2019||co6l27|
 palebeyond|2023|1266030|co48gb|PC,Switch
 palecoins|2025|2438330|co97r9|PC
@@ -31961,7 +31968,7 @@ sonicboomfireandice|2016||co1wxi|3DS
 sonicboomriseoflyric|2014||co1vo8|Wii U
 sonicboomshatteredcrystal|2014||co7be4|3DS
 soniccd|1993|200940|co53t2|PC
-soniccd|2011||co6o6t|PS3,PC,Xbox 360,Switch
+soniccd|2011||co6o6t|Xbox Series,PS3,PS4,PC,PS5,Xbox 360,Xbox One,Switch
 sonicchroniclesthedarkbrotherhood|2008||co845t|DS
 sonicclassiccollection|2010||co2v8f|DS
 sonicclassics|1997||co2v7z|MD
@@ -35437,6 +35444,7 @@ thumbeatbuttonbasheredition|2021|1790640|co5ngz|PC
 thumbtanks|2024|2266360|co8kwr|PC
 thumperpocketedition|2018||t51vue9meiopx5jz6ane|
 thumper|2016|356400|co1z4e|PS4,PC,PS5,Xbox One,Switch
+thunderbirds|1989||co6owx|NES
 thunderbirdthelegendbegins|2017|355460|co24n0|PC
 thunderblade|1987||co6xpd|3DS
 thundercastle|1984||co3rgt|
@@ -35665,6 +35673,7 @@ titanquest|2016||co2hm7|
 titanrevenge|2023|2697890|co7f8c|PC
 titansouls|2015|297130|co2xo0|PS4,PC,PS Vita
 titanstation|2022|1881120|co7im3|PC
+titan|1988||co6xph|
 titheinblood|2025|2989270|co9w1v|PC
 title_pending|2022|1288900|co4r01|PC
 titusthefoxtomarrakechandback|1992|711230|codzjr|PC
