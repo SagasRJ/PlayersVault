@@ -1,9 +1,9 @@
 {
- "versao": "1.93.2",
+ "versao": "1.93.3",
  "data": "2026-12-31",
- "notas": "- Capas: imagem deitada ou quadrada só é usada quando não existe uma em pé. As que já estavam assim são procuradas de novo sozinhas.\n- Ano de lançamento: agora é o do lançamento original, e não o da chegada do jogo na Steam.\n- Jogo do ano: as sugestões vêm em dois grupos, os lançados no ano e os de outros anos que você zerou nele.",
- "arquivo": "players-vault-1.93.2.pv",
- "tamanho": 2773371,
- "sha256": "2a43260470250394b1708e104c2ff914da951c5e07d041c9fdc669e3274cbb70",
+ "notas": "- Jogo do ano: o botão do ano novo aparece já em 1º de janeiro. Até o fim de fevereiro, o ano que acabou continua ao lado, para quem ainda não fez a lista.",
+ "arquivo": "players-vault-1.93.3.pv",
+ "tamanho": 2773334,
+ "sha256": "f5319755b8884d99f5bc326f3d9454b8425649bf61e161afb663c5c4631010da",
  "electron": "45.8.2"
 }
