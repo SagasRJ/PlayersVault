@@ -64,3 +64,6 @@ body.web .platB{margin-inline:0!important}
 @media(max-width:700px){.web[data-layout=medieval] #frente{padding:12px!important;background:var(--papel)!important}}
 @media(max-height:500px) and (min-width:701px){body.web[data-layout=lateral] nav#plat{flex-wrap:wrap!important}}
 @media(max-width:345px){body.web :is(nav#plat,.platB){gap:3px!important}body.web :is(nav#plat,.platB) button[data-p]{padding-inline:1px!important}body.web :is(nav#plat,.platB) button[data-p] .np::before{font-size:11px!important}}
+/* Janelas no celular: usam a largura toda; só o título desvia do X */
+@media(max-width:700px){.web dialog:has(>.dX){padding-inline:18px!important}.web .dX button.dXb{right:-8px;top:-10px}.web dialog>.dX+*{padding-right:40px}.web dialog>.dX+.cfTopo{margin-inline:-18px;padding-inline:18px 52px}}
+@media(max-width:480px){.web dialog:not(#reg) .duas{grid-template-columns:minmax(0,1fr)!important}}

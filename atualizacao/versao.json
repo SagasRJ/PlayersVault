@@ -1,9 +1,9 @@
 {
- "versao": "1.90.2",
+ "versao": "1.90.3",
  "data": "2026-12-30",
- "notas": "- Correção: no site, quem já tinha entrado na conta via a tela de entrar toda vez que abria. Agora ele mostra que você está conectado e o que falta para os jogos aparecerem.",
- "arquivo": "players-vault-1.90.2.pv",
- "tamanho": 2756489,
- "sha256": "a38bb67b81ce2207386afee83b426ba17713b9992fe1ae57089e127e2b7a9a38",
+ "notas": "- Correção: ao criar uma lista, os tipos \"Sem ordem\", \"Em ordem\" e \"Jogo do ano\" apareciam com o nome cortado.",
+ "arquivo": "players-vault-1.90.3.pv",
+ "tamanho": 2756850,
+ "sha256": "f39680a6c14db00ade94d5639d4ba715e1ce2b1de5450995b2bda930b472d994",
  "electron": "45.8.2"
 }
