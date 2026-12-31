@@ -44,15 +44,36 @@ async function expansoes() {
 }
 // ---------- Ano do primeiro lançamento e capa em pé de cada jogo. As lojas dão a data em que o jogo chegou nelas, não a original. Se falhar, a tabela antiga continua valendo.
 const PLAT = { 6: 'PC', 7: 'PS1', 8: 'PS2', 9: 'PS3', 48: 'PS4', 167: 'PS5', 38: 'PSP', 46: 'PS Vita', 11: 'Xbox original', 12: 'Xbox 360', 49: 'Xbox One', 169: 'Xbox Series', 130: 'Switch', 508: 'Switch 2', 5: 'Wii', 41: 'Wii U', 20: 'DS', 37: '3DS', 24: 'GBA', 33: 'GBC', 22: 'GB', 18: 'NES', 19: 'SNES', 4: 'N64', 21: 'GC', 29: 'MD', 23: 'DC', 32: 'SAT' }
+// Em que categorias do Jogo do ano cada jogo entra. Uma letra por categoria e um número quando o encaixe é mais fraco: "ra1" é RPG e, com menos certeza, ação. Ordem das sugestões: encaixe, depois os mais conhecidos.
+// r RPG · l luta · a ação · v ação e aventura · f família · s simulação e estratégia · e esporte e corrida · m multijogador (0 online confirmado, 1 sem saber se é online, 2 só no mesmo aparelho)
+function categorias(x) {
+  const g = new Set(x.genres), t = new Set(x.themes), m = new Set(x.game_modes), tem = (s, ...l) => l.some(i => s.has(i)), R = (x.age_ratings || []).map(r => r.rating_category), M = (x.multiplayer_modes || []).filter(y => y && typeof y === 'object'), r = [], poe = (c, n) => r.push(c + (n || ''))
+  if (t.has(42)) return ''
+  const pista = tem(g, 10, 14), acao = t.has(1), tiro = tem(g, 5), bate = g.has(25)
+  if (g.has(12)) poe('r', bate ? 1 : 0)
+  if (g.has(4)) poe('l')
+  if (!pista && !g.has(4) && (bate || tiro)) poe('a', bate || !g.has(31) ? 0 : 1)
+  if (g.has(31) && !g.has(14) && !g.has(4) && (acao || tem(g, 5, 8, 9))) poe('v', acao && !bate && !g.has(12) ? 0 : 1)
+  if (pista && !tiro) poe('e')
+  const est = tem(g, 11, 15, 16) || t.has(41); if (!pista && (est || g.has(13))) poe('s', tem(g, 12, 5) || !est && acao ? 1 : 0)
+  const es = R.find(i => i >= 1 && i <= 7), pg = R.find(i => i >= 8 && i <= 12), livre = es ? es <= 4 && es > 1 : pg ? pg <= 9 : null, junto = tem(m, 2, 3, 4)
+  if (livre !== false && !(pista && g.has(13)) && (livre || tem(t, 35, 40))) poe('f', tem(t, 35, 40) || junto && !g.has(12) || es === 3 && g.has(8) ? 0 : 1)
+  const on = M.some(y => y.onlinecoop || y.onlinemax > 1 || y.onlinecoopmax > 1) || tem(m, 5, 6), off = M.some(y => y.offlinecoop || y.splitscreen || y.offlinemax > 1 || y.offlinecoopmax > 1)
+  if (on || off || junto) poe('m', on ? 0 : off || !tem(m, 2, 3) ? 2 : 1)
+  return r.join('')
+}
 async function anos() {
-  const l = (await lista('games', 'name,game_type,first_release_date,cover.image_id,platforms,total_rating_count,hypes', ' & first_release_date != null & (total_rating_count > 0 | hypes > 0)')).filter(x => x.name && x.first_release_date * 1000 <= Date.now() && ![1, 5, 12, 13, 14].includes(x.game_type)), S = new Map(), ids = l.map(x => x.id)
+  const l = (await lista('games', 'name,game_type,first_release_date,cover.image_id,platforms,total_rating_count,hypes,genres,themes,game_modes,multiplayer_modes.*,age_ratings.rating_category', ' & first_release_date != null & (total_rating_count > 0 | hypes > 0)')).filter(x => x.name && x.first_release_date * 1000 <= Date.now() && ![1, 5, 12, 13, 14].includes(x.game_type)), S = new Map(), ids = l.map(x => x.id)
   for (let i = 0; i < ids.length; i += 500) { const g = '(' + ids.slice(i, i + 500).join(',') + ')'; for (let o = 0; ; o += 500) { const r = await pede('external_games', `fields game,uid; where game = ${g} & external_game_source = 1; sort id asc; limit 500; offset ${o};`); for (const x of r) if (/^\d+$/.test(x.uid || '')) S.set(x.game, [...new Set([...(S.get(x.game) || []), x.uid])]); if (r.length < 500) break } }
-  const linhas = l.map(x => [chave(x.name), new Date(x.first_release_date * 1000).getUTCFullYear(), (S.get(x.id) || []).sort((a, b) => a - b).join(','), /^[a-z0-9_]{3,40}$/i.test((x.cover || {}).image_id || '') ? x.cover.image_id : '', (x.platforms || []).map(p => PLAT[p]).filter(Boolean).join(',')]).filter(x => x[0]).map(x => x.join('|')).sort()
-  if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem|aparelhos\n' + linhas.join('\n') + '\n'
+  const linhas = l.map(x => [chave(x.name), new Date(x.first_release_date * 1000).getUTCFullYear(), (S.get(x.id) || []).sort((a, b) => a - b).join(','), /^[a-z0-9_]{3,40}$/i.test((x.cover || {}).image_id || '') ? x.cover.image_id : '', (x.platforms || []).map(p => PLAT[p]).filter(Boolean).join(','), categorias(x)]).filter(x => x[0]).map(x => x.join('|')).sort()
+  if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem|aparelhos|categorias\n' + linhas.join('\n') + '\n'
   // Os mais conhecidos de cada ano, para sugerir no Jogo do ano. A medida é quantas pessoas avaliaram no IGDB; no ano que corre, também quantas esperavam o jogo.
   const Y = new Map(); for (const x of l) if ([0, 4, 8].includes(x.game_type || 0) && (x.cover || {}).image_id && /^[a-z0-9_]{3,40}$/i.test(x.cover.image_id)) { const a = new Date(x.first_release_date * 1000).getUTCFullYear(); Y.set(a, [...(Y.get(a) || []), x]) }
   const forca = x => (x.total_rating_count || 0) + (x.hypes || 0) / 4, pop = [...Y].sort((a, b) => a[0] - b[0]).flatMap(([a, xs]) => xs.sort((p, q) => forca(q) - forca(p) || p.id - q.id).slice(0, 300).map(x => [a, x.cover.image_id, limpo(x.name)].join('|')))
   if (pop.length > 1000) fs.writeFileSync('tempos/populares.txt', '# Jogos mais conhecidos de cada ano, em ordem. Dados: IGDB.com\n# ano|imagem|nome\n' + pop.join('\n') + '\n')
+  // Para os prêmios por categoria: os 300 mais conhecidos do ano e mais os 72 mais conhecidos de cada categoria, cada um com as suas categorias.
+  const grau = (c, k) => { const m = c.match(new RegExp(k + '(\\d?)')); return m ? +m[1] : -1 }, prem = [...Y].sort((a, b) => a[0] - b[0]).flatMap(([a, xs]) => { const L = xs.sort((p, q) => forca(q) - forca(p) || p.id - q.id).map(x => ({ x, c: categorias(x) })), S = new Set(L.slice(0, 300)); for (const k of 'rlavfsem') for (const y of L.filter(y => grau(y.c, k) >= 0).sort((p, q) => grau(p.c, k) - grau(q.c, k)).slice(0, 72)) S.add(y); return L.filter(y => S.has(y)).map(({ x, c }) => [a, x.cover.image_id, c, limpo(x.name)].join('|')) })
+  if (prem.length > 1000) fs.writeFileSync('tempos/premios.txt', '# Jogos mais conhecidos de cada ano, em ordem, com as categorias do Jogo do ano. Dados: IGDB.com\n# ano|imagem|categorias|nome\n' + prem.join('\n') + '\n')
   fs.writeFileSync('tempos/anos.txt', texto); console.log('Anos:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', S.size)
 }
 const T = new Map(); for (let u = 0; ;) {
