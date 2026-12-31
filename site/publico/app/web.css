@@ -58,7 +58,7 @@ body.web :is(nav#plat,.platB) button[data-p] :is(.ic,.icX){display:block!importa
 body.web :is(nav#plat,.platB) button[data-p] .np{all:unset;text-decoration:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important;transform:none!important;min-height:0!important;font-size:0!important;line-height:1.1!important}body.web :is(nav#plat,.platB) button[data-p] .np::before{content:attr(data-m) / ""!important;font:600 12px/1.1 system-ui,sans-serif!important;color:inherit!important;letter-spacing:0!important}body.web :is(nav#plat,.platB) button[data-p] .np::after{display:none!important}
 body.web :is(nav#plat,.platB) button[data-p] small{all:unset;text-decoration:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important;transform:none!important;font:700 13px/1.1 system-ui,sans-serif!important;color:inherit!important;font-variant-numeric:tabular-nums}
 body.web .eBarra .platB{flex:1 1 100%}
-body.web:has(:is(#log,#est):not([hidden]) .platB) nav#plat{display:none!important}
+body.web:has(:is(#log,#est):not([hidden])) nav#plat{display:none!important}
 body.web .platB{margin-inline:0!important}
 }
 @media(max-width:700px){.web[data-layout=medieval] #frente{padding:12px!important;background:var(--papel)!important}}

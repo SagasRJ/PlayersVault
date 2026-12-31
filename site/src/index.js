@@ -1,7 +1,7 @@
 // Páginas públicas de backlog do Player's Vault. Tudo mora num banco só (Durable Object com SQLite, do plano grátis).
 import { DurableObject } from 'cloudflare:workers'
 import Fora from './app/fora.cjs'
-import { slug, slugBom, pagina, perfil, IMGS } from './regras.js'
+import { slug, slugBom, pagina, perfil, IMGS, daLista } from './regras.js'
 import { html, simples, privacidade, baixar } from './tela.js'
 const MAX = 1_900_000, PED = 1_500_000, MAXC = 12_000_000, DIA = 864e5
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')
@@ -65,7 +65,7 @@ export class Banco extends DurableObject {
     const nv = [], ch = g => g.n + '|' + g.f, antes = new Map(V ? V.jogos.map(g => [ch(g), g]) : []), limite = new Date(Date.now() - 45 * DIA).toISOString().slice(0, 10)
     if (V && V.ops === D.ops) for (const g of D.jogos) { const a = antes.get(ch(g)); if (['zerado', 'completo', 'largado', 'jogando'].includes(g.e) && (!a || a.e !== g.e)) { if (g.e === 'jogando' || !g.d || (g.d + '-99').slice(0, 10) >= limite) nv.push([g.e, g]) } else if (a && g.t !== undefined && g.t !== a.t && g.e !== 'quero') nv.push(['nota', g]) }
     const lv = new Set(V ? V.listas.map(l => l.id) : []), nl = V ? D.listas.filter(l => !lv.has(l.id)) : [], t = Date.now(), poe = (k, n, d) => { this.q('DELETE FROM ativ WHERE u = ? AND n = ?', u, n); this.q('INSERT INTO ativ (u, t, n, d, em) VALUES (?, ?, ?, ?, ?)', u, k, n, JSON.stringify(d), t) }
-    if (nv.length > 12) poe('muitos', '#muitos', { q: nv.length }); else for (const [k, g] of nv) poe(k, ch(g), { n: g.n, c: g.c, ...(g.t !== undefined ? { t: g.t } : {}), ...(g.p ? { p: g.p } : {}) }); for (const l of nl.slice(0, 5)) poe('lista', '#' + l.id, { id: l.id, nome: l.nome, tipo: l.tipo, q: l.itens.length, c: l.itens.map(i => i.c).filter(Boolean).slice(0, 4) })
+    if (nv.length > 12) poe('muitos', '#muitos', { q: nv.length }); else for (const [k, g] of nv) poe(k, ch(g), { n: g.n, c: g.c, ...(g.t !== undefined ? { t: g.t } : {}), ...(g.p ? { p: g.p } : {}) }); for (const l of nl.slice(0, 5)) poe('lista', '#' + l.id, { id: l.id, nome: l.nome, tipo: l.tipo, q: l.itens.length, c: [...new Set([...Object.values(l.pr || {}), ...l.itens].map(i => i.c).filter(Boolean))].slice(0, 4) })
     // O que a pessoa tirou, mudou ou deixou privado some também das novidades.
     const jg = new Map(D.jogos.map(g => [ch(g), g])), li = new Set(D.listas.map(l => '#' + l.id)); for (const x of this.q('SELECT id, t, n FROM ativ WHERE u = ?', u)) { const g = jg.get(x.n); if (x.t === 'muitos' ? false : x.t === 'lista' ? !li.has(x.n) : !g || (x.t === 'nota' ? g.t === undefined : g.e !== x.t)) this.q('DELETE FROM ativ WHERE id = ?', x.id) }
     this.q('DELETE FROM ativ WHERE u = ? AND id NOT IN (SELECT id FROM ativ WHERE u = ? ORDER BY id DESC LIMIT 80)', u, u)
@@ -75,7 +75,7 @@ export class Banco extends DurableObject {
     if (f === 'eu') { const l = (s, c) => this.q(s, u).map(r => ({ ...this.cartao(r[c]), ok: r.ok })); return { perfil: eu ? { nome: eu.nome, aprova: eu.aprova, em: eu.em } : null, fora: !!this.q('SELECT 1 FROM fora WHERE dono = ?', 'u/' + u)[0], sigo: l('SELECT para, ok FROM segue WHERE de = ? ORDER BY em DESC LIMIT 1000', 'para'), seg: l('SELECT de, ok FROM segue WHERE para = ? ORDER BY ok, em DESC LIMIT 1000', 'de'), bloq: l('SELECT quem FROM bloq WHERE u = ? LIMIT 1000', 'quem') } }
     if (f === 'poe') { if (this.q('SELECT 1 FROM fora WHERE dono = ?', 'u/' + u)[0]) return { erro: 'bloqueada' }; if (!this.cabe('p' + u, 400)) return { erro: 'limite' }; const D = x.d, v = this.q('SELECT dados FROM perfil WHERE u = ?', u)[0], V = v ? JSON.parse(v.dados) : null
       // Um aparelho pode não ter a capa que o outro tinha: a que já estava no ar fica.
-      if (V) { const c = new Map([...V.jogos, ...V.listas.flatMap(l => l.itens)].filter(g => g.c).map(g => [g.n, g.c])); for (const g of [...D.jogos, ...D.listas.flatMap(l => l.itens)]) if (!g.c && c.has(g.n)) g.c = c.get(g.n) }
+      if (V) { const c = new Map([...V.jogos, ...V.listas.flatMap(daLista)].filter(g => g.c).map(g => [g.n, g.c])); for (const g of [...D.jogos, ...D.listas.flatMap(daLista)]) if (!g.c && c.has(g.n)) g.c = c.get(g.n) }
       const t = JSON.stringify(D); if (t.length > MAX) return { erro: 'grande' }; if (this.ctx.storage.sql.databaseSize > 4e9) return { erro: 'cheio' }
       this.ctx.storage.transactionSync(() => { this.novidades(u, V, D); this.q('INSERT OR REPLACE INTO perfil VALUES (?, ?, ?, ?, ?, ?, ?, ?)', u, D.nome, slug(D.nome), D.foto, D.cor, x.aprova ? 1 : 0, t, Date.now()); if (eu && eu.aprova && !x.aprova) this.q('UPDATE segue SET ok = 1 WHERE para = ?', u) }); return { ok: true } }
     if (f === 'tira') { this.q('DELETE FROM perfil WHERE u = ?', u); this.q('DELETE FROM ativ WHERE u = ?', u); return { ok: true } }
