@@ -1,9 +1,9 @@
 {
- "versao": "1.96.0",
+ "versao": "1.97.0",
  "data": "2026-12-31",
- "notas": "- Jogo do ano: sete prêmios novos por gênero (ação, ação e aventura, RPG, luta, família, simulação e estratégia, esporte e corrida).\n- Cada um sugere só os jogos da sua categoria. No multiplayer, os online vêm primeiro. \"Ver todos do ano\" mostra o resto, e a busca aceita qualquer jogo.\n- \"Melhor jogabilidade\" saiu.",
- "arquivo": "players-vault-1.96.0.pv",
- "tamanho": 2786602,
- "sha256": "11a561577922821020f5bf5cc053a2b800727963cd3015d435ed8c11e0d07846",
+ "notas": "- Listas agora tem aba própria no topo.\n- Tier lists: níveis com nome e cor à sua escolha, e capas para arrastar. Dá para buscar jogos, colar uma lista pronta ou trazer os da sua biblioteca.\n- \"Transformar em ranking\": a tier list vira um Top 10, 20, 30 ou completo, já em ordem.\n- \"Só com o link\": mostre uma lista a quem quiser, sem abrir o resto do seu perfil.",
+ "arquivo": "players-vault-1.97.0.pv",
+ "tamanho": 2802331,
+ "sha256": "a74ff82dffb6e453171484121b745f1f98be01e997c9e7ba4638dec87001657f",
  "electron": "45.8.2"
 }

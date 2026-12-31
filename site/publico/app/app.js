@@ -332,7 +332,7 @@ arrastavel($('#abas'), abasTopo, () => { B.cfg.ordemAbas = abasTopo().map(b => b
 const temFiltro = () => v.p !== 'Tudo' || v.s !== 'todos' || !!v.loja || !!v.tp.size || !!v.rep || v.pre !== 'tudo' || Object.values(v.fl).some(Boolean)
 function pintar() {
   pintaFaixa()
-  if (aba === 'est') return pintaEst(); if (aba === 'log') return pintaLog(); if (aba === 'perfil') return pintaPerfil(); if (aba !== 'bib') return
+  if (aba === 'est') return pintaEst(); if (noLog()) return pintaLog(); if (aba === 'perfil') return pintaPerfil(); if (aba !== 'bib') return
   if (v.p !== 'Tudo' && !temPlat(v.p)) v.p = 'Tudo'
   fechaMenu(); filtrar(); montaFila(); $('#lista').className = { capas: 'grade', lista: '', det: 'lado' }[modo()]; document.body.classList.toggle('comDet', modo() === 'det'); $('#vista').hidden = v.s === 'conferir'; for (const b of document.querySelectorAll('#vista button')) b.setAttribute('aria-pressed', b.dataset.v === (B.cfg.vista || 'capas'))
   const y = scrollY, tinha = ate; ate = 0; $('#lista').replaceChildren(); do mais(); while (ate < Math.min(tinha, fila.length)); scrollTo(0, y)
@@ -431,7 +431,7 @@ const LUGAR = 'pv-lugar', FILV = ['s', 'pre', 'p', 'loja', 'rep', 'ordem', 'soFo
 function guardaLugar() { if (!B) return; try { sessionStorage.setItem(LUGAR, JSON.stringify({ H, hi, q: !!v.q, v: Object.fromEntries(FILV.map(k => [k, v[k]])), tp: [...v.tp], lg: { t: lg.t, est: lg.est, ano: lg.ano, por: lg.por, p: lg.p, ate: lg.ate }, li: lgS.l })) } catch {} }
 function leLugar() {
   try {
-    const l = JSON.parse(sessionStorage.getItem(LUGAR)); sessionStorage.removeItem(LUGAR); const e = l && l.H[l.hi]; if (!e || !['bib', 'log', 'ass', 'est', 'perfil'].includes(e.aba)) return false
+    const l = JSON.parse(sessionStorage.getItem(LUGAR)); sessionStorage.removeItem(LUGAR); const e = l && l.H[l.hi]; if (!e || !['bib', 'log', 'lis', 'ass', 'est', 'perfil'].includes(e.aba)) return false
     if (e.pag && !B.jogos.some(g => g.id === e.pag)) { e.pag = null; e.y = 0 } if (l.q) e.y = 0; for (const k of FILV) if (k in l.v) v[k] = l.v[k]; v.tp = new Set(l.tp); Object.assign(lg, l.lg); lgS.l = l.li || ''; H.splice(0, H.length, ...l.H); hi = l.hi; return true
   } catch { return false }
 }
@@ -447,7 +447,7 @@ const abreAoClicar = (li, g) => { li.addEventListener('click', e => { if (!e.tar
 // Só muda de posição se o lugar deixou de existir (a lista encolheu) ou se você está digitando na busca: aí mostra o começo da lista.
 function topo() {
   const pag = !!v.pag, f = $('.filtros'), antes = f.getBoundingClientRect().top, y = scrollY, cab = () => { const h = $('header'); return document.body.dataset.layout !== 'lateral' && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0 }
-  fecharPagina(true); if (pag || antes > 0) ate = 0; pintar(); if (aba === 'est' || aba === 'log') return; if (pag || aba !== 'bib') return scrollTo(0, 0); if (y < 2) return
+  fecharPagina(true); if (pag || antes > 0) ate = 0; pintar(); if (aba === 'est' || noLog()) return; if (pag || aba !== 'bib') return scrollTo(0, 0); if (y < 2) return
   const agora = f.getBoundingClientRect().top + scrollY, alvo = agora - antes, max = document.documentElement.scrollHeight - innerHeight, digita = document.activeElement === $('#q')
   scrollTo(0, antes < cab() && (alvo > max + 2 || digita) ? Math.max(0, agora - cab()) : Math.max(0, alvo))
 }
@@ -568,7 +568,7 @@ async function receber(r) {
 window.estante.aoBuscar(d => { const e = document.getElementById('e-' + d.fonte); if (e) { e.className = d.estado; e.textContent = d.texto }; const lL = document.querySelector('#lendoL span'); if (lL) lL.textContent = d.fonte + ': ' + d.texto; const pc = /\(conta: /.test(d.texto) || /^\d+ itens lidos, pelo GOG Galaxy/.test(d.texto); if (d.estado === 'erro' || (d.estado === 'ok' && pc)) falhas.set(d.fonte, { estado: d.estado, texto: d.texto, login: pc || /janela|login|conta|entrar|minutos/i.test(d.texto) }); else if (d.estado === 'ok') falhas.delete(d.fonte) })
 
 $('#busca').addEventListener('cancel', e => { if (buscando) e.preventDefault() })
-let tq; $('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { v.q = e.target.value.trim(); aba === 'ass' ? pintaAss(true) : aba === 'est' || aba === 'log' ? (lg.ate = 300, pintar()) : aba !== 'bib' ? mudaAba('bib', true) : topo() }, 90) })
+let tq; $('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { v.q = e.target.value.trim(); aba === 'ass' ? pintaAss(true) : aba === 'est' || noLog() ? (lg.ate = 300, pintar()) : aba !== 'bib' ? mudaAba('bib', true) : topo() }, 90) })
 $('#loja').addEventListener('change', e => { v.loja = e.target.value; topo() }); $('#ordem').addEventListener('change', e => { v.ordem = e.target.value; topo() })
 $('#bBusca').addEventListener('click', telaBusca); $('#bNovo').addEventListener('click', () => ficha()); $('#bMais').addEventListener('click', () => telaConf('geral'))
 let altoM = ''; const medir = () => { const a = (document.body.dataset.layout === 'lateral' ? 38 : document.querySelector('header').offsetHeight) + 'px'; if (a !== altoM) document.documentElement.style.setProperty('--alto', altoM = a) }; new ResizeObserver(medir).observe(document.querySelector('header')) // muda com a largura, com a letra que termina de carregar e com o layout

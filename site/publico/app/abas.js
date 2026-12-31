@@ -31,7 +31,7 @@ function painelAss() {
 }
 const chamar = async (a, x) => { const r = await window.estante.addons(a, x); if (r.erro) throw Error(r.erro); return r.ok }
 let asS = ''
-function chegouAss(d) { const s = JSON.stringify(d); if (AS && s === asS) return; asS = s; AS = d; ixA = A.indiceAss(d.jogos); if (!B) return; aba === 'ass' ? pintaAss() : aba === 'log' ? pintaLog() : (naBusca(), detalhe()) }
+function chegouAss(d) { const s = JSON.stringify(d); if (AS && s === asS) return; asS = s; AS = d; ixA = A.indiceAss(d.jogos); if (!B) return; aba === 'ass' ? pintaAss() : noLog() ? pintaLog() : (naBusca(), detalhe()) }
 window.estante.aoAssin(chegouAss)
 const soHoje = j => j.p.some(x => !x.vem)
 const planosDe = j => A.resumo(j.p, AS.extra), ddmm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '', NSERV = { ps: 'da PS Plus', gp: 'do Game Pass' }
@@ -55,12 +55,12 @@ function posse(j) { ixB = ixB || indiceB(); const r = A.procura(ixB, [j.n, j.en]
 
 // Cada aba começa com a busca vazia. mantem = quem chamou quer levar o nome digitado junto.
 function mudaAba(x, mantem) {
-  if (x === aba && !v.pag) return; if (x !== aba && !mantem) { clearTimeout(tq); $('#q').value = v.q = '' } if (x !== 'log') fechaLado(true); const era = indo; indo = true; if (v.pag) fecharPagina(true); aba = x; for (const [b, k] of [['#aBib', 'bib'], ['#aLog', 'log'], ['#aAss', 'ass'], ['#aEst', 'est']]) { $(b).setAttribute('aria-selected', String(k === x)); $(b).tabIndex = k === x || (x === 'perfil' && k === 'bib') ? 0 : -1 } $('#bPerfil').setAttribute('aria-pressed', String(x === 'perfil')); $('#perfil').hidden = x !== 'perfil'
-  const as = x === 'ass', fora = x !== 'bib'; $('#ass').hidden = !as; $('#est').hidden = x !== 'est'; $('#log').hidden = x !== 'log'; $('#bib').hidden = fora; $('.filtros').hidden = fora; $('#plat').hidden = fora; $('#frente').hidden = fora; document.body.classList.toggle('naAss', fora); fechaTipo()
-  $('#q').placeholder = as ? 'Pensando em comprar? Digite o nome' : x === 'est' ? 'Ver as estatísticas de quais jogos? Digite o nome' : x === 'log' ? 'Buscar no seu backlog' : 'Já tenho este jogo? Digite o nome'
-  if (as) { painelAss(); window.estante.assin().then(chegouAss); pintaAss(true) } else if (fora) { painel(true); if (x === 'log' && !AS) window.estante.assin().then(chegouAss); x === 'est' ? pintaEst() : x === 'log' ? pintaLog() : pintaPerfil() } else topo(); medir(); scrollTo(0, 0); indo = era; marcaH(); pintaFaixa()
+  if (x === aba && !v.pag) return; if (x !== aba && !mantem) { clearTimeout(tq); $('#q').value = v.q = '' } if (x !== 'log') fechaLado(true); const era = indo; indo = true; if (v.pag) fecharPagina(true); aba = x; for (const [b, k] of [['#aBib', 'bib'], ['#aLog', 'log'], ['#aLis', 'lis'], ['#aAss', 'ass'], ['#aEst', 'est']]) { $(b).setAttribute('aria-selected', String(k === x)); $(b).tabIndex = k === x || (x === 'perfil' && k === 'bib') ? 0 : -1 } $('#bPerfil').setAttribute('aria-pressed', String(x === 'perfil')); $('#perfil').hidden = x !== 'perfil'
+  const as = x === 'ass', fora = x !== 'bib'; $('#ass').hidden = !as; $('#est').hidden = x !== 'est'; $('#log').hidden = !noLog(); $('#bib').hidden = fora; $('.filtros').hidden = fora; $('#plat').hidden = fora; $('#frente').hidden = fora; document.body.classList.toggle('naAss', fora); fechaTipo()
+  $('#q').placeholder = as ? 'Pensando em comprar? Digite o nome' : x === 'est' ? 'Ver as estatísticas de quais jogos? Digite o nome' : x === 'log' ? 'Buscar no seu backlog' : x === 'lis' ? 'Buscar nas suas listas' : 'Já tenho este jogo? Digite o nome'
+  if (as) { painelAss(); window.estante.assin().then(chegouAss); pintaAss(true) } else if (fora) { painel(true); if (x === 'log' && !AS) window.estante.assin().then(chegouAss); x === 'est' ? pintaEst() : noLog() ? pintaLog() : pintaPerfil() } else topo(); medir(); scrollTo(0, 0); indo = era; marcaH(); pintaFaixa()
 }
-$('#aBib').addEventListener('click', () => mudaAba('bib')); $('#aLog').addEventListener('click', () => mudaAba('log')); $('#aAss').addEventListener('click', () => mudaAba('ass')); $('#aEst').addEventListener('click', () => mudaAba('est'))
+$('#aBib').addEventListener('click', () => mudaAba('bib')); $('#aLog').addEventListener('click', () => mudaAba('log')); $('#aLis').addEventListener('click', () => { if (aba === 'lis' && !v.pag && lgS.l) { lgS.l = ''; pintaLog(); return scrollTo(0, 0) } mudaAba('lis') }); $('#aAss').addEventListener('click', () => mudaAba('ass')); $('#aEst').addEventListener('click', () => mudaAba('est'))
 $('#abas').addEventListener('keydown', e => { if (e.altKey || e.shiftKey) return; const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault(); const l = abasTopo(), i = l.findIndex(b => b.getAttribute('aria-selected') === 'true'); l[(Math.max(i, 0) + d + l.length) % l.length].click(); $('#abas [aria-selected=true]').focus() })
 
 // Do filtro Tipo para o catálogo do serviço (ligando o add-on, se for o caso).

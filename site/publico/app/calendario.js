@@ -29,7 +29,7 @@ function dataViva(g, id, rot, valor, sugere, outra, salva) {
   cx.addEventListener('change', tenta); cx.addEventListener('click', e => { if (e.target.closest('button')) tenta() }); cx.addEventListener('focusout', tenta); cx.append(er); return cx
 }
 function pintaLado(forca) {
-  if (!ladoId || aba !== 'log') return; if (ehX(ladoId)) { const w = regX(ladoId); return w ? pintaLadoX(w, forca) : fechaLado() } const g = achaJ(ladoId); if (!g) return fechaLado()
+  if (!ladoId || !noLog()) return; if (ehX(ladoId)) { const w = regX(ladoId); return w ? pintaLadoX(w, forca) : fechaLado() } const g = achaJ(ladoId); if (!g) return fechaLado()
   const at = document.activeElement; if (!forca && lado.contains(at) && /^(TEXTAREA|INPUT)$/.test(at.tagName) && !['checkbox', 'radio'].includes(at.type)) return
   const foco = lado.contains(at) && at.id, y = lado.scrollTop, x = X(g), k = estado(g), jogou = !['nao', 'quero'].includes(k), fechou = FECHADO.includes(k), ult = val(g, 'ult'), sUlt = ult && diaDe(ult), min = +val(g, 'min') || 0
   const est = el('div', { class: 'lEst', role: 'radiogroup', 'aria-label': 'Estado' }, ...Object.entries(EST).filter(([q]) => q !== 'nao' && (q !== 'jogado' || x.est === 'jogado')).map(([q, t]) => el('button', { id: 'lE-' + q, role: 'radio', 'aria-checked': String(q === k), class: 'e-' + q, 'aria-haspopup': q !== k && pedeOnde(g, q) ? 'menu' : null, onclick: e => q !== k && pedeOnde(g, q) ? perguntaOnde(g, q, posDe(e.currentTarget), o => grava1(g, j => { poeOrigem(j, o); poe(j, 'est', q) }, EST[q])) : grava1(g, j => { if (q === k && !g.fora) poe(j, 'est', ''); else { poe(j, 'est', q); if (q === 'jogando' && !X(j).ini) poe(j, 'ini', hojeD()) } }, EST[q]) }, t, q !== k && pedeOnde(g, q) ? el('span', { 'aria-hidden': 'true' }, ' ▾') : null)))
@@ -56,7 +56,7 @@ function pintaLado(forca) {
   for (const n of [...lado.childNodes]) if (n.nodeType === 3) n.remove(); limpaTexto(lado); for (const e of lado.querySelectorAll('.lCab>div,.lNum,.lPe')) limpaTexto(e)
   lado.hidden = false; if (dd) medeDet(); else document.body.classList.add('comLado'); if (!forca) lado.scrollTop = y; if (foco && document.getElementById(foco)) document.getElementById(foco).focus({ preventScroll: true }); if (!CP[g.id]) window.estante.capas('primeiro', [g.id]); if (!g.fora) window.estante.capas('info', g.id)
 }
-addEventListener('keydown', e => { if (e.key !== 'Escape' || aba !== 'log' || !ladoId || emD() || !livre() || sel.size) return; e.preventDefault(); if (/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName) && lado.contains(document.activeElement)) document.activeElement.blur(); else fechaLado() })
+addEventListener('keydown', e => { if (e.key !== 'Escape' || !noLog() || !ladoId || emD() || !livre() || sel.size) return; e.preventDefault(); if (/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName) && lado.contains(document.activeElement)) document.activeElement.blur(); else fechaLado() })
 
 // ---------- Calendário
 const TIPOC = { f: ['Terminei', 'Dia em que zerou, parou ou terminou'], i: ['Comecei', 'Dia em que começou os jogos que ainda não terminou nem abandonou.'], j: ['Estou jogando', 'Os jogos que você marcou como Jogando ou Em pausa, desde o dia em que começou'], u: ['Última sessão', 'A última vez que jogou, segundo as lojas e as contas'] }, SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']

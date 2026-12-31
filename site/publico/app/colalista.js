@@ -33,8 +33,9 @@ function achaC(ix, x) {
   if (!perto.length) { const p = palavras(x.n); perto.push(...ix.l.filter(e => acha(p, e.t)).sort((p, q) => p.w.length - q.w.length)) } // sigla ou nome junto: "GTA 5", "dragonball"
   return { perto: [...new Map(perto.map(e => [e.g.id, e.g])).values()].slice(0, 5) }
 }
+const indiceC = js => ({ ix: A.indice(js), l: js.flatMap(g => [...new Set(nomesDe(g))].map(t => { const w = romC(t); return { g, t, w, k: w.join('') } })) })
 function planoLista(txt, ano) {
-  const l = [...jogosLog(), ...B.jogos.filter(naEstante)], js = [...new Map(l.map(g => [g.id, g])).values()].sort((a, b) => (estado(b) !== 'nao') - (estado(a) !== 'nao')), ix = { ix: A.indice(js), l: js.flatMap(g => [...new Set(nomesDe(g))].map(t => { const w = romC(t); return { g, t, w, k: w.join('') } })) }
+  const l = [...jogosLog(), ...B.jogos.filter(naEstante)], js = [...new Map(l.map(g => [g.id, g])).values()].sort((a, b) => (estado(b) !== 'nao') - (estado(a) !== 'nao')), ix = indiceC(js)
   return (Array.isArray(txt) ? txt : leLinhas(txt, ano)).map(x => ({ x, ...achaC(ix, x) }))
 }
 function fazC(p) {

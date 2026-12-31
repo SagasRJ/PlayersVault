@@ -13,7 +13,7 @@ const Conta = (() => {
   let E = null, st = { indo: false, erro: '', em: 0 }, ouve = []; const conta = o => { Object.assign(st, o); ouve.forEach(f => f()) }
   const guarda = () => window.estante.conta('guarda', E), auth = () => ({ authorization: 'Perfil ' + E.u + ':' + E.prova })
   // ---------- Juntar as mudanças dos dois lados
-  const J = x => JSON.stringify(x), LOCAIS = new Set(['avSaiu', 'saveId', 'autoQuando', 'pixVisto', 'janela', 'painel'])
+  const J = x => JSON.stringify(x), LOCAIS = new Set(['avSaiu', 'saveId', 'autoQuando', 'pixVisto', 'janela', 'painel', 'avPend'])
   const tres = (u, m, d, vence) => J(m) === J(d) ? m : J(u) === J(m) ? d : J(u) === J(d) ? m : vence === 'm' ? m : d
   function objeto(u = {}, m = {}, d = {}, vence, fora) { const r = {}; for (const k of new Set([...Object.keys(m), ...Object.keys(d)])) { const v = fora && fora.has(k) ? m[k] : tres(u[k], m[k], d[k], vence); if (v !== undefined) r[k] = v } return r }
   const poeMapa = b => new Map([...b.jogos.map(g => [g.id, { q: 'jogos', g }]), ...(b.fora || []).map(g => [g.id, { q: 'fora', g }])])
@@ -78,7 +78,7 @@ function blocoConta() {
   pinta(); Conta.aoMudar(() => cx.isConnected && pinta()); return el('div', { class: 'grupoS' }, el('h3', {}, 'Sua conta'), cx)
 }
 // O aplicativo no navegador. O endereço leva no máximo o nome de uma aba desta lista: nunca a conta, um jogo ou o nome de uma lista.
-const PVWEB = 'https://playersvault.sagasrj.workers.dev/app/', ABAWEB = { biblioteca: ['bib'], assinaturas: ['ass'], estatisticas: ['est'], perfil: ['perfil'], 'backlog-diario': ['log', 'diario'], 'backlog-fila': ['log', 'fila'], 'backlog-jogando': ['log', 'jogando'], 'backlog-calendario': ['log', 'cal'], 'backlog-numeros': ['log', 'num'], 'backlog-listas': ['log', 'listas'], 'backlog-amigos': ['log', 'amigos'] }
+const PVWEB = 'https://playersvault.sagasrj.workers.dev/app/', ABAWEB = { biblioteca: ['bib'], assinaturas: ['ass'], estatisticas: ['est'], perfil: ['perfil'], listas: ['lis'], 'backlog-diario': ['log', 'diario'], 'backlog-fila': ['log', 'fila'], 'backlog-jogando': ['log', 'jogando'], 'backlog-calendario': ['log', 'cal'], 'backlog-numeros': ['log', 'num'], 'backlog-listas': ['lis'], 'backlog-amigos': ['log', 'amigos'] }
 const ondeWeb = () => (Object.entries(ABAWEB).find(([, [a, t]]) => a === aba && (a !== 'log' || t === (lg.t || 'fila'))) || [''])[0]
 function blocoNav() {
   const cx = el('div', { class: 'caixa', id: 'cNav' }), pinta = () => cx.replaceChildren(
@@ -98,7 +98,7 @@ function pintaFaixa() {
 // No site: abre na aba que veio no endereço e limpa o endereço. Nome desconhecido, conta fora ou lista vazia: fica na tela inicial.
 function abaDoEndereco() {
   const k = location.hash.slice(1); if (!k) return; history.replaceState(null, '', location.pathname + location.search)
-  if (!Object.hasOwn(ABAWEB, k) || !Conta.quem() || !B.jogos.length || aba !== 'bib' || v.pag) return; const [a, t] = ABAWEB[k]; if (t) { lg.t = t; lgS.l = '' } mudaAba(a)
+  if (!Object.hasOwn(ABAWEB, k) || !Conta.quem() || !B.jogos.length || aba !== 'bib' || v.pag) return; const [a, t] = ABAWEB[k]; lgS.l = ''; if (t) lg.t = t; mudaAba(a)
 }
 function telaConta(criar) {
   const d = $('#contaD'), er = el('p', { class: 'erroA', role: 'alert' }), campo = (t, a) => { const i = el('input', { autocapitalize: 'none', spellcheck: false, ...a }); return [i, el('label', {}, t, i)] }, tenta = (b, f, txt) => async () => { er.textContent = ''; b.disabled = true; const t = b.textContent; b.textContent = txt; try { await f() } catch (e) { er.textContent = e.name === 'OperationError' ? 'Nome ou senha não conferem.' : e.message } b.disabled = false; b.textContent = t }
