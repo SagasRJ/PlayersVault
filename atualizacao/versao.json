@@ -1,9 +1,9 @@
 {
- "versao": "1.91.0",
- "data": "2026-12-30",
- "notas": "- Novo: Jogo do ano com prêmios. Em Backlog, Listas, escolha o vencedor do ano e os melhores em jogabilidade, história, arte, trilha sonora e multijogador, com qualquer jogo e o motivo da escolha.\n- Os anos aparecem lado a lado, com a capa do vencedor. Dá para montar os anos passados.\n- Os prêmios também aparecem no seu perfil público, se você deixar a lista pública.",
- "arquivo": "players-vault-1.91.0.pv",
- "tamanho": 2760940,
- "sha256": "c6503acb9536642af6f1c6b599ec95d6a93494927c00f9c08ac725ab415bd929",
+ "versao": "1.91.1",
+ "data": "2026-12-31",
+ "notas": "- Correção: em Assinaturas, o jogo anunciado que ainda não tem página na loja da PlayStation aparecia sem capa. Agora usa a imagem do anúncio oficial da Sony.",
+ "arquivo": "players-vault-1.91.1.pv",
+ "tamanho": 2761208,
+ "sha256": "b45a2ae3b2e5dd9bc3006d6dd539c0e6c34bdedc3f954850ea5aa50f929c4d76",
  "electron": "45.8.2"
 }
