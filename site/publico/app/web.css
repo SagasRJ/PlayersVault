@@ -18,7 +18,6 @@ html,body{overflow-x:clip}
 .web .topoH #abas button{flex:1;flex-direction:column;gap:2px;min-height:52px;padding:2px;font-size:12px;line-height:1.1;letter-spacing:0;border-radius:6px;transform:none;justify-content:center;min-width:0}
 .web .topoH #abas button span{display:block!important;font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;clip:auto!important;opacity:1!important}
 .web header .linha{display:grid!important;grid-template-columns:1fr 1fr 46px;gap:8px;padding:0!important}.web header .linha #q{grid-column:1/-1;width:100%;min-width:0;max-width:none}.web header .linha button{width:auto;min-width:0;padding:0 8px;font-size:14px;white-space:nowrap}.web #bMais{display:grid;place-items:center;padding:0!important}.web #bMais span{display:none}
-.web nav#plat{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important;margin-inline:0!important}.web nav#plat::-webkit-scrollbar{display:none}.web nav#plat>*{flex:none}
 .web .filtros{padding-inline:12px!important}.web main,.web #ass,.web #est,.web #log,.web #perfil,.web #frente{padding-inline:12px!important;margin-inline:0!important}
 .web .filaUm{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}.web .filaUm>*{flex:none}
 .web .filaDois{display:flex!important;flex-wrap:wrap;gap:10px}.web .filaDois .gp{max-width:100%;flex-wrap:wrap;border:0;padding-inline:0}.web .gp select{max-width:46vw}
@@ -35,7 +34,6 @@ html,body{overflow-x:clip}
 .web[data-layout=lateral] #abas{flex-direction:row}.web[data-layout=lateral]{padding-left:0!important}.web .topoH #abas button{border-left:0!important}
 .web .filaDois .rot{display:none}.web .filaDois .gp{margin-inline:0!important;border:0!important}
 .web #frente{grid-template-columns:minmax(0,1fr)!important}.web[data-layout=medieval] #frente{margin:12px!important;padding:16px 46px!important}.web #frente>*{grid-column:1!important;grid-row:auto!important}
-.web[data-layout=lateral] nav#plat{display:flex;flex-direction:row}
 .web #menu{max-width:calc(100vw - 12px);max-height:calc(100dvh - 80px);overflow:auto}.web #menu .sub{position:static!important;box-shadow:none;border:0;margin-left:18px;width:auto;max-height:none}
 .web .filaDois>.gp{left:0!important;padding-left:0!important;margin-right:0!important}
 .web #tem.bvD .capaPV{height:auto!important;aspect-ratio:5/2}
@@ -50,20 +48,9 @@ html,body{overflow-x:clip}
 }
 /* Plataformas no celular, em pé ou deitado: uma fileira só, igual em todos os visuais, com as cores de cada um */
 @media(max-width:700px),(max-height:500px){
-body.web :is(nav#plat,.platB){display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;gap:5px!important;margin-block:10px!important;padding:0!important;width:auto!important;min-width:0;max-width:100%;overflow:visible!important;background:none!important;border:0!important;transform:none!important}body.web :is(nav#plat,.platB)::before,body.web :is(nav#plat,.platB)::after{display:none!important}
-body.web :is(nav#plat,.platB) button[data-p]{all:unset;box-sizing:border-box!important;position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:auto!important;min-width:0!important;min-height:58px!important;height:auto!important;padding:6px 3px 5px!important;margin:0!important;border:0!important;border-top:3px solid var(--c,var(--acao))!important;border-radius:min(var(--r1),10px)!important;background:var(--papel)!important;color:var(--tinta)!important;font:600 12px/1.1 system-ui,sans-serif!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;text-align:center!important;white-space:nowrap;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px var(--risco)!important;clip-path:none!important;transform:none!important;mask:none!important;opacity:1!important;-webkit-tap-highlight-color:transparent}
-body.web :is(nav#plat,.platB) button[data-p]::before,body.web :is(nav#plat,.platB) button[data-p]::after{display:none!important}
-body.web :is(nav#plat,.platB) button[data-p][aria-pressed=true]{background:var(--acao)!important;color:var(--acaot)!important;border-top-color:var(--acao)!important}body.web :is(nav#plat,.platB) button[data-p]:focus-visible{outline:3px solid var(--tinta)!important;outline-offset:2px}
-body.web :is(nav#plat,.platB) button[data-p] :is(.ic,.icX){display:block!important;position:static!important;width:20px!important;height:20px!important;margin:0!important;padding:0!important;background:none!important;color:inherit!important;clip-path:none!important;transform:none!important;border:0!important}body.web :is(nav#plat,.platB) button[data-p] .icX{background:#fff!important;padding:2px!important;border-radius:4px!important}
-body.web :is(nav#plat,.platB) button[data-p] .np{all:unset;text-decoration:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important;transform:none!important;min-height:0!important;font-size:0!important;line-height:1.1!important}body.web :is(nav#plat,.platB) button[data-p] .np::before{content:attr(data-m) / ""!important;font:600 12px/1.1 system-ui,sans-serif!important;color:inherit!important;letter-spacing:0!important}body.web :is(nav#plat,.platB) button[data-p] .np::after{display:none!important}
-body.web :is(nav#plat,.platB) button[data-p] small{all:unset;text-decoration:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important;transform:none!important;font:700 13px/1.1 system-ui,sans-serif!important;color:inherit!important;font-variant-numeric:tabular-nums}
-body.web .eBarra .platB{flex:1 1 100%}
-body.web:has(:is(#log,#est):not([hidden])) nav#plat{display:none!important}
-body.web .platB{margin-inline:0!important}
 }
 @media(max-width:700px){.web[data-layout=medieval] #frente{padding:12px!important;background:var(--papel)!important}}
-@media(max-height:500px) and (min-width:701px){body.web[data-layout=lateral] nav#plat{flex-wrap:wrap!important}}
-@media(max-width:345px){body.web :is(nav#plat,.platB){gap:3px!important}body.web :is(nav#plat,.platB) button[data-p]{padding-inline:1px!important}body.web :is(nav#plat,.platB) button[data-p] .np::before{font-size:11px!important}}
 /* Janelas no celular: usam a largura toda; só o título desvia do X */
 @media(max-width:700px){.web dialog:has(>.dX){padding-inline:18px!important}.web .dX button.dXb{right:-8px;top:-10px}.web dialog>.dX+*{padding-right:40px}.web dialog>.dX+.cfTopo{margin-inline:-18px;padding-inline:18px 52px}}
 @media(max-width:480px){.web dialog:not(#reg) .duas{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:385px){.web header .linha button:not(#bMais){font-size:12.5px;letter-spacing:0;padding-inline:4px!important}}

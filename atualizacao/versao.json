@@ -1,9 +1,9 @@
 {
- "versao": "1.91.1",
+ "versao": "1.92.0",
  "data": "2026-12-31",
- "notas": "- Correção: em Assinaturas, o jogo anunciado que ainda não tem página na loja da PlayStation aparecia sem capa. Agora usa a imagem do anúncio oficial da Sony.",
- "arquivo": "players-vault-1.91.1.pv",
- "tamanho": 2761208,
- "sha256": "b45a2ae3b2e5dd9bc3006d6dd539c0e6c34bdedc3f954850ea5aa50f929c4d76",
+ "notas": "- As plataformas (PC, PlayStation, Xbox e Nintendo) agora têm o mesmo estilo em todas as telas e em todos os visuais: ícone, nome, quantidade e a faixa da cor. Ficaram menores no computador e se ajustam ao tamanho da janela.\n- Listas: dá para escrever uma nota em cada jogo, ver em linhas, ordenar por nome, lançamento, estrelas ou horas (sem perder a sua ordem) e destacar os que faltam jogar.\n- Na lista de outra pessoa você também pode ordenar, ver em linhas e ler as notas dela.",
+ "arquivo": "players-vault-1.92.0.pv",
+ "tamanho": 2763808,
+ "sha256": "5b6f860618bc229bee43dedd216a14d16c47318568bfbff6c5dbb130de1d34be",
  "electron": "45.8.2"
 }

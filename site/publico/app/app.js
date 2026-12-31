@@ -24,7 +24,8 @@ const APAR = ['PC', 'PS5', 'PS4', 'PS3', 'Xbox Series', 'Xbox', 'Switch 2', 'Swi
 const RODA = { PS4: ['PS4', 'PS5'], Switch: ['Switch', 'Switch 2'], Xbox: ['Xbox', 'Xbox Series'] }, TRAZ = { PS5: 'PS4', 'Switch 2': 'Switch', 'Xbox Series': 'Xbox' }, NOVO = { PS4: 'PS5', Switch: 'Switch 2', Xbox: 'Xbox Series' }, juntaTem = sel => { for (const k in TRAZ) if (sel.has(k)) sel.add(TRAZ[k]); return sel }, temC = c => { const t = B.cfg.tem; return !t || (RODA[c] || [c]).some(x => t.includes(x)) }
 const lv = g => B.cfg.tem ? g.l.filter(l => l.c.some(temC)) : g.l, naEstante = g => lv(g).length > 0, meusJogos = () => B.jogos.filter(naEstante)
 const daPlat = p => APAR.filter(x => platDe(x) === p), temPlat = p => !B.cfg.tem || daPlat(p).some(x => B.cfg.tem.includes(x))
-const curtoPlat = p => nomePlat(p).replace('Nintendo ', '').replace(/^Xbox .*/, 'Xbox').replace(/^PlayStation (.)$/, 'PS$1')
+// Nome curto, para onde o comprido não cabe (celular e barra do lado).
+const curtoPlat = p => p === 'Outros' ? p : nomePlat(p).replace('Nintendo ', '').replace(/^Xbox .*/, 'Xbox').replace(/^PlayStation (.)$/, 'PS$1')
 const nomePlat = p => { const t = B.cfg.tem; if (!t || p === 'PC' || !PLATS.includes(p)) return p; if (p === 'Xbox') return t.includes('Xbox Series') ? 'Xbox Series X|S' : 'Xbox One'; if (p === 'Nintendo') return t.includes('Switch 2') ? 'Nintendo Switch 2' : 'Nintendo Switch'; const m = daPlat(p).filter(x => t.includes(x)); return m.includes('PS3') && m.length > 1 ? 'PlayStation' : 'PlayStation ' + (m[0] || '').slice(2) }
 // Quem marcou "PlayStation" antes de haver modelos continua vendo tudo o que via.
 function modelosPS() {
@@ -286,6 +287,13 @@ let pulaClique = false
 const naOrdem = (T, o, id = t => t[0]) => { const l = (Array.isArray(o) ? o : []).map(k => T.find(t => id(t) === k)).filter(Boolean); return [...new Set([...l, ...T])] }
 addEventListener('pointermove', e => {
   const a = arrasta; if (!a || e.pointerId !== a.id) return; const { nav, lista } = a, vert = navVert(nav), pos = vert ? 'offsetTop' : 'offsetLeft', tam = vert ? 'offsetHeight' : 'offsetWidth', m = vert ? e.clientY : e.clientX
+  // Em duas linhas ou mais (barra do lado, janela estreita): troca com o botão que está debaixo do ponteiro.
+  const l0 = lista(); if (l0.some(b => b.offsetTop !== l0[0].offsetTop) && l0.some(b => b.offsetLeft !== l0[0].offsetLeft)) {
+    if (!a.foi) { if (Math.hypot(e.clientX - a.x, e.clientY - a.y) < 6) return; a.foi = true; a.b.setPointerCapture(a.id); a.b.classList.add('arrasta'); nav.classList.add('mexendo') }
+    const o = l0.find(b => { const r = b.getBoundingClientRect(); return b !== a.b && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom })
+    if (o) { const x = a.b.offsetLeft, y = a.b.offsetTop; l0.indexOf(o) > l0.indexOf(a.b) ? a.b.before(...l0.slice(l0.indexOf(a.b) + 1, l0.indexOf(o) + 1)) : a.b.after(...l0.slice(l0.indexOf(o), l0.indexOf(a.b))); a.x += a.b.offsetLeft - x; a.y += a.b.offsetTop - y }
+    a.b.style.transform = 'translate(' + (e.clientX - a.x) + 'px,' + (e.clientY - a.y) + 'px)'; return
+  }
   if (!a.foi) { if (Math.abs(m - (vert ? a.y : a.x)) < 6) return; a.foi = true; if (vert) a.x = a.y; a.b.setPointerCapture(a.id); a.b.classList.add('arrasta'); nav.classList.add('mexendo') }
   for (;;) {
     const l = lista(), i = l.indexOf(a.b), meio = a.b[pos] + m - a.x + a.b[tam] / 2, ant = l[i - 1], pro = l[i + 1], era = a.b[pos]

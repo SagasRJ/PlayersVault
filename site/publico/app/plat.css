@@ -1,0 +1,47 @@
+/* Fileira de plataformas: um estilo só em todo o aplicativo (Biblioteca, Backlog e Estatísticas) e em todos os visuais.
+   Ícone em cima, nome, quantidade, faixa da cor da plataforma no topo; a escolhida fica na cor de ação da paleta.
+   Os visuais só mexem nos detalhes, pelas variáveis --pR (canto), --pT (faixa), --pL (contorno) e --pS (sombra). */
+nav#plat,.platB{--pR:min(var(--r1),10px);--pT:3px;--pL:0 0 0 1px var(--risco);--pS:0 0 #0000;display:flex;flex-flow:row wrap;align-items:stretch;gap:7px;margin:12px 0;padding:0;min-width:0;overflow:visible}
+nav#plat{margin:14px 0 12px}header>nav#plat{margin-bottom:0;padding-bottom:12px}
+:is(nav#plat,.platB) [data-p]{--c:var(--acao)}:is(nav#plat,.platB) [data-p=PC]{--c:var(--pc)}:is(nav#plat,.platB) [data-p=PlayStation]{--c:var(--ps)}:is(nav#plat,.platB) [data-p=Xbox]{--c:var(--xb)}:is(nav#plat,.platB) [data-p=Nintendo]{--c:var(--sw)}:is(nav#plat,.platB) [data-p=Outros]{--c:var(--fraca)}
+body :is(nav#plat,.platB)>button[data-p]{position:relative;display:flex;flex:0 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:80px;min-height:50px;margin:0;padding:5px 12px 4px;border:0;border-top:var(--pT) solid var(--c);border-radius:var(--pR);background:var(--papel);color:var(--tinta);font:600 12.5px/1.1 var(--fonte);font-size-adjust:none;letter-spacing:0;text-transform:none;text-shadow:none;text-align:center;white-space:nowrap;opacity:1;box-shadow:var(--pL),var(--pS)}
+body :is(nav#plat,.platB)>button[data-p]:hover{background:color-mix(in srgb,var(--c) 14%,var(--papel))}
+body :is(nav#plat,.platB)>button[data-p][aria-pressed=true]{background:var(--acao);color:var(--acaot);border-top-color:var(--acao)}
+body :is(nav#plat,.platB)>button[data-p]:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+body :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:17px;height:17px;margin:0;flex:none}body :is(nav#plat,.platB)>button[data-p] .icX{background:#fff;padding:1px;border-radius:4px}
+body :is(nav#plat,.platB)>button[data-p] small{margin:0;font:700 13.5px/1.1 var(--fonte);color:inherit;opacity:1;font-variant-numeric:tabular-nums}
+.eBarra .platB{flex:1 1 100%;margin:0}
+/* Detalhes de cada visual */
+[data-layout=compacta] :is(nav#plat,.platB){gap:4px;--pT:2px}[data-layout=compacta] nav#plat{margin:8px 0}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p]{min-width:74px;min-height:46px;padding:4px 10px;gap:2px;font-size:12px}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:16px;height:16px}
+[data-layout=blocos] :is(nav#plat,.platB){--pR:14px;--pT:5px}
+[data-layout=locadora] :is(nav#plat,.platB){--pR:0px;--pT:5px;--pL:0 0 0 2px var(--risco)}
+[data-layout=cinema] :is(nav#plat,.platB){--pS:0 6px 16px #0006}[data-layout=cinema] nav#plat{margin:-68px 24px 6px;position:relative;align-items:flex-end}[data-layout=cinema] #destaque[hidden]~nav#plat{margin-top:12px;min-height:0}
+[data-layout=painel] :is(nav#plat,.platB){--pR:12px;--pL:0 0 #0000}
+[data-layout=mesa] :is(nav#plat,.platB){--pR:5px;--pL:0 0 0 1px #0009;--pS:0 3px 6px #0006}
+[data-layout=revista] nav#plat{margin-left:24px}
+[data-layout=revista] :is(nav#plat,.platB){--pR:0px;--pT:4px;--pL:0 0 #0000}
+[data-layout=cyberpunk] nav#plat{margin:10px 24px 12px}
+[data-layout=cyberpunk] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 1px color-mix(in srgb,var(--c,var(--acao)) 60%,transparent)}[data-layout=cyberpunk] :is(nav#plat,.platB)>button{border-bottom-right-radius:12px!important}
+[data-layout=medieval] :is(nav#plat,.platB){--pR:2px;--pL:0 0 0 1px #8a6414}
+body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p]{font-size:14px}body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p] small{font-size:15.5px}body[data-layout=fliperama] :is(nav#plat,.platB)>button[data-p]{font-size:12.5px}
+[data-layout=terminal] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 1px var(--risco)}
+[data-layout=fliperama] :is(nav#plat,.platB){--pR:0px;--pT:4px;--pL:0 0 0 2px var(--risco)}
+[data-layout=cordel] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 2px var(--risco);--pS:4px 4px 0 1px color-mix(in srgb,var(--risco) 30%,transparent)}
+[data-layout=cartaz] :is(nav#plat,.platB){--pR:0px;--pT:5px;--pL:0 0 #0000;--pS:0 4px 10px #0a283c47}
+[data-layout=refugio] :is(nav#plat,.platB){--pR:6px;--pL:0 0 0 2px #1a201e;--pS:inset 0 1px 0 #ffffff26}
+/* Na barra do lado cabe menos: duas por linha, com o nome curto e o "Tudo" na largura toda */
+body[data-layout=lateral] nav#plat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}body[data-layout=lateral] nav#plat>button[data-p]{min-width:0;min-height:50px;padding:5px 4px}body[data-layout=lateral] nav#plat>button[data-p]:first-child:nth-last-child(odd){grid-column:1/-1;min-height:44px}
+/* Janela estreita e celular: todas numa linha só, repartindo a largura */
+@media(max-width:700px),(max-height:500px){
+body :is(nav#plat,.platB){flex-wrap:nowrap;gap:5px;margin:10px 0}body[data-layout] nav#plat{margin-block:10px}body[data-layout] header>nav#plat{margin-bottom:0;padding-bottom:10px}
+body[data-layout] :is(nav#plat,.platB)>button[data-p]{flex:1 1 auto;min-width:0;min-height:58px;padding:6px 3px 5px;font:600 12px/1.1 system-ui,sans-serif}body[data-layout] :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:20px;height:20px}body[data-layout] :is(nav#plat,.platB)>button[data-p] small{font:700 13px/1.1 system-ui,sans-serif}
+}
+@media(max-width:700px){body[data-layout] nav#plat{margin-inline:0}body[data-layout=lateral] nav#plat{display:flex;flex-direction:row}}
+@media(max-width:345px){body :is(nav#plat,.platB){gap:3px}body[data-layout] :is(nav#plat,.platB)>button[data-p]{padding-inline:1px;font-size:11px}}
+/* O nome curto (PS5, Switch 2, Xbox) entra onde o comprido não cabe; o leitor de tela continua lendo o comprido */
+.np::before{display:none;content:attr(data-m) / ""}
+@media(max-width:700px),(max-height:500px){:is(nav#plat,.platB) .np{font-size:0}:is(nav#plat,.platB) .np::before{display:inline;font-size:12px}}
+@media(max-width:345px){:is(nav#plat,.platB) .np::before{font-size:11px}}
+[data-layout=lateral] nav#plat .np{font-size:0}[data-layout=lateral] nav#plat .np::before{display:inline;font-size:12px}
+/* Sem as plataformas ao lado, o destaque destes visuais usa a largura toda: a cena à esquerda e o texto à direita */
+@media(min-width:701px){:is([data-layout=mesa],[data-layout=medieval],[data-layout=terminal]) .dBloco.comCn{grid-template-columns:auto minmax(0,1fr);gap:18px 34px}[data-layout=mesa] #destaque{background:var(--papel);border-radius:var(--r2);padding:18px 22px}[data-layout=mesa] #destaque h2{font-size:clamp(28px,3.4vw,46px)}[data-layout=mesa] .cenaN .cn{width:300px}[data-layout=revista] #destaque{min-height:0}[data-layout=revista] .dBloco.comCn{grid-template-columns:minmax(0,1fr) auto;align-items:end}[data-layout=revista] .comCn>.dTexto{order:1}[data-layout=revista] .comCn>.cenaN{order:2;padding:20px 60px 14px 20px}:is([data-layout=mesa],[data-layout=medieval],[data-layout=terminal],[data-layout=revista]) #frente{gap:14px}}
