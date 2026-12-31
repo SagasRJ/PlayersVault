@@ -51,7 +51,7 @@ async function anos() {
   if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem|aparelhos\n' + linhas.join('\n') + '\n'
   // Os mais conhecidos de cada ano, para sugerir no Jogo do ano. A medida é quantas pessoas avaliaram no IGDB; no ano que corre, também quantas esperavam o jogo.
   const Y = new Map(); for (const x of l) if ([0, 4, 8].includes(x.game_type || 0) && (x.cover || {}).image_id && /^[a-z0-9_]{3,40}$/i.test(x.cover.image_id)) { const a = new Date(x.first_release_date * 1000).getUTCFullYear(); Y.set(a, [...(Y.get(a) || []), x]) }
-  const forca = x => (x.total_rating_count || 0) + (x.hypes || 0) / 4, pop = [...Y].sort((a, b) => a[0] - b[0]).flatMap(([a, xs]) => xs.sort((p, q) => forca(q) - forca(p) || p.id - q.id).slice(0, 72).map(x => [a, x.cover.image_id, limpo(x.name)].join('|')))
+  const forca = x => (x.total_rating_count || 0) + (x.hypes || 0) / 4, pop = [...Y].sort((a, b) => a[0] - b[0]).flatMap(([a, xs]) => xs.sort((p, q) => forca(q) - forca(p) || p.id - q.id).slice(0, 300).map(x => [a, x.cover.image_id, limpo(x.name)].join('|')))
   if (pop.length > 1000) fs.writeFileSync('tempos/populares.txt', '# Jogos mais conhecidos de cada ano, em ordem. Dados: IGDB.com\n# ano|imagem|nome\n' + pop.join('\n') + '\n')
   fs.writeFileSync('tempos/anos.txt', texto); console.log('Anos:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', S.size)
 }
