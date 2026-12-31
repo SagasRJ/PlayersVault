@@ -42,6 +42,14 @@ async function expansoes() {
   linhas.sort(); if (linhas.length < 500) throw Error('só ' + linhas.length + ' jogos com expansão'); const texto = '# Expansões de história. Dados: IGDB.com\n# nome|ano|steam|outros nomes|expansões (nome~ano~imagem~steam)\n' + linhas.join('\n') + '\n'
   fs.writeFileSync('tempos/expansoes.txt', texto); console.log('Expansões:', l.length, 'em', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB')
 }
+// ---------- Ano do primeiro lançamento e capa em pé de cada jogo. As lojas dão a data em que o jogo chegou nelas, não a original. Se falhar, a tabela antiga continua valendo.
+async function anos() {
+  const l = (await lista('games', 'name,game_type,first_release_date,cover.image_id', ' & first_release_date != null & (total_rating_count > 0 | hypes > 0)')).filter(x => x.name && x.first_release_date * 1000 <= Date.now() && ![1, 5, 12, 13, 14].includes(x.game_type)), S = new Map(), ids = l.map(x => x.id)
+  for (let i = 0; i < ids.length; i += 500) { const g = '(' + ids.slice(i, i + 500).join(',') + ')'; for (let o = 0; ; o += 500) { const r = await pede('external_games', `fields game,uid; where game = ${g} & external_game_source = 1; sort id asc; limit 500; offset ${o};`); for (const x of r) if (/^\d+$/.test(x.uid || '')) S.set(x.game, [...new Set([...(S.get(x.game) || []), x.uid])]); if (r.length < 500) break } }
+  const linhas = l.map(x => [chave(x.name), new Date(x.first_release_date * 1000).getUTCFullYear(), (S.get(x.id) || []).sort((a, b) => a - b).join(','), /^[a-z0-9_]{3,40}$/i.test((x.cover || {}).image_id || '') ? x.cover.image_id : '']).filter(x => x[0]).map(x => x.join('|')).sort()
+  if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem\n' + linhas.join('\n') + '\n'
+  fs.writeFileSync('tempos/anos.txt', texto); console.log('Anos:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', S.size)
+}
 const T = new Map(); for (let u = 0; ;) {
   const l = await pede('game_time_to_beats', `fields game_id,hastily,normally,completely,count; where id > ${u}; sort id asc; limit 500;`); if (!l.length) break; u = l.at(-1).id
   for (const x of l) if (x.game_id) T.set(x.game_id, x)
@@ -62,4 +70,4 @@ for (const id of ids) {
 }
 linhas.sort(); if (linhas.length < 1000) pare('Só ' + linhas.length + ' jogos: a tabela não foi trocada')
 const texto = '# Tempos para zerar em minutos. Dados: IGDB.com\n# nome|ano|steam|historia|extras|completo|envios|outros nomes\n' + linhas.join('\n') + '\n'
-fs.writeFileSync('tempos/tempos.txt', texto); extra = true; await expansoes().catch(e => console.log('::warning::As expansões ficaram como estavam: ' + e.message)); console.log('Tabela:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', linhas.filter(l => l.split('|')[2]).length)
+fs.writeFileSync('tempos/tempos.txt', texto); extra = true; await expansoes().catch(e => console.log('::warning::As expansões ficaram como estavam: ' + e.message)); await anos().catch(e => console.log('::warning::Os anos ficaram como estavam: ' + e.message)); console.log('Tabela:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', linhas.filter(l => l.split('|')[2]).length)
