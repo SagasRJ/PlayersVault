@@ -126,6 +126,13 @@ function filtrar() {
   soX = pal.length ? vis.filter(g => achou.get(g.id) === .5) : []; if (soX.length) vis = vis.filter(g => achou.get(g.id) !== .5)
 }
 // Capa: imagem guardada no PC ou, sem ela, o nome sobre a cor da plataforma.
+// Capa deitada, quadrada ou comprida demais aparece inteira, com a própria arte desfocada no espaço que sobra. Vale para toda capa do app, de qualquer origem.
+const cabe = (r, R) => Math.min(r / R, R / r) >= .8
+document.addEventListener('load', e => {
+  const i = e.target; if (!(i instanceof HTMLImageElement) || !i.naturalWidth || !i.closest('.capa,.fI,.cqL')) return
+  const t = !cabe(i.naturalWidth / i.naturalHeight, i.clientHeight ? i.clientWidth / i.clientHeight : 2 / 3), c = i.parentElement, v = c.querySelector(':scope>.arteF'); i.classList.toggle('inteira', t)
+  if (!t || !c.classList.contains('capa')) { if (v) v.remove(); return } const f = v || el('i', { class: 'arteF', 'aria-hidden': 'true' }); f.style.backgroundImage = 'url("' + i.src.replace(/"/g, '%22') + '")'; if (!v) i.before(f)
+}, true)
 function capa(g) {
   const p = g.fora ? N.fam(g.fora.con) || 'PC' : PLATS.find(p => lv(g).some(l => plats(l).includes(p))), d = el('div', { class: 'capa l' + p, 'data-id': g.id })
   if (CP[g.id]) d.append(el('img', { src: '' + CP[g.id], alt: '', loading: 'lazy', decoding: 'async', draggable: false })); else d.append(el('span', {}, g.nome)); return d

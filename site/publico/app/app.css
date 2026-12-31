@@ -465,3 +465,4 @@ body[data-layout] button.pixB,button.pixB{display:inline-flex;align-items:center
 .pixD{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center}.pixD[hidden]{display:none}.pixD img{width:228px;height:228px;flex:none;display:block;border-radius:0;filter:none;opacity:1}.pixD>div{flex:1 1 240px;display:grid;gap:12px;justify-items:start}.pixS:empty{display:none}
 #pixJ{width:min(660px,94vw)}#pixJ .pixQ{margin:14px 0}
 .dSaiu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--acao);background:var(--papel);border-radius:var(--r1)}
+img.inteira{object-fit:contain!important;background:none}.arteF{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(14px) brightness(.55);pointer-events:none}

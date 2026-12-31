@@ -1,9 +1,9 @@
 {
- "versao": "1.93.0",
+ "versao": "1.93.1",
  "data": "2026-12-31",
- "notas": "- Listas, Jogo do ano, Backlog e colar lista: a busca agora entende abreviações (\"GTA 6\", \"RE4\"), número comum ou romano e nome junto ou separado (\"Dragonball\", \"Bio Shock\").\n- Plataformas: botões mais largos e fáceis de ver em todas as telas.\n- Assinaturas: PS Plus, Game Pass e os outros serviços usam o mesmo desenho das plataformas, com o ícone de cada uma.\n- Aviso quando um jogo saiu da assinatura e continua instalado, com o espaço que ele ocupa e o botão de desinstalar.",
- "arquivo": "players-vault-1.93.0.pv",
- "tamanho": 2768579,
- "sha256": "efca806a7fee1fffff5442ddc0f647f7746fe60e505b3f01a8f7c8f53c63aeee",
+ "notas": "- Capas: as deitadas, quadradas ou compridas demais agora aparecem inteiras em todo o app, sem cortar a arte.",
+ "arquivo": "players-vault-1.93.1.pv",
+ "tamanho": 2768880,
+ "sha256": "eaaf349c470a8d28d1ddb1e5e4d09810954c8f663a60c2f76fde62cd6b8b4cac",
  "electron": "45.8.2"
 }
