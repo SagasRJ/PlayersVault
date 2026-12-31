@@ -1,9 +1,9 @@
 {
- "versao": "1.94.3",
+ "versao": "1.95.0",
  "data": "2026-12-31",
- "notas": "- Celular: puxar a tela para baixo recarregava a página e jogava você para a biblioteca. Agora ela volta para o mesmo lugar: a mesma aba, lista, jogo e altura.\n- Backlog, Listas: ao abrir um jogo da lista e tocar em Voltar, você volta para a lista, e não para a biblioteca.\n- Jogo do ano: \"Outros lançamentos\" mostra até 300 jogos de cada ano, em vez de 72.",
- "arquivo": "players-vault-1.94.3.pv",
- "tamanho": 2781040,
- "sha256": "6e9ce3540810842b4ba2782103703005e7f702956fc037e990995c6992e60d84",
+ "notas": "- Configurações, Geral: quadro novo \"No navegador\", com \"Abrir no navegador\" e \"Copiar o link\", para usar o Player's Vault sem instalar nada.\n- O site abre na mesma aba em que você está no programa, se você já entrou na sua conta lá.\n- Uma faixa fina embaixo da janela leva ao site com um clique. O × esconde a faixa até você abrir o programa de novo.",
+ "arquivo": "players-vault-1.95.0.pv",
+ "tamanho": 2783537,
+ "sha256": "e905c7470ce0c69e83fe44537641aafcd286ac936c41a6967f6836c2467667d4",
  "electron": "45.8.2"
 }

@@ -14,6 +14,7 @@ telaBusca = function () {
     el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Fechar'))); if (!d.open) d.showModal()
 }
 blocoAtu = () => el('div', { class: 'caixa', id: 'cAtu' }, el('p', {}, el('b', {}, 'Você está no site. '), 'O programa para Windows lê as suas lojas e abre os jogos.'), el('div', { class: 'cons' }, el('a', { class: 'botA', href: BAIXAR }, 'Baixar o programa')))
+pintaFaixa = () => {}; blocoNav = () => '' // Já está no navegador.
 blocoSave = () => el('div', { class: 'grupoS' }, el('h3', {}, 'Seus dados neste navegador'), el('div', { class: 'caixa', id: 'cSave' }, el('p', {}, 'A sua lista fica guardada neste navegador. Se você limpar os dados dele, ela some daqui.'), el('div', { class: 'cons' }, el('button', { onclick: () => window.estante.save('exportar') }, 'Salvar uma cópia…'), el('button', { id: 'svAbre', onclick: importaDoPrograma }, 'Importar do programa…'))))
 { const antes = confGeral; confGeral = c => { antes(c); let some = false; for (const e of [...c.children]) { if (e.tagName === 'H3') some = /^(Horas do Playnite|Lojas e logins|Backlog automático|Horas )/.test(e.textContent); if (some) e.remove() } semBotoes(c, [/^Abrir pasta dos dados/, /^Tentar de novo as que faltam/]) } }
 $('#bBusca').textContent = 'Trazer jogos'

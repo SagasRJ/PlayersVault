@@ -77,6 +77,29 @@ function blocoConta() {
   const cx = el('div', { class: 'caixa', id: 'cConta' }), pinta = () => { const s = Conta.st(); cx.replaceChildren(...(Conta.quem() ? [el('p', {}, 'Conectado como ', el('b', {}, Conta.quem()), '. A mesma biblioteca aparece no programa e no site.'), el('p', { class: s.erro ? 'erroA' : 'dicaT', role: 'status' }, s.indo ? 'Sincronizando…' : s.erro ? s.erro : s.em ? 'Tudo igual nos dois. Última vez: ' + new Date(s.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.' : ''), el('div', { class: 'cons' }, el('button', { class: 'forte', disabled: s.indo, onclick: () => Conta.roda(true) }, 'Sincronizar agora'), el('button', { onclick: () => telaConta() }, 'Abrir a conta'))] : [el('p', {}, 'Com uma conta, a sua biblioteca, o backlog e o visual ficam iguais no programa e no site, inclusive no celular.'), el('div', { class: 'cons' }, el('button', { class: 'forte', id: 'ctAbre', onclick: () => telaConta() }, 'Entrar ou criar conta'))])) }
   pinta(); Conta.aoMudar(() => cx.isConnected && pinta()); return el('div', { class: 'grupoS' }, el('h3', {}, 'Sua conta'), cx)
 }
+// O aplicativo no navegador. O endereço leva no máximo o nome de uma aba desta lista: nunca a conta, um jogo ou o nome de uma lista.
+const PVWEB = 'https://playersvault.sagasrj.workers.dev/app/', ABAWEB = { biblioteca: ['bib'], assinaturas: ['ass'], estatisticas: ['est'], perfil: ['perfil'], 'backlog-diario': ['log', 'diario'], 'backlog-fila': ['log', 'fila'], 'backlog-jogando': ['log', 'jogando'], 'backlog-calendario': ['log', 'cal'], 'backlog-numeros': ['log', 'num'], 'backlog-listas': ['log', 'listas'], 'backlog-amigos': ['log', 'amigos'] }
+const ondeWeb = () => (Object.entries(ABAWEB).find(([, [a, t]]) => a === aba && (a !== 'log' || t === (lg.t || 'fila'))) || [''])[0]
+function blocoNav() {
+  const cx = el('div', { class: 'caixa', id: 'cNav' }), pinta = () => cx.replaceChildren(
+    el('p', {}, 'Use o Player\'s Vault em qualquer navegador, sem instalar nada. ', Conta.quem() ? 'Entre com esta mesma conta e a sua biblioteca aparece lá.' : 'Você ainda não entrou numa conta: no site, a lista vai estar vazia até você entrar.'),
+    el('div', { class: 'cons' }, el('button', { class: Conta.quem() ? 'forte' : '', id: 'navAbre', onclick: async () => { const r = await window.estante.site(ondeWeb()); if (r.erro) avisar('Não consegui abrir o navegador. O endereço é ' + PVWEB) } }, 'Abrir no navegador'), el('button', { id: 'navCopia', onclick: () => copiaTxt(PVWEB, 'Link copiado: ' + PVWEB) }, 'Copiar o link')),
+    el('p', { class: 'dicaT' }, 'Este link é para você usar. Para mostrar os seus jogos a um amigo, use "Copiar link" em Backlog, Amigos.'))
+  pinta(); Conta.aoMudar(() => cx.isConnected && pinta()); return el('div', { class: 'grupoS' }, el('h3', {}, 'No navegador'), cx)
+}
+// Faixa fina no pé da janela, em todas as abas. O × esconde até o programa ser aberto de novo. Fora: sem jogos (o site estaria vazio) e em Amigos, onde já há o link do perfil público.
+let faixaFora = false
+const globo = () => { const s = icone(''); s.setAttribute('viewBox', '0 0 24 24'); s.firstChild.setAttribute('d', 'M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18'); return s }
+function pintaFaixa() {
+  const ver = !!B && !faixaFora && B.jogos.length > 0 && !(aba === 'log' && lg.t === 'amigos'); let f = $('#faixaNav')
+  if (ver && !f) document.body.append(f = el('div', { id: 'faixaNav', role: 'complementary', 'aria-label': 'Usar no navegador' }, el('button', { class: 'elo', id: 'fxAbre', title: 'Abre no seu navegador', onclick: async () => { const r = await window.estante.site(ondeWeb()); if (r.erro) avisar('Não consegui abrir o navegador. O endereço é ' + PVWEB) } }, globo(), el('span', {}, "Use o Player's Vault no navegador, sem instalar")), el('button', { class: 'dXb', id: 'fxX', 'aria-label': 'Esconder até abrir o programa de novo', title: 'Esconder até abrir o programa de novo', onclick: () => { faixaFora = true; pintaFaixa() } }, '×')))
+  if (f) f.hidden = !ver; document.body.classList.toggle('temFaixa', ver)
+}
+// No site: abre na aba que veio no endereço e limpa o endereço. Nome desconhecido, conta fora ou lista vazia: fica na tela inicial.
+function abaDoEndereco() {
+  const k = location.hash.slice(1); if (!k) return; history.replaceState(null, '', location.pathname + location.search)
+  if (!Object.hasOwn(ABAWEB, k) || !Conta.quem() || !B.jogos.length || aba !== 'bib' || v.pag) return; const [a, t] = ABAWEB[k]; if (t) { lg.t = t; lgS.l = '' } mudaAba(a)
+}
 function telaConta(criar) {
   const d = $('#contaD'), er = el('p', { class: 'erroA', role: 'alert' }), campo = (t, a) => { const i = el('input', { autocapitalize: 'none', spellcheck: false, ...a }); return [i, el('label', {}, t, i)] }, tenta = (b, f, txt) => async () => { er.textContent = ''; b.disabled = true; const t = b.textContent; b.textContent = txt; try { await f() } catch (e) { er.textContent = e.name === 'OperationError' ? 'Nome ou senha não conferem.' : e.message } b.disabled = false; b.textContent = t }
   if (Conta.quem()) {
