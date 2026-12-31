@@ -425,6 +425,16 @@ function irH(d) {
     scrollTo(0, y); e.y = y
   } finally { indo = false; setas() }
 }
+// A página pode recarregar sozinha (puxar a tela para baixo no celular faz isso): guarda a aba, a lista, o jogo e a altura, e volta para o mesmo lugar. Vale só para esta janela; abrir o app de novo começa do zero.
+const LUGAR = 'pv-lugar', FILV = ['s', 'pre', 'p', 'loja', 'rep', 'ordem', 'soFora', 'fl']
+function guardaLugar() { if (!B) return; try { sessionStorage.setItem(LUGAR, JSON.stringify({ H, hi, q: !!v.q, v: Object.fromEntries(FILV.map(k => [k, v[k]])), tp: [...v.tp], lg: { t: lg.t, est: lg.est, ano: lg.ano, por: lg.por, p: lg.p, ate: lg.ate }, li: lgS.l })) } catch {} }
+function leLugar() {
+  try {
+    const l = JSON.parse(sessionStorage.getItem(LUGAR)); sessionStorage.removeItem(LUGAR); const e = l && l.H[l.hi]; if (!e || !['bib', 'log', 'ass', 'est', 'perfil'].includes(e.aba)) return false
+    if (e.pag && !B.jogos.some(g => g.id === e.pag)) { e.pag = null; e.y = 0 } if (l.q) e.y = 0; for (const k of FILV) if (k in l.v) v[k] = l.v[k]; v.tp = new Set(l.tp); Object.assign(lg, l.lg); lgS.l = l.li || ''; H.splice(0, H.length, ...l.H); hi = l.hi; return true
+  } catch { return false }
+}
+addEventListener('pagehide', guardaLugar); document.addEventListener('visibilitychange', () => { if (document.hidden) guardaLugar() })
 const voltar = () => hi > 0 ? irH(-1) : fecharPagina()
 addEventListener('scroll', () => { H[hi].y = scrollY })
 const livre = () => !document.querySelector('dialog[open]') && $('#menu').hidden
@@ -576,7 +586,7 @@ addEventListener('pointerdown', e => { if (!$('#tipo').contains(e.target) && !$(
 const telaPronta = new Promise(ok => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', () => ok()) : ok())
 // Primeiro sabe se a pessoa já entrou e espera a lista da conta; só depois decide o que oferecer. Antes a tela de trazer jogos abria toda vez, mesmo para quem já tinha entrado.
 const NAWEB = () => document.body.classList.contains('web'), contaVazia = () => haConta() && !!Conta.quem() && !B.jogos.length
-window.estante.carregar().then(async r => { await telaPronta; CP = r.capas; D = r.dados; B = r.base; FT = r.fontes; UBIP = new Set(r.ubiPlus || []); semLojasChave(); if (duvidaUbi(r.ubiPlus || []) + irmasPS().length) window.estante.salvar(B); noPC = r.noPC || []; pegaProg(); lojasPC = r.lojasPC || []; modelosPS(); if (!B.cfg.layout && !B.cfg.tem && !B.jogos.length) B.cfg.layout = 'refugio'; Skin.inicia(); pintaBotaoPerfil(); topo(); window.estante.assin().then(chegouAss); if (haConta()) await Conta.liga().catch(() => {}); if (contaVazia()) await Promise.race([Conta.roda(true), new Promise(r => setTimeout(r, 6000))]); if (!B.cfg.tem) B.jogos.length ? telaTem() : boasVindas(); else if (!B.jogos.length) contaVazia() && NAWEB() ? pintar() : telaBusca(); else agendaPix() }).catch(e => { $('#vazio').hidden = false; $('#vazio').textContent = 'Não consegui abrir a lista: ' + e.message })
+window.estante.carregar().then(async r => { await telaPronta; CP = r.capas; D = r.dados; B = r.base; FT = r.fontes; UBIP = new Set(r.ubiPlus || []); semLojasChave(); if (duvidaUbi(r.ubiPlus || []) + irmasPS().length) window.estante.salvar(B); noPC = r.noPC || []; pegaProg(); lojasPC = r.lojasPC || []; modelosPS(); if (!B.cfg.layout && !B.cfg.tem && !B.jogos.length) B.cfg.layout = 'refugio'; Skin.inicia(); pintaBotaoPerfil(); const volta = leLugar(); topo(); if (volta) irH(0); window.estante.assin().then(chegouAss); if (haConta()) await Conta.liga().catch(() => {}); if (contaVazia()) await Promise.race([Conta.roda(true), new Promise(r => setTimeout(r, 6000))]); if (!B.cfg.tem) B.jogos.length ? telaTem() : boasVindas(); else if (!B.jogos.length) contaVazia() && NAWEB() ? pintar() : telaBusca(); else agendaPix() }).catch(e => { $('#vazio').hidden = false; $('#vazio').textContent = 'Não consegui abrir a lista: ' + e.message })
 
 // Nome da loja ao passar o mouse na logo.
 const cxDica = el('div', { id: 'dica', role: 'tooltip', hidden: true }); document.body.append(cxDica)

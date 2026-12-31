@@ -1,9 +1,9 @@
 {
- "versao": "1.94.2",
+ "versao": "1.94.3",
  "data": "2026-12-31",
- "notas": "- Site e celular: a capa deitada é trocada sozinha por uma em pé, sem depender do programa do computador.\n- Jogo do ano: \"Outros lançamentos\" não repete mais um jogo seu que tem outra edição no nome.",
- "arquivo": "players-vault-1.94.2.pv",
- "tamanho": 2780152,
- "sha256": "b41808ca7892afc444588be14f3b4e47a5ce03442279a1b1b1dc222316334f20",
+ "notas": "- Celular: puxar a tela para baixo recarregava a página e jogava você para a biblioteca. Agora ela volta para o mesmo lugar: a mesma aba, lista, jogo e altura.\n- Backlog, Listas: ao abrir um jogo da lista e tocar em Voltar, você volta para a lista, e não para a biblioteca.\n- Jogo do ano: \"Outros lançamentos\" mostra até 300 jogos de cada ano, em vez de 72.",
+ "arquivo": "players-vault-1.94.3.pv",
+ "tamanho": 2781040,
+ "sha256": "6e9ce3540810842b4ba2782103703005e7f702956fc037e990995c6992e60d84",
  "electron": "45.8.2"
 }
