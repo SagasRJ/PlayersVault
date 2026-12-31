@@ -22,7 +22,7 @@ jobs:
           IGDB_SECRET: ${{ secrets.IGDB_SECRET }}
       - name: Salvar a tabela se mudou
         run: |
-          git add tempos/*.txt
+          git add tempos
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
