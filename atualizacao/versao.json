@@ -1,9 +1,9 @@
 {
- "versao": "1.94.1",
+ "versao": "1.94.2",
  "data": "2026-12-31",
- "notas": "- Capas: a procura por capas em pé agora espera a lista de capas chegar, para não deixar nenhuma fonte de fora. Quem está sem capa é procurado de novo.\n- Celular: em Configurações, Lojas, os botões não passam mais da borda em nenhum visual.",
- "arquivo": "players-vault-1.94.1.pv",
- "tamanho": 2780133,
- "sha256": "2c109f43bfdcc622d0090f38e80baca94ddb2e1b27407a50e21b13e2b3649c2f",
+ "notas": "- Site e celular: a capa deitada é trocada sozinha por uma em pé, sem depender do programa do computador.\n- Jogo do ano: \"Outros lançamentos\" não repete mais um jogo seu que tem outra edição no nome.",
+ "arquivo": "players-vault-1.94.2.pv",
+ "tamanho": 2780152,
+ "sha256": "b41808ca7892afc444588be14f3b4e47a5ce03442279a1b1b1dc222316334f20",
  "electron": "45.8.2"
 }

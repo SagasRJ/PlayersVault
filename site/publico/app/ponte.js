@@ -61,10 +61,11 @@ async function montaSave() {
 }
 const guardaImg = async (k, n, b) => { W.imgs[k] = { n, b }; if (W.urls[k]) URL.revokeObjectURL(W.urls[k]); delete W.urls[k]; await Loja.poe('imgs', W.imgs) }
 // Capa e número na Steam de um jogo posto na mão: quem pergunta é o nosso site, porque a Steam não responde direto ao navegador.
-const pedidas = new Set()
-async function procuraCapas(ids) {
-  for (const id of ids) { if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || capasDe({ jogos: [g] })[id]) continue
-    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (r.status === 429) return; const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], sid: String(j.id), ...(j.ano ? { ano: j.ano } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { return } }
+const pedidas = new Set(); let fila = Promise.resolve()
+// "deitadas": já têm imagem, mas não em pé. A que a pessoa escolheu não muda.
+async function procuraCapas(ids, deitadas) {
+  for (const id of ids) { if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || (deitadas ? W.imgs['c:' + id] : capasDe({ jogos: [g] })[id])) continue
+    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (r.status === 429) return; const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], ...(j.id ? { sid: String(j.id) } : {}), ...(j.ano ? { ano: j.ano } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { return } }
 }
 const TIPOS_F = ['Steam', 'Epic', 'GOG', 'Ubisoft', 'EA', 'Battle.net', 'Rockstar', 'Amazon', 'Microsoft', 'itch.io', 'PlayStation', 'Xbox', 'Nintendo']
 window.estante = {
@@ -74,6 +75,7 @@ window.estante = {
   buscar: async () => ({}), cancelar: async () => {},
   async capas(a, x) {
     if (a === 'primeiro') { procuraCapas(x || []); return }
+    if (a === 'deitada') { fila = fila.then(() => procuraCapas([x], true)); return }
     if (a === 'trocar') { const f = await escolhe('image/*'); if (!f) return ''; try { await guardaImg('c:' + x, 'web-' + Date.now().toString(36) + '.jpeg', await reduz(f, false, 600, 'image/jpeg')); emite('capa', { id: x, a: capasDe({ jogos: [] })[x] }); return 'ok' } catch { return 'erro' } }
     if (a === 'tirar' || a === 'denovo') { delete W.imgs['c:' + x]; await Loja.poe('imgs', W.imgs); const u = capasDe({ jogos: [{ id: x }] })[x]; emite('capa', { id: x, a: a === 'tirar' ? '' : u }); return true }
     if (a === 'info') return W.web?.d?.[x?.id ?? x] || null

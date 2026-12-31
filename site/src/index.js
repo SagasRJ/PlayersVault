@@ -140,9 +140,16 @@ async function doAno(url) {
 }
 // Número e capa na Steam de um jogo escrito à mão no site. Só vale nome igual. A resposta fica guardada na borda por um mês.
 const lisa = t => String(t).normalize('NFKD').replace(/\p{M}/gu, '').replace(/[™®©]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+// Ano original e capa em pé pela tabela semanal do repositório público. Nome de mais de um jogo só vale com o número da Steam.
+async function daTabela(n, id) {
+  const r = await fetch('https://raw.githubusercontent.com/SagasRJ/PlayersVault/main/tempos/anos.txt', { signal: AbortSignal.timeout(8000), cf: { cacheTtl: 86400, cacheEverything: true } }); if (!r.ok) return null
+  const t = await r.text(), k = '\n' + Fora.chave(n) + '|', l = []; for (let i = t.indexOf(k); i >= 0; i = t.indexOf(k, i + 1)) l.push(t.slice(i + 1, t.indexOf('\n', i + 1)).split('|'))
+  const x = id && l.find(p => p[2].split(',').includes(String(id))) || (new Set(l.map(p => p[1])).size === 1 ? l.find(p => p[3]) || l[0] : null); return x && { ano: +x[1], u: /^[a-z0-9_]{3,40}$/i.test(x[3] || '') ? 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/' + x[3] + '.jpg' : '' }
+}
 async function jogo(url, ip, db) {
-  const n = (url.searchParams.get('n') || '').trim().slice(0, 120); if (lisa(n).length < 2) return J({}); const chave = new Request('https://jogo.interno/' + encodeURIComponent(lisa(n))), c = globalThis.caches && caches.default, g = c && await c.match(chave); if (g) return g; if (!await db.cabe('j' + ip, 400)) return J({ erro: 'limite' }, 429)
+  const n = (url.searchParams.get('n') || '').trim().slice(0, 120); if (lisa(n).length < 2) return J({}); const chave = new Request('https://jogo.interno/2/' + encodeURIComponent(lisa(n))), c = globalThis.caches && caches.default, g = c && await c.match(chave); if (g) return g; if (!await db.cabe('j' + ip, 400)) return J({ erro: 'limite' }, 429)
   let r = {}; try { const q = await (await fetch('https://store.steampowered.com/api/storesearch/?l=english&cc=BR&term=' + encodeURIComponent(n), { signal: AbortSignal.timeout(8000) })).json(), x = (q.items || []).find(i => i.type === 'app' && lisa(i.name) === lisa(n)); if (x) { const a = await (await fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=' + encodeURIComponent(JSON.stringify({ ids: [{ appid: x.id }], context: { language: 'english', country_code: 'BR' }, data_request: { include_assets: true } })), { signal: AbortSignal.timeout(8000) })).json(), s = ((a.response || {}).store_items || [])[0] || {}, t = s.assets || {}, v = t.library_capsule && t.asset_url_format ? 'https://shared.cloudflare.steamstatic.com/store_item_assets/' + t.asset_url_format.replace('${FILENAME}', t.library_capsule) : ''; r = { id: x.id, u: v } } } catch { return J({}) }
+  try { const y = await daTabela(n, r.id); if (y) r = { ...r, ano: y.ano, u: r.u || y.u } } catch {}
   const z = new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=2592000', 'x-content-type-options': 'nosniff' } }); if (c) await c.put(chave, z.clone()); return z
 }
 

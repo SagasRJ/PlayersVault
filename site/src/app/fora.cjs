@@ -59,4 +59,4 @@ async function procura(q) {
   const ap = A.apelido(q), [r, ex] = await Promise.all([lojas(ap || q), ap || extenso(q).catch(() => '')]), achados = r.bons.flat(), outro = ex || abreSigla(q, achados) || espaco(q, achados)
   const mais = !ap && outro && plano(outro) !== plano(q) ? await lojas(outro) : { bons: [] }; return { l: junta(q, [...mais.bons, ...r.bons], outro), falhou: r.falhou }
 }
-module.exports = { procura, _junta: junta, _FONTES: FONTES, _abreSigla: abreSigla, _extenso: extenso, _espaco: espaco }
+module.exports = { procura, chave: N.chave, _junta: junta, _FONTES: FONTES, _abreSigla: abreSigla, _extenso: extenso, _espaco: espaco }
