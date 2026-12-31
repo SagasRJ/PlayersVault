@@ -109,7 +109,7 @@ function horasPlat(L) {
 // A mesma fileira de plataformas da biblioteca, com as que a pessoa marcou em Configurações.
 function barraPlat(atual, vai, pre, conta, mais = []) {
   const l = [...ordemPlat().filter(p => temPlat(p) || mais.includes(p)), ...(mais.includes('Outros') ? ['Outros'] : [])]
-  return el('div', { class: 'platB', role: 'group', 'aria-label': 'Plataforma' }, ...['Tudo', ...l].map(p => el('button', { id: pre + 'P-' + p, 'data-p': p, 'aria-pressed': String((atual || 'Tudo') === p), onclick: () => vai(p) }, p === 'Outros' ? null : icPlat(p), el('span', {}, p === 'Outros' ? 'Outros' : nomePlat(p)), conta ? el('small', {}, conta(p).toLocaleString('pt-BR')) : null)))
+  return el('div', { class: 'platB', role: 'group', 'aria-label': 'Plataforma' }, ...['Tudo', ...l].map(p => el('button', { id: pre + 'P-' + p, 'data-p': p, 'aria-pressed': String((atual || 'Tudo') === p), onclick: () => vai(p) }, p === 'Outros' ? null : icPlat(p), el('span', { class: 'np', 'data-m': curtoPlat(p) }, p === 'Outros' ? 'Outros' : nomePlat(p)), conta ? el('small', {}, conta(p).toLocaleString('pt-BR')) : null)))
 }
 // ---------- Adicionar um jogo que não está na biblioteca
 const COMOS = ['PS Plus Essential', 'PS Plus Extra', 'PS Plus Deluxe', 'PS Plus', 'Game Pass', 'EA Play', 'EA Play Pro', 'Ubisoft+', 'Ubisoft+ Premium', 'Nintendo Switch Online', 'Outra assinatura', 'Emprestado ou alugado', 'Tive em disco ou cartucho', 'Na casa de outra pessoa', 'Em emulador', 'Família Steam', 'Outro jeito']
