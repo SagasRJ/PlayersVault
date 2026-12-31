@@ -1,0 +1,3402 @@
+# Jogos mais conhecidos de cada ano, em ordem. Dados: IGDB.com
+# ano|imagem|nome
+1950|cocagq|Bertie the Brain
+1952|cocaxr|OXO
+1958|co7l9n|Tennis for Two
+1962|co3lld|Spacewar!
+1968|co5z0y|Hamurabi
+1969|co3gcp|Lunar Lander
+1969|cocb2z|Table Tennis
+1971|co6k5q|The Oregon Trail
+1971|cocbag|Computer Space
+1971|co6t8s|Star Trek
+1972|co2erg|Pong
+1972|co843m|Baseball
+1972|cocbtx|Haunted House
+1973|co6tcd|Moonlander
+1973|cocc9r|Space Race
+1973|co8c7p|Hunt the Wumpus
+1973|co6tci|Empire
+1974|co6wr7|Tank
+1974|co7w05|Airfight
+1975|co3tmc|Gun Fight
+1975|co2z78|The Dungeon
+1976|co94iu|Breakout
+1976|co6wof|Night Driver
+1976|co6zm7|Colossal Cave Adventure
+1976|qerr6aledcvu6ilnzpkr|Blockade
+1976|co2kvz|Death Race
+1976|co705f|Videocart-2: Desert Fox & Shooting Gallery
+1976|co3xv9|Sprint 2
+1976|co2z9t|Moria
+1977|co6s9a|Combat
+1977|co6vqn|Zork
+1977|co3236|Air-Sea Battle
+1977|co38ta|Street Racer
+1977|co9idz|Indy 500
+1977|co8lcw|Basic Math
+1977|co8ldc|Surround
+1977|co7yah|Star Ship
+1977|co31zo|Canyon Bomber
+1977|co8wey|Blackjack
+1978|cobtmt|Space Invaders
+1978|co671n|Super Breakout
+1978|co6ax2|Basketball
+1978|co671d|Sky Diver
+1978|co986t|Human Cannonball
+1978|co98gz|Hangman
+1978|co6zm6|Adventureland
+1978|co9idu|Home Run
+1978|vuexwufr8w2y0ww9t8cd|Avalanche
+1978|co7pes|Beneath Apple Manor
+1978|cob3uw|Flag Capture
+1978|co86ha|Pirate Adventure
+1978|co2s24|Fire Truck
+1978|co9iu9|Slot Racers
+1978|co3wn8|Casino
+1978|yc7itnq5yo6wklcfzc7t|Hunt & Score
+1978|rwcf8ysnqmejkf9wtx3d|The Driver
+1979|co6nhi|Asteroids
+1979|co27k5|Galaxian
+1979|co987r|Superman
+1979|co5xgr|Akalabeth: World of Doom
+1979|co8wf6|3-D Tic-Tac-Toe
+1979|co6o3b|Bowling
+1979|co8wf7|Miniature Golf
+1979|co1pgn|Space Battle
+1979|codjtr|Astro Fighter
+1979|co9ic8|Dunjonquest: Temple of Apshai
+1979|coddy6|Lunar Rescue
+1979|co9hzm|Voodoo Castle
+1979|co9iud|Pyramid of Doom
+1979|co9i9u|Deluxe Space Invaders
+1979|co988b|Video Chess
+1979|co76ag|Pro Golf
+1980|co4ulc|Pac-Man
+1980|co3gau|Missile Command
+1980|coc4k2|Adventure
+1980|coc1lw|Berzerk
+1980|co2ma1|Rogue
+1980|co3mws|Battlezone
+1980|coazb4|Phoenix
+1980|co6o3c|Boxing
+1980|co38t3|Star Raiders
+1980|co2wv2|Crazy Climber
+1980|jqg9zxys1ye57geabmow|Mystery House
+1980|co9iuz|Dodge 'Em
+1980|co671u|Warlords
+1980|co5qhq|Fishing Derby
+1980|co5qwx|Rally-X
+1980|co3j6p|Moon Cresta
+1980|co9iws|The Wizard and the Princess
+1980|co7kth|Dragster
+1980|co3c5e|Armor Attack
+1980|co986n|Golf
+1980|eal4lx9hnyz57vrdkv3w|Red Baron
+1980|co9ibn|Mission Asteroid
+1980|guf3mn3c3hf6asnwzqc5|King & Balloon
+1980|cocbn5|Carnival
+1980|co7dt1|Major League Baseball
+1980|cocbf2|Sea Battle
+1980|cob3uz|Skiing
+1980|co90mu|Maze Craze: A Game of Cops 'n Robbers
+1980|co9j0p|StarQuest: Rescue at Rigel
+1980|co1pft|Armor Battle
+1980|co1pgk|Skiing
+1981|co546n|Donkey Kong
+1981|co6njq|Galaga
+1981|co5bk2|Frogger
+1981|co8wem|Centipede
+1981|co7qsm|Defender
+1981|coavoc|Ultima
+1981|co6735|Tempest
+1981|co1xyf|Castle Wolfenstein
+1981|co8cvo|Wizard of Wor
+1981|sfbg9rsomsv0digig8ht|Scramble
+1981|co7mzr|Qix
+1981|co3gcf|Asteroids Deluxe
+1981|co2zgc|Zork II: The Wizard of Frobozz
+1981|coaku0|Wizardry: Proving Grounds of the Mad Overlord
+1981|co97gr|Kaboom!
+1981|co5ysx|Gorf
+1981|coc8vk|New Rally-X
+1981|co7qsq|Stargate
+1981|co1pgq|Stampede
+1981|co2top|Bosconian
+1981|co3tmu|Lock 'n' Chase
+1981|co3wva|Astrosmash
+1981|co1piy|Mouse Trap
+1981|co9j0n|Softporn Adventure
+1981|co986i|Freeway
+1981|wywbncd9plo73csj1jyy|Venture
+1981|co1pgr|Star Strike
+1981|co1piz|Super Cobra
+1981|co3qau|Vanguard
+1981|yxkkjcvrlkv4eklkq7qw|Tank Battalion
+1981|r5bmbtfueamattyryx0a|Midnight Magic
+1981|co6s97|Tennis
+1981|co1pjs|Lady Bug
+1981|cob44j|Amidar
+1981|co9iuu|Laser Blast
+1981|co3u4a|Omega Race
+1981|cocmde|Moon Shuttle
+1981|co987o|Solar Fox
+1981|co1p8y|K.C. Munchkin!
+1981|co31zy|Video Pinball
+1981|co9iue|Cranston Manor
+1981|co9ibp|Ulysses and the Golden Fleece
+1981|mtpx1uxuwxnhu9b84cjs|Space Fury
+1981|co3wkk|Astro Blaster
+1981|co50fi|Threshold
+1981|pguxjjdo8xuzab01vbh1|Cosmic Avenger
+1981|coam3x|Turbo
+1981|co9o9u|Jawbreaker
+1981|mowncsvdhvpoojn5i6mw|Kick Man
+1981|codjgm|Lunar Leeper
+1981|co6hdj|005
+1981|gmp3nasg5xaqcdb9l2ig|Route-16
+1981|co8354|Ice Hockey
+1981|co1pgo|Space Hawk
+1981|co1pir|PBA Bowling
+1981|ntxsatguua0nqpxsierp|Eliminator
+1981|co7e89|Borderline
+1982|co9ck4|Pitfall!
+1982|co53rj|Ms. Pac-Man
+1982|co5ssx|Dig Dug
+1982|co4hse|Donkey Kong Junior
+1982|co2pp4|Q*bert
+1982|co9ur2|Popeye
+1982|coc1m4|Pole Position
+1982|co3sj9|BurgerTime
+1982|co94rk|E.T. the Extra-Terrestrial
+1982|co6ilj|River Raid
+1982|co3sjc|Joust
+1982|co2baq|Xevious
+1982|co6orv|Millipede
+1982|co5zds|Pooyan
+1982|co9tvr|Choplifter!
+1982|coc1lz|Moon Patrol
+1982|co2bag|Zaxxon
+1982|co7jbp|Yars' Revenge
+1982|codbee|Ultima II: The Revenge of the Enchantress
+1982|coalkx|Mr. Do!
+1982|co791o|Spider-Man
+1982|coc1lx|Robotron: 2084
+1982|co2wq3|Bump 'n' Jump
+1982|co5vjg|Atlantis
+1982|co6bmo|Soko-Ban
+1982|co4ta6|Super Pac-Man
+1982|co91q2|Haunted House
+1982|co7zvu|Time Pilot
+1982|co1pix|Star Wars: The Empire Strikes Back
+1982|co9ibk|Deadline
+1982|co1pg3|Dragonfire
+1982|co7yj2|Alien
+1982|bi6swt2b9qowicfstpee|Aztec Challenge
+1982|co9oha|Jungle Hunt
+1982|co2zgd|Zork III: The Dungeon Master
+1982|coc1m6|Pengo
+1982|co6i2b|Grand Prix
+1982|co853m|Tron
+1982|co1pfs|Advanced Dungeons & Dragons Cartridge
+1982|co1pg1|Demon Attack
+1982|co6s9u|Megamania
+1982|co9hq0|Miner 2049er
+1982|co4oat|Wizardry: Knight of Diamonds - The Second Scenario
+1982|co1pgz|Utopia
+1982|co490f|The Hobbit: A Software Adventure
+1982|co987a|Raiders of the Lost Ark
+1982|co1pg8|Loco-Motion
+1982|co3qwp|Night Stalker
+1982|co835w|Smurf: Rescue in Gargamel's Castle
+1982|ax0ftquzccrc1kb11xjo|Custer's Revenge
+1982|cocbf5|Commando Raid
+1982|co35q8|Demons to Diamonds
+1982|co31zp|Gravitar
+1982|co93cf|Barnstorming
+1982|co6s9s|Chopper Command
+1982|co1pg5|Frog Bog
+1982|co7pjy|Satan's Hollow
+1982|co7e93|Super Zaxxon
+1982|fyohi3oase4ylorzx4ws|Front Line
+1982|co67xh|Microsoft Flight Simulator 1.0
+1982|cocbq6|Tutankham
+1982|co9ibm|Starcross
+1982|co9j0w|Cosmic Ark
+1982|zblfpsgcf7wrc6aatgpi|Air Raiders
+1982|codi7b|Buck Rogers: Planet of Zoom
+1982|cbl2i3ex5zrnortifqju|Fort Apocalypse
+1982|coa79e|Shamus
+1982|co3ywu|Artillery Duel
+1982|co8c3d|Astro Chase
+1982|unsqsl9ojtpbetjesm6m|Starmaster
+1982|co3gkn|Liberator
+1982|co7qbw|Nibbler
+1983|co21ip|Mario Bros.
+1983|co6s9v|Lode Runner
+1983|co790c|Dragon's Lair
+1983|co65am|Elevator Action
+1983|co6owb|Spy Hunter
+1983|co68ca|Antarctic Adventure
+1983|co5qwp|Mappy
+1983|co289e|Donkey Kong 3
+1983|co6zdp|Archon
+1983|co42pg|Baseball
+1983|co2xeu|Star Wars
+1983|co1p5y|Space Ace
+1983|cod6vt|Gyruss
+1983|co7u78|Alley Cat
+1983|cocwh8|Ultima III: Exodus
+1983|co6x27|Tapper
+1983|co49oz|Nuts & Milk
+1983|co23ir|Donkey Kong Jr. Math
+1983|co6vcz|Jetpac
+1983|co6s9r|Enduro
+1983|co50jc|Manic Miner
+1983|co6s98|Keystone Kapers
+1983|co673c|Crystal Castles
+1983|co984z|10-Yard Fight
+1983|co7wdw|Jr. Pac-Man
+1983|co3w6k|Binary Land
+1983|coctz5|Blue Max
+1983|co5vuq|B.C.'s Quest for Tires
+1983|co8aam|Atic Atac
+1983|co6187|Spelunker
+1983|cocbjd|Congo Bongo
+1983|co50j9|Chuckie Egg
+1983|co8h0c|Jumpman Junior
+1983|co6o3f|Sinistar
+1983|co2xey|Pole Position II
+1983|co835v|Seaquest
+1983|co6s9t|Frostbite
+1983|co8qmd|Jumpman
+1983|co6zdq|M.U.L.E.
+1983|co97q1|Mr. Do!'s Castle
+1983|co6nvn|Exerion
+1983|codhwj|Beach-Head
+1983|co74d5|Pac & Pal
+1983|co97gu|Plaque Attack
+1983|co988x|Dolphin
+1983|codiac|Pitstop
+1983|co9ibg|The Witness
+1983|co325d|Planetfall
+1983|mjmvrlfaxmmmxoe4lrtl|Black Widow
+1983|co7wdn|Digger
+1983|co8gf9|Falcon Patrol
+1983|co5b80|Enchanter
+1983|co4oas|Wizardry: Legacy of Llylgamyn - The Third Scenario
+1983|co1pj4|Beamrider
+1983|co74j8|Star Wars: Jedi Arena
+1983|co5xsf|Crossbow
+1983|co6ns8|Arabian
+1983|co53gk|Hard Hat Mack
+1983|co96ao|Juno First
+1983|co6owl|Tag Team Wrestling
+1983|co1xem|Donkey Kong II
+1983|co7x7d|Snoopy and the Red Baron
+1983|co8hdp|Astrowar
+1983|co7d1q|Food Fight
+1983|co8w2c|Attack of the Mutant Camels
+1983|jkqe4fki0twnfpa0vuck|Forbidden Forest
+1983|khyok43rplaxo40njwrr|Crackpots
+1983|co9qdw|Laser Gates
+1983|co5waq|Pinball Construction Set
+1983|co84ga|Cloak & Dagger
+1983|cod5b9|International Soccer
+1983|co67g1|Hunchback
+1984|co42pf|Duck Hunt
+1984|co3too|Excitebike
+1984|cobtro|1942
+1984|co5yma|Paperboy
+1984|co5r8f|Marble Madness
+1984|co6o3d|Circus Charlie
+1984|coaq3b|Road Fighter
+1984|co54cv|Spartan X
+1984|co49l0|Yie Ar Kung-Fu
+1984|co42vk|Tennis
+1984|co3sxe|Ghostbusters
+1984|co83w0|Hogan's Alley
+1984|co5vcm|King's Quest: Quest for the Crown
+1984|co2k3w|Elite
+1984|co42pd|Wild Gunman
+1984|co7jgs|Boulder Dash
+1984|co21ir|Golf
+1984|co2njq|Karateka
+1984|co42t3|Clu Clu Land
+1984|co2re4|Spy vs Spy
+1984|co23a9|Pinball
+1984|co2gs9|Impossible Mission
+1984|co42v6|Urban Champion
+1984|co97gt|H.E.R.O.
+1984|co2kxf|Bruce Lee
+1984|co2gsb|Bomb Jack
+1984|co38z4|Pac-Land
+1984|co6nuo|Devil World
+1984|co8o5e|Mega Force
+1984|co5oly|Summer Games
+1984|co97gs|Pitfall II: Lost Caverns
+1984|co67ux|F1 Race
+1984|co7cni|Flicky
+1984|co4i7p|Montezuma's Revenge featuring Panama Joe
+1984|co50jb|Jet Set Willy
+1984|co92fw|Hydlide
+1984|co5vpv|The Hitchhiker's Guide to the Galaxy
+1984|co4i7a|Raid over Moscow
+1984|lvgr8hcvzbhkkdqi9db6|Pitstop II
+1984|co6o0z|Karate Champ
+1984|co3pou|Son Son
+1984|co81eu|The Tower of Druaga
+1984|co48zb|Punch-Out!!
+1984|co3i9p|F-15 Strike Eagle
+1984|co8vp1|Knight Lore
+1984|co1xyj|Beyond Castle Wolfenstein
+1984|codgzj|Bank Panic
+1984|co1irb|Boulderdash
+1984|coctyt|Archon II: Adept
+1984|co4v52|Star Wars: Return of the Jedi
+1984|co9kmg|Super Punch-Out!!
+1984|co8ldb|Super Xevious
+1984|co5b6p|Sabre Wulf
+1984|co43oq|Raid on Bungeling Bay
+1984|co7ad8|Battle Wings
+1984|co8ihu|Cobra Command
+1984|co8i7h|B.C. II: Grog's Revenge
+1984|otkhjhxkca3qgzxqhyrp|Underwurlde
+1984|mlr13v6oihdpjx04jxyj|I, Robot
+1984|co7e8y|World Grand Prix
+1984|co5xmj|Formation Z
+1984|co5wb3|The Seven Cities of Gold
+1984|co5w2y|Questprobe featuring The Hulk
+1984|co9ct4|Airwolf
+1984|ung2puyco96ep4egkbjq|Mr. Do's Wild Ride
+1984|co6yic|Dropzone
+1984|co5ymf|Rollerball
+1984|co8d4x|The Black Onyx
+1984|pdkeeimiu4g8fsbyie8w|Frogger II: ThreeeDeep!
+1984|co9ctv|Daley Thompson's Decathlon
+1984|co490c|The Dam Busters
+1984|codjmm|Lazy Jones
+1985|co6pib|Super Mario Bros.
+1985|co2v5i|Bomberman
+1985|co20fk|Ghosts 'n Goblins
+1985|co2f7d|Battle City
+1985|co2k3z|Commando
+1985|co231h|Gradius
+1985|co8ksx|Gauntlet
+1985|co2cqa|Ultima IV: Quest of the Avatar
+1985|coc5ec|Space Harrier
+1985|co42uw|Soccer
+1985|co50bl|Where in the World Is Carmen Sandiego?
+1985|co6eb1|Winter Games
+1985|co21it|Wrecking Crew
+1985|co3c5j|Gun.Smoke
+1985|co28ru|King's Quest II: Romancing the Throne
+1985|co2r7u|Rush'n Attack
+1985|co5dg9|Dig Dug II: Trouble in Paradise
+1985|co7d9k|City Connection
+1985|co4ol6|Hang-On
+1985|co42vq|Mach Rider
+1985|co4hsu|The Legend of Kage
+1985|cobqgp|Tales of the Unknown: Volume I - The Bard's Tale
+1985|co5qgo|Sky Destroyer
+1985|co2ku7|Alpha Mission
+1985|co3rkb|TwinBee
+1985|co3j6r|Terra Cresta
+1985|co6ox9|Tiger Heli
+1985|co8ry6|Déjà Vu: A Nightmare Comes True!!
+1985|co5vyk|Indiana Jones and the Temple of Doom
+1985|co6n9j|Tetris
+1985|co2w8h|Thexder
+1985|okxjq6om6t1gi4nf2wdx|Buggy Boy
+1985|co760k|The Way of the Exploding Fist
+1985|co47q4|Super Tennis
+1985|co49c4|Section-Z
+1985|co211d|A Mind Forever Voyaging
+1985|codhwh|Boulder Dash II: Rockford's Revenge
+1985|co4zd5|Ballblazer
+1985|co3pot|Exed Exes
+1985|co6yj9|Silent Service
+1985|co7e94|TransBot
+1985|co6ck0|Ninja JaJaMaru-kun
+1985|co42tm|Gyromite
+1985|co2ylc|Camelot Warriors
+1985|coa4zt|Sky Kid
+1985|cocoh9|Teddy Boy
+1985|co96b9|Konami's Ping Pong
+1985|coctyw|Bounty Bob Strikes Back!
+1985|co4v53|Star Wars: The Empire Strikes Back
+1985|codjn9|Action Biker
+1985|co6uz1|Gunfright
+1985|hzjamt0enkse8grv293c|Paradroid
+1985|co2gsa|Zorro
+1985|icmzyoeomsmbx7ha6nkn|My Hero
+1985|co5x4p|Metro-Cross
+1985|co6amd|Tag Team Match M.U.S.C.L.E.
+1985|co8i1i|The Fellowship of the Ring: A Software Adventure
+1985|opkll1k9pc0qu3bn8nel|Beach-Head II
+1985|co7zei|Summer Games II
+1985|co5ljk|Monty on the Run
+1985|co7d9m|Master of the Lamps
+1985|i6qhct1jboyghz3za9lm|G.I. Joe: A Real American Hero
+1985|cocsdw|Yie Ar Kung-Fu 2: The Emperor Yie-Gah
+1985|co2kri|Baraduke
+1985|co3wvi|Castlequest
+1985|co4ss4|Choujikuu Yousai Macross
+1985|co5vqo|Spellbreaker
+1985|co9j0t|Wishbringer
+1985|lampalbhntlwdphocs6f|Temple of Apshai Trilogy
+1985|dhikh0hzeca5exi4to7s|Phantasie
+1985|co5wya|HardBall!
+1985|co9b4x|ACE
+1986|co1uii|The Legend of Zelda
+1986|coba2o|Castlevania
+1986|co7j5x|Bubble Bobble
+1986|co23bj|Super Mario Bros.: The Lost Levels
+1986|co9f6v|Arkanoid
+1986|co2oj4|OutRun
+1986|co3z3x|Hudson's Adventure Island
+1986|co7ewj|Alex Kidd in Miracle World
+1986|co20fh|Kid Icarus
+1986|co5ys2|Rampage
+1986|cob3us|Wonder Boy
+1986|co55p3|Dragon Warrior
+1986|co7n50|Ikari Warriors
+1986|cobzlu|Defender of the Crown
+1986|co9hfl|Gauntlet II
+1986|co4i87|Rygar
+1986|co6y6m|Salamander
+1986|co321o|Space Quest: The Sarien Encounter
+1986|co28rt|King's Quest III: To Heir Is Human
+1986|coa6pj|Top Gunner
+1986|co3o6r|Solomon's Key
+1986|co3o6u|Rolling Thunder
+1986|co6a7l|Alex Kidd: The Lost Stars
+1986|co7adf|Athena
+1986|co47v2|Starflight
+1986|co2xwc|720 Degrees
+1986|co5xml|Knightmare
+1986|co56bw|Fantasy Zone
+1986|coacwf|Action Fighter
+1986|co3xpj|Uninvited
+1986|co6nvg|Double Dribble
+1986|co319s|Might and Magic: Book One - The Secret of the Inner Sanctum
+1986|co3xrc|Milon's Secret Castle
+1986|co49oo|Star Soldier
+1986|co2mrg|Batman
+1986|co2ss9|Mighty Bomb Jack
+1986|co3bzp|Zanac
+1986|co5wak|The Bard's Tale II: The Destiny Knight
+1986|co6nzr|The Goonies
+1986|co6ovj|Shanghai
+1986|co4i7j|World Games
+1986|co38t9|Uridium
+1986|co20d6|Vampire Killer
+1986|co5uux|Othello
+1986|co2zha|Side Pocket
+1986|co42vr|Pro Wrestling
+1986|co4i7t|The Chessmaster 2000
+1986|co6ynj|Alter Ego
+1986|coa6nt|Gunship
+1986|co4qvi|Legendary Wings
+1986|co4vw1|Dragon Ball
+1986|co9v0w|Volleyball
+1986|cob9wf|The Mysterious Murasame Castle
+1986|co42vs|Gumshoe
+1986|co3c5a|Saboteur!
+1986|co6o2o|MagMax
+1986|co6nyw|Penguin Adventure
+1986|co76bt|Rambo: First Blood Part II
+1986|coa2ci|Guerrilla War
+1986|co5xmy|Nobunaga's Ambition
+1986|co7j4a|Slap Fight
+1986|co3xyq|Trojan
+1986|co2iyd|Stinger
+1986|co96gw|Atlantis no Nazo
+1986|co8qbw|Leaderboard
+1986|co37az|Super Sprint
+1986|co4xmj|The Great Escape
+1986|co8el9|King's Knight
+1986|co5ttz|Hyper Dyne: Side Arms
+1986|r21xjqvm3iff8ok7en2r|Ghost House
+1986|co922x|Miracle Warriors: Seal of the Dark Lord
+1986|co6ux7|Mappy-Land
+1987|co1uje|Zelda II: The Adventure of Link
+1987|co5x4b|Mega Man
+1987|co2xv8|Final Fantasy
+1987|co4ben|Contra
+1987|co7kt9|Double Dragon
+1987|co3ogc|Metal Gear
+1987|co9sn4|Castlevania II: Simon's Quest
+1987|co30ys|Maniac Mansion
+1987|co1w1w|Street Fighter
+1987|co20ee|R-Type
+1987|co2xny|Leisure Suit Larry in the Land of the Lounge Lizards
+1987|co4yk4|Super Hang-On
+1987|co2wg2|Shinobi
+1987|co2oz6|1943: The Battle of Midway
+1987|coc5vn|Phantasy Star
+1987|co6yhf|Sid Meier's Pirates!
+1987|co85io|California Games
+1987|co7j5t|International Karate +
+1987|co5jif|Faxanadu
+1987|co8sc9|Rainbow Islands: The Story of Bubble Bobble 2
+1987|co4ihu|Operation Wolf
+1987|co6oxt|Top Gun
+1987|co4i7c|Test Drive
+1987|co7jfu|Blades of Steel
+1987|co6aem|The Great Giana Sisters
+1987|co3uh9|Shadowgate
+1987|co21zj|Dungeon Master
+1987|co5v4q|Space Quest II: Vohaul's Revenge
+1987|co6049|Rad Racer
+1987|co6ael|The Last Ninja
+1987|co7jw7|After Burner
+1987|co7qfr|Tecmo Bowl
+1987|co5wcd|Skate or Die
+1987|co85m5|Alien Syndrome
+1987|co7k8k|Bionic Commando
+1987|co22y6|After Burner II
+1987|co4pz0|Rastan
+1987|co2g1j|Dragon Spirit
+1987|co2pol|Galaga '88
+1987|co7jur|The Goonies II
+1987|co49uy|Haunted Castle
+1987|co8jw0|Death Sword
+1987|co7p27|Pac-Mania
+1987|co3kcw|Karnov
+1987|co493t|Nebulus
+1987|co52in|Mickey Mousecapade
+1987|co22yb|Black Tiger
+1987|co4xgs|Police Quest: In Pursuit of the Death Angel
+1987|co2wgh|Wizards & Warriors
+1987|co6nsd|Arkanoid: Revenge of Doh
+1987|co2gu2|Barbarian
+1987|co91g6|Alex Kidd: High-Tech World
+1987|co8003|Dragon Warrior II
+1987|co2zhj|Digital Devil Story: Megami Tensei
+1987|co4o95|Head Over Heels
+1987|co2zpj|Time Soldiers
+1987|co52d4|Wonder Boy: Monster Land
+1987|co91p7|Golvellius: Valley of Doom
+1987|co6v2o|Bases Loaded
+1987|co3z7x|RoadBlasters
+1987|co4o80|Xybots
+1987|co28a4|Darius
+1987|co9v03|Superman
+1987|co4i83|Wings of Fury
+1987|co4acp|Jaws
+1987|co2s4n|The Karate Kid
+1987|co6ox5|The Three Stooges
+1987|co302i|Adventures of Dino Riki
+1987|co2pel|Air Fortress
+1987|co6xpd|Thunder Blade
+1987|co7j5v|Wizball
+1987|co91yo|Auf Wiedersehen Monty
+1988|co7ozx|Super Mario Bros. 3
+1988|coc1yh|Ninja Gaiden
+1988|cobuxa|Altered Beast
+1988|coac91|Super Contra
+1988|co2gso|Double Dragon II: The Revenge
+1988|co25sq|Ghouls 'n Ghosts
+1988|co2xx4|Final Fantasy II
+1988|co26el|Battle Chess
+1988|co2gje|Zak McKracken and the Alien Mindbenders
+1988|co2pkj|Blaster Master
+1988|co4sy9|RoboCop
+1988|co6yjf|Cabal
+1988|co3wo5|Ice Hockey
+1988|co2kcf|Leisure Suit Larry 2: Goes Looking for Love (in Several Wrong Places)
+1988|co2xcg|R.C. Pro-Am
+1988|co8eig|Silk Worm
+1988|co2sun|Splatterhouse
+1988|co7atd|The NewZealand Story
+1988|co7ndh|Dangerous Dave
+1988|co3wgc|Wasteland
+1988|co6jab|Advanced Dungeons & Dragons: Pool of Radiance
+1988|co2gsm|Space Harrier II
+1988|co26j3|Forgotten Worlds
+1988|co9mm7|Bad Dudes vs. Dragon Ninja
+1988|co28rs|King's Quest IV: The Perils of Rosella
+1988|co6aff|Chase H.Q.
+1988|codbgz|Ultima V: Warriors of Destiny
+1988|co44dz|8 Eyes
+1988|co4t2m|Super Thunder Blade
+1988|co2gf2|Last Ninja 2: Back with a Vengeance
+1988|co52cx|Wonder Boy III: Monster Lair
+1988|co6z34|Gain Ground
+1988|co2yxj|Speedball
+1988|co5uwo|Xenon
+1988|co2zhz|The Guardian Legend
+1988|co49ko|Godzilla: Monster of Monsters
+1988|co3jhh|Might and Magic II: Gates to Another World
+1988|co639n|Treasure Island Dizzy
+1988|co4odf|Rambo III
+1988|co2vgc|Truxton
+1988|co5ih3|The Ninja Warriors
+1988|co7n4g|P.O.W.: Prisoners of War
+1988|co3wcz|The Battle of Olympus
+1988|co3o6v|Advanced Dungeons & Dragons: Heroes of the Lance
+1988|co6oxs|Toobin'
+1988|codgo5|Hostages
+1988|co685y|Vigilante
+1988|co6s2j|Alien Crush
+1988|co4xh9|Police Quest II: The Vengeance
+1988|co2mwr|Ninja Spirit
+1988|co45jv|Tetris
+1988|co27hg|Galaxy Force II
+1988|co2kkl|Captain Blood
+1988|co93u7|Cybernoid: The Fighting Machine
+1988|co6oxg|Track & Field II
+1988|co9v0b|Target: Renegade
+1988|jrx0ccstuxgmxpmryfla|The Bard's Tale III: Thief of Fate
+1988|co4g76|The Adventures of Captain Comic
+1988|ekaogaz34nmu6kru1vl6|Laser Squad
+1988|coathn|Atomic Runner Chelnov
+1988|co3gh1|Rambo
+1988|co96g8|Kenseiden
+1988|co7s7k|Narc
+1988|co6ns7|Anticipation
+1988|co5xo3|F-19 Stealth Fighter
+1988|co9dj9|Image Fight
+1988|co1xtu|BattleTech: The Crescent Hawk's Inception
+1988|co43ix|Impossible Mission II
+1988|co2gsr|Operation Thunderbolt
+1988|co8ht5|Power Drift
+1988|co4odh|Rambo III
+1988|co5kls|Zoom!
+1989|co2ufk|Tetris
+1989|co7o14|Super Mario Land
+1989|co1vww|Prince of Persia
+1989|co25qt|Golden Axe
+1989|co3wks|Disney's DuckTales
+1989|co4a0q|Final Fight
+1989|co1vwv|SimCity
+1989|co2ufl|Tetris
+1989|co4iax|Teenage Mutant Ninja Turtles
+1989|co82vl|Indiana Jones and the Last Crusade: The Graphic Adventure
+1989|co30ih|The Revenge of Shinobi
+1989|co2slf|Batman: The Video Game
+1989|co9ijs|Strider
+1989|cob9dk|Castlevania: The Adventure
+1989|co2mrh|Buster Bros.
+1989|co2jjf|Populous
+1989|co2q39|Adventures of Lolo
+1989|co2kxj|Batman
+1989|co288y|Alex Kidd in the Enchanted Castle
+1989|co2yey|North & South
+1989|co2jhy|Shadow of the Beast
+1989|co47d4|U.N. Squadron
+1989|co2kcg|Leisure Suit Larry III: Passionate Patti in Pursuit of the Pulsating Pectorals
+1989|co6e89|Toki
+1989|co9229|Teenage Mutant Ninja Turtles
+1989|co4hht|Phantasy Star II
+1989|co2q70|Friday the 13th
+1989|co2sb5|Ivan ''Ironman'' Stewart's Super Off Road
+1989|co63o8|Gradius III
+1989|cocp5y|Rick Dangerous
+1989|co833f|Xenon 2: Megablast
+1989|coe3qx|Wonder Boy III: The Dragon's Trap
+1989|co4i7w|Midnight Resistance
+1989|co28ss|Zero Wing
+1989|co7wom|The Duel: Test Drive II
+1989|co21lj|Alleyway
+1989|co2rle|The Final Fantasy Legend
+1989|co6fjy|Volfied
+1989|co4zpe|Space Quest III: The Pirates Of Pestulon
+1989|codk0y|Bonk's Adventure
+1989|co2cia|Abadox: The Deadly Inner War
+1989|co8e8y|Hero's Quest: So You Want to Be a Hero
+1989|co2z0j|R-Type II
+1989|co5k2a|Blockout
+1989|co6o20|Kick Off
+1989|co3d5t|Super Monaco GP
+1989|co5p50|Willow
+1989|co2grn|Ys: Wanderers from Ys
+1989|co4i79|Indiana Jones and the Last Crusade: The Action Game
+1989|co8gf1|Shadow Dancer
+1989|coaeo9|Astyanax
+1989|co558a|Turbo OutRun
+1989|cocvn4|Budokan: The Martial Spirit
+1989|co6nsm|Back to the Future
+1989|co5tpe|Cobra Triangle
+1989|co6jad|Curse of the Azure Bonds
+1989|co20y6|Indianapolis 500: The Simulation
+1989|co323m|It Came from the Desert
+1989|co2sme|Fester's Quest
+1989|co6v2y|Clash at Demonhead
+1989|co2rdu|Splatterhouse: Wanpaku Graffiti
+1989|co6snq|Revenge of the 'Gator
+1989|cocqqw|The Colonel's Bequest
+1989|co3k59|Psycho Fox
+1989|co6jcn|Advanced Dungeons & Dragons: Hillsfar
+1989|co2ywj|Sweet Home
+1989|co2gey|Blood Money
+1989|co7l9t|Hard Drivin'
+1989|cocbtc|Dynamite Düx
+1989|co3d5z|MechWarrior
+1989|co3wa6|Willow
+1989|co50ez|Crack Down
+1990|co8lo8|Super Mario World
+1990|co28bp|The Secret of Monkey Island
+1990|cobnx1|Dr. Mario
+1990|co55ce|Mega Man 3
+1990|co6ufz|F-Zero
+1990|co2pqr|Disney's Chip 'n Dale Rescue Rangers
+1990|co3whu|Metal Gear 2: Solid Snake
+1990|co7mis|Microsoft Minesweeper
+1990|co2gjc|Loom
+1990|co1y83|Castle of Illusion Starring Mickey Mouse
+1990|co69ms|ActRaiser
+1990|co7mj8|Microsoft Solitaire
+1990|co5ubo|Ninja Gaiden II: The Dark Sword of Chaos
+1990|co2897|Columns
+1990|co20fl|Michael Jackson's Moonwalker
+1990|co523b|Snow Bros.
+1990|co2er6|Alien Storm
+1990|co2127|Final Fantasy III
+1990|co5iq5|Pilotwings
+1990|co2khm|Wing Commander
+1990|co25bu|Stunts
+1990|co2sur|StarTropics
+1990|co2dox|Teenage Mutant Ninja Turtles: Fall of the Foot Clan
+1990|co27rm|Gargoyle's Quest
+1990|co28rv|King's Quest V: Absence Makes the Heart Go Yonder!
+1990|co2z0h|Aliens
+1990|co2l0v|Turrican
+1990|co2oiz|Journey to Silius
+1990|cobrz9|Shadow Dancer: The Secret of Shinobi
+1990|co2t9u|Shadow of the Ninja
+1990|cobcl0|Fire Emblem: Ankoku Ryuu to Hikari no Tsurugi
+1990|co2kqr|1941: Counter Attack
+1990|co5z96|Raiden
+1990|coakwp|Pit-Fighter
+1990|co8ezx|Speedball 2: Brutal Deluxe
+1990|codbv7|Ultima VI: The False Prophet
+1990|co7trb|Dragon Warrior IV
+1990|co6a79|Alex Kidd in Shinobi World
+1990|co4iaf|A Boy and His Blob: Trouble on Blobolonia
+1990|co264b|Mercs
+1990|co4ek8|Crystalis
+1990|co9uzq|Snake Rattle 'n' Roll
+1990|co5x43|Little Nemo: The Dream Master
+1990|co4ert|Phantasy Star III: Generations of Doom
+1990|co8thq|Dick Tracy
+1990|co67qx|Bonanza Bros.
+1990|co6ov1|Silver Surfer
+1990|co7ywo|Double Dragon 3: The Rosetta Stone
+1990|co21vc|Red Baron
+1990|co4tut|Ghostbusters
+1990|coctbt|Rick Dangerous 2
+1990|co4o43|Bomberman
+1990|co2dfq|King's Bounty
+1990|co285x|Wizardry: Bane of the Cosmic Forge
+1990|coctep|Ski or Die
+1990|co84zb|Lotus Esprit Turbo Challenge
+1990|co31gk|Kick Off 2
+1990|cob9o2|Kid Dracula
+1990|co2gm6|M.U.S.H.A.
+1990|co5ntg|Klax
+1990|co287t|Air Buster
+1990|co5ccv|Adventures of Lolo 2
+1990|co987l|Snake's Revenge
+1990|co5j51|Smash T.V.
+1990|co5kjq|Cadash
+1990|co1zrp|Centurion: Defender of Rome
+1990|co6xfo|Jackie Chan's Action Kung Fu
+1990|co3wwk|Two Crude Dudes
+1990|co7v7x|Final Fantasy Legend II
+1990|co6yng|The Immortal
+1990|co21zk|PowerMonger
+1990|co7i5t|Nemesis
+1991|co3vzn|The Legend of Zelda: A Link to the Past
+1991|coanlj|Sonic the Hedgehog
+1991|co30yr|Monkey Island 2: LeChuck's Revenge
+1991|co55et|Street Fighter II
+1991|co1y9x|Sid Meier's Civilization
+1991|co49sf|Streets of Rage
+1991|co31c0|Final Fantasy IV
+1991|co20dc|Super Castlevania IV
+1991|co9ssg|Out of This World
+1991|co25u8|Lemmings
+1991|co4i2w|Battletoads
+1991|co5ssy|Mega Man 4
+1991|co2p0v|Sunset Riders
+1991|co7run|Super Ghouls'n Ghosts
+1991|co1wwx|Metroid II: Return of Samus
+1991|co3wou|Teenage Mutant Ninja Turtles III: The Manhattan Project
+1991|co2qgu|Golden Axe II
+1991|co3b7a|Micro Machines
+1991|co8sq7|Captain Commando
+1991|co5p41|Road Rash
+1991|co2rp2|Tiny Toon Adventures
+1991|co497q|The Simpsons Arcade Game
+1991|co52uz|Duke Nukem
+1991|cobt1i|Sonic the Hedgehog
+1991|co1vpk|Final Fantasy Adventure
+1991|co6yry|ToeJam & Earl
+1991|co5ips|Ninja Gaiden III: The Ancient Ship of Doom
+1991|cob9a8|Castlevania II: Belmont's Revenge
+1991|co1y89|QuackShot Starring Donald Duck
+1991|co7k33|Knights of the Round
+1991|co5x41|Adventure Island II
+1991|co98ie|Captain America and the Avengers
+1991|co28s7|Eye of the Beholder
+1991|co3wuo|Double Dragon III: The Sacred Stones
+1991|co9lf7|Fatal Fury
+1991|co2ibj|Gobliiins
+1991|co1y8f|The King of Dragons
+1991|co1vyv|Disney's The Little Mermaid
+1991|co49fo|The Simpsons: Bart vs. The Space Mutants
+1991|co6fy4|Yoshi
+1991|co84wq|James Pond 2: Codename - RoboCod
+1991|co2pij|Batman: Return of the Joker
+1991|co4o46|Bomberman II
+1991|co5xpt|SimAnt
+1991|co5uz4|Caveman Ninja
+1991|co52cu|Wonder Boy in Monster World
+1991|co86g1|Prehistorik
+1991|co987w|Teenage Mutant Ninja Turtles: Turtles in Time
+1991|co55bv|Mega Man: Dr. Wily's Revenge
+1991|co1xxd|Alien Breed
+1991|co987k|SkiFree
+1991|co25s5|Commander Keen in Aliens Ate My Baby Sitter!
+1991|co3lgz|Disney's TaleSpin
+1991|co25s2|Commander Keen in Keen Dreams
+1991|co5572|Mega Man II
+1991|co49fk|The Simpsons: Bart vs. the World
+1991|co2kch|Leisure Suit Larry 5: Passionate Patti Does a Little Undercover Work
+1991|co2h91|Chuck Rock
+1991|cobsbh|Scorched Earth
+1991|co5v4t|Space Quest IV: Roger Wilco and the Time Rippers
+1991|co2jmy|Lotus Turbo Challenge 2
+1991|co28s8|Eye of the Beholder II: The Legend of Darkmoon
+1991|coa6vh|Gods
+1991|co5fur|Supaplex
+1991|co85oo|The Amazing Spider-Man vs. The Kingpin
+1991|co21kv|NES Open Tournament Golf
+1991|co5v48|Kid Icarus: Of Myths and Monsters
+1991|co5x09|Home Alone
+1991|co3k58|Astérix
+1991|coc5ft|Super R-Type
+1991|co3wp2|Vice: Project Doom
+1991|co98rz|World Circuit: The Grand Prix Race Simulation
+1992|co5kkj|Sonic the Hedgehog 2
+1992|co21w8|Super Mario Kart
+1992|co6ys2|Indiana Jones and the Fate of Atlantis
+1992|co6c1k|Mortal Kombat
+1992|co7gxg|Super Mario Land 2: 6 Golden Coins
+1992|co49sn|Streets of Rage 2
+1992|co3ffy|Kirby's Dream Land
+1992|co9p6d|Final Fantasy V
+1992|co64pi|Contra III: The Alien Wars
+1992|co6fda|Flashback: The Quest for Identity
+1992|co4vw0|Dune II: The Building of a Dynasty
+1992|co5x45|Mega Man 5
+1992|co23oy|Ecco the Dolphin
+1992|co82bd|Alone in the Dark
+1992|co3zbs|Teenage Mutant Ninja Turtles: The HyperStone Heist
+1992|co2er1|Mario Paint
+1992|co3jla|Disney's Darkwing Duck
+1992|co2jmx|Desert Strike: Return to the Gulf
+1992|co25xr|Super Star Wars
+1992|co2jn0|Dune
+1992|co2y0b|Final Fantasy: Mystic Quest
+1992|co6o6u|Shining Force
+1992|co7xbj|Contra Force
+1992|co3zck|Batman Returns
+1992|co47dv|Alien 3
+1992|co2f3v|The Incredible Machine
+1992|co1y05|Spear of Destiny
+1992|co8kzd|Soul Blazer
+1992|co1zus|Sonic the Hedgehog 2
+1992|co63oy|The Magical Quest Starring Mickey Mouse
+1992|co9777|World of Illusion Starring Mickey Mouse and Donald Duck
+1992|co2r60|Road Rash II
+1992|cob76n|Fatal Fury 2
+1992|co63nx|Top Gear
+1992|co22y4|Art of Fighting
+1992|co8862|Felix the Cat
+1992|co6q7b|Kid Chameleon
+1992|co6ysf|King's Quest VI: Heir Today, Gone Tomorrow
+1992|co6yw5|Wolfenstein 3D
+1992|co1xvd|The Legend of Kyrandia
+1992|co2zq7|Ultima VII: The Black Gate
+1992|co3wdc|Taz-Mania
+1992|co3b7y|Aero Fighters
+1992|co3spw|Adventure Island 3
+1992|co2jmu|Zool: Ninja of the Nth Dimension
+1992|co25my|Axelay
+1992|co2646|X-Men
+1992|coce5j|E.V.O.: Search for Eden
+1992|co5xjp|Ultima Underworld: The Stygian Abyss
+1992|co26i0|Shin Megami Tensei
+1992|co4av9|The Simpsons: Bart's Nightmare
+1992|co97f5|Alisia Dragoon
+1992|co2csq|Tiny Toon Adventures: Buster Busts Loose!
+1992|co5yff|Yoshi's Cookie
+1992|cod2v5|Landstalker
+1992|co2d9l|Star Control II
+1992|co25y6|Super Double Dragon
+1992|co2ggl|Pinball Dreams
+1992|co47nd|World Heroes
+1992|co2y6x|The Addams Family
+1992|co6f4m|Golden Axe: The Revenge Of Death Adder
+1992|co5v9c|Gobliins 2: The Prince Buffoon
+1992|co67l4|Bucky O'Hare
+1992|co4ebe|RoboCop 3
+1992|co49kt|Monster in My Pocket
+1992|coal21|Spider-Man and the X-Men in Arcade's Revenge
+1992|co2ggk|Pinball Fantasies
+1992|cob9t4|Fire Emblem Gaiden
+1992|co557g|Mega Man III
+1992|co4qve|Krusty's Fun House
+1992|co98um|The Terminator
+1992|co2jmt|Lotus III: The Ultimate Challenge
+1993|co5rav|Doom
+1993|co30yt|Day of the Tentacle
+1993|cod79z|Mega Man X
+1993|co3nnt|The Legend of Zelda: Link's Awakening
+1993|co2u6w|Secret of Mana
+1993|co1o4d|SimCity 2000
+1993|coba3x|Kirby's Adventure
+1993|co7fan|Disney's Aladdin
+1993|coaf2o|Disney's Aladdin
+1993|co1y96|Myst
+1993|co53t2|Sonic CD
+1993|co99og|Star Fox
+1993|co30yv|Sam & Max Hit the Road
+1993|co20dk|Castlevania: Rondo of Blood
+1993|co2rxx|Zombies Ate My Neighbors
+1993|co55cf|Mega Man 6
+1993|co65yo|The Lost Vikings
+1993|co6ze0|NBA Jam
+1993|co3wad|Gunstar Heroes
+1993|co3o1q|Rock n' Roll Racing
+1993|co2v8e|Sonic the Hedgehog: Spinball
+1993|co3ri5|Disney's Chip 'n Dale Rescue Rangers 2
+1993|co70dr|Battletoads / Double Dragon
+1993|co2gh4|Cadillacs and Dinosaurs
+1993|codacl|Gabriel Knight: Sins of the Fathers
+1993|co63p7|Disney's Goof Troop
+1993|co7rui|Cool Spot
+1993|co8kyi|Illusion of Gaia
+1993|co5385|Syndicate
+1993|co7pmw|Final Fight 2
+1993|co9788|Shinobi III: Return of the Ninja Master
+1993|co3o3f|Cannon Fodder
+1993|co28b8|Golden Axe III
+1993|co2v8c|Dr. Robotnik's Mean Bean Machine
+1993|cob3gz|Simon the Sorcerer
+1993|co97f0|Shining Force II
+1993|co6a7y|Samurai Shodown
+1993|co69t1|Super Bomberman
+1993|co2zdt|Jurassic Park
+1993|co7up9|Breath of Fire
+1993|co4ejt|Master of Orion
+1993|co53mg|Rocket Knight Adventures
+1993|co2g92|Phantasy Star IV: The End of the Millennium
+1993|co2ek1|Prince of Persia 2: The Shadow and the Flame
+1993|co6sm3|Disney's DuckTales 2
+1993|co2rez|Star Wars: X-Wing
+1993|cobubo|The Punisher
+1993|co2sls|Bubsy in Claws Encounters of the Furred Kind
+1993|co96e1|Tiny Toon Adventures: Buster's Hidden Treasure
+1993|co207r|FIFA International Soccer
+1993|co3b7p|Fatal Fury Special
+1993|co1w7l|Daytona USA
+1993|co84c6|Virtua Fighter
+1993|co3kly|Sonic the Hedgehog Chaos
+1993|co1nqa|Duke Nukem II
+1993|co20gc|Ridge Racer
+1993|co2hgz|Lemmings 2: The Tribes
+1993|co25xq|Super Star Wars: The Empire Strikes Back
+1993|co2sep|The 7th Guest
+1993|co2h93|Battletoads In Battlemaniacs
+1993|co4l0r|Dragon Ball Z: Super Butouden
+1993|co5muv|Jungle Strike
+1993|co262j|Prehistorik 2
+1993|co2znx|Jurassic Park
+1993|co2xnz|Leisure Suit Larry 6: Shape Up or Slip Out!
+1993|co4tus|X-Men
+1993|co9jci|Astérix
+1993|co3c4b|Mighty Final Fight
+1993|co1y7s|The Legend of Kyrandia 2: The Hand of Fate
+1993|co82bf|Alone in the Dark 2
+1993|co4qv2|Kirby's Pinball Land
+1993|co63nw|Top Gear 2
+1994|co5osy|Super Metroid
+1994|coaq5k|Final Fantasy III
+1994|co70qn|Donkey Kong Country
+1994|co6v07|EarthBound
+1994|co6iip|Doom II: Hell on Earth
+1994|co6bxu|Mortal Kombat II
+1994|co1zut|Sonic the Hedgehog 3
+1994|co63ny|The Lion King
+1994|co20g8|Earthworm Jim
+1994|co1ups|Sonic & Knuckles
+1994|co1xup|Warcraft: Orcs & Humans
+1994|co63oi|Mega Man X2
+1994|co8ax1|Tekken
+1994|cobqqd|X-COM: UFO Defense
+1994|co216h|Wario Land: Super Mario Land 3
+1994|co25rh|Killer Instinct
+1994|cobcm9|Castlevania: Bloodlines
+1994|co9ciz|Beneath a Steel Sky
+1994|co9fto|Theme Park
+1994|co1oiv|The Need for Speed
+1994|co1mwz|Heretic
+1994|co4e44|System Shock
+1994|co2n11|Contra: Hard Corps
+1994|co1wd9|Donkey Kong
+1994|co395t|Super Punch-Out!!
+1994|coavy0|Virtua Fighter 2
+1994|co2knc|The Elder Scrolls: Arena
+1994|co28bd|Jazz Jackrabbit
+1994|co2u3i|Disney's The Jungle Book
+1994|co4kf5|Twinsen's Little Big Adventure Classic
+1994|co2jme|Sid Meier's Colonization
+1994|co25zv|Virtua Cop
+1994|co3cuc|Blackthorne
+1994|co309j|Primal Rage
+1994|co9m7u|Breath of Fire II
+1994|co2ac5|Star Wars: TIE Fighter
+1994|co9anq|Road Rash
+1994|co25xp|Super Star Wars: Return of the Jedi
+1994|co69t5|Demon's Crest
+1994|co9ael|Sega Rally Championship
+1994|co23d2|The King of Fighters '94
+1994|cob67a|Kirby's Dream Course
+1994|co63o4|Mighty Morphin Power Rangers
+1994|co69sz|The Adventures of Batman & Robin
+1994|co2krk|Alien vs. Predator
+1994|co6bkg|Bust-A-Move
+1994|co2rqn|Transport Tycoon
+1994|co2eco|Boogerman: A Pick and Flick Adventure
+1994|co6af1|Super Bomberman 2
+1994|coal24|Spider-Man and Venom: Maximum Carnage
+1994|co1u34|Mickey Mania: The Timeless Adventures of Mickey Mouse
+1994|co2p8j|Darkstalkers: The Night Warriors
+1994|co25nd|Beyond Oasis
+1994|co2r8h|Samurai Shodown II
+1994|coa25v|Wild Guns
+1994|co4moc|Micro Machines 2: Turbo Tournament
+1994|coc5sr|Windjammers
+1994|co2b2v|Cruis'n USA
+1994|co5v0y|Animaniacs
+1994|co3s82|Dynamite Headdy
+1994|co4wnt|Rise of the Triad: Dark War
+1994|co255e|Master of Magic
+1994|co3wd3|International Superstar Soccer
+1994|co2fsd|Pitfall: The Mayan Adventure
+1994|co47q8|Urban Strike: The Sequel to Jungle Strike
+1994|co2f3u|The Incredible Machine 2
+1994|co22y5|Art of Fighting 2
+1994|co2dgk|X-Men: Mutant Apocalypse
+1994|co8wez|X-Men: Children of the Atom
+1994|co3zxr|Freddi Fish and The Case of the Missing Kelp Seeds
+1994|co2jm0|Magic Carpet
+1994|co4wbu|Battletoads
+1995|co3plw|Chrono Trigger
+1995|co2kn9|Super Mario World 2: Yoshi's Island
+1995|co217m|Donkey Kong Country 2: Diddy's Kong Quest
+1995|co3wix|Warcraft II: Tides of Darkness
+1995|co88m7|Command & Conquer
+1995|cock0w|Mortal Kombat 3
+1995|co1waa|Rayman
+1995|co1xqn|Worms
+1995|co8cks|Tekken 2
+1995|co30yp|Full Throttle
+1995|co4zdy|Star Wars: Dark Forces
+1995|co21sx|Comix Zone
+1995|co55pa|Mega Man X3
+1995|co289m|Earthworm Jim 2
+1995|co20jq|The Dig
+1995|co6o8y|Mega Man 7
+1995|co26g4|Terranigma
+1995|coakh1|Suikoden
+1995|co9jsr|I Have No Mouth, and I Must Scream
+1995|co1mwy|Hexen: Beyond Heretic
+1995|co29lg|Twisted Metal
+1995|co7crs|Kirby's Dream Land 2
+1995|co1xmo|Descent
+1995|cobj6b|Heroes of Might and Magic: A Strategic Quest
+1995|cob9a9|Castlevania: Dracula X
+1995|co1y7l|Time Crisis
+1995|cobpji|Final Fight 3
+1995|co1pkk|The Beast Within: A Gabriel Knight Mystery
+1995|co2qsa|The King of Fighters '95
+1995|co9fqj|Virtua Cop 2
+1995|co4z82|Discworld
+1995|co9p00|Ristar
+1995|cod4y6|Destruction Derby
+1995|co71wc|Trials of Mana
+1995|co48g3|Tactics Ogre: Let Us Cling Together
+1995|co8kz6|Secret of Evermore
+1995|co25eo|Phantasmagoria
+1995|co8o15|Dragon Ball Z: Ultimate Battle 22
+1995|co3vl4|International Superstar Soccer Deluxe
+1995|co3s8c|VectorMan
+1995|co25yi|Tales of Phantasia
+1995|co1xv8|Alien Soldier
+1995|co6c31|Street Fighter Alpha: Warriors' Dreams
+1995|co2abe|X-COM: Terror From the Deep
+1995|co4ayj|Wipeout
+1995|co9mg3|Lufia II: Rise of the Sinistrals
+1995|codsqj|Gex
+1995|co2i9b|Flight of the Amazon Queen
+1995|co2dku|Batman Forever
+1995|co4q4f|Clock Tower
+1995|co2job|Simon the Sorcerer II: The Lion, the Wizard and the Wardrobe
+1995|co63go|Super Bomberman 3
+1995|co2x2x|Donkey Kong Land
+1995|co8fhd|Marvel Super Heroes
+1995|co28ff|Crusader: No Remorse
+1995|co4qxw|Mario's Super Picross
+1995|co63o3|Mighty Morphin Power Rangers: The Movie
+1995|coa0ro|Samurai Shodown III
+1995|co4zio|Star Wars: Rebel Assault II - The Hidden Empire
+1995|cocxu0|Battle Arena Toshinden
+1995|co2yio|Knuckles' Chaotix
+1995|co8ixt|Panzer Dragoon
+1995|coar4k|Astérix & Obélix
+1995|co2f32|Air Combat
+1995|co2v50|Front Mission
+1995|co81qo|Jagged Alliance
+1995|co5wue|Mega Man: The Power Battle
+1995|co4hhf|Fatal Fury 3: Road to the Final Victory
+1995|co5p42|Road Rash 3
+1995|co2tau|Mario's Picross
+1995|co2gox|NHL 96
+1995|co3c9i|Area 51
+1996|co721v|Super Mario 64
+1996|co555l|Crash Bandicoot
+1996|co67hm|Mario Kart 64
+1996|co3ggo|Diablo
+1996|co5pi4|Pokémon Red Version
+1996|co5pi7|Pokémon Blue Version
+1996|co3hfx|Tomb Raider
+1996|co20bp|Resident Evil
+1996|co1y7x|Duke Nukem 3D
+1996|co9bg9|Quake
+1996|codf95|Command & Conquer: Red Alert
+1996|co20gf|Metal Slug
+1996|co217n|Donkey Kong Country 3: Dixie Kong's Double Trouble!
+1996|co5r6p|Super Mario RPG: Legend of the Seven Stars
+1996|co4wpw|Circle of Blood
+1996|co6yhe|Sid Meier's Civilization II
+1996|co3w52|Heroes of Might and Magic II: The Succession Wars
+1996|co2h4m|The Neverhood
+1996|co9412|Twisted Metal 2
+1996|co1yan|The Elder Scrolls II: Daggerfall
+1996|co6c2u|PaRappa the Rapper
+1996|co2v74|Sonic 3D Blast
+1996|cocz3h|Mega Man 8
+1996|coa9f0|Wave Race 64
+1996|co25xv|Star Wars: Shadows of the Empire
+1996|co6boc|Street Fighter Alpha 2
+1996|co8c9s|Soul Edge
+1996|co93yt|Blood Omen: Legacy of Kain
+1996|co2z1j|The House of the Dead
+1996|co2fhi|Master of Orion II: Battle at Antares
+1996|co43o8|Harvest Moon
+1996|co55yx|Pandemonium!
+1996|co8poj|X-Men vs. Street Fighter
+1996|co2fyl|Leisure Suit Larry: Love for Sail!
+1996|co2n17|Nights Into Dreams...
+1996|co23d3|The King of Fighters '96
+1996|co2f2r|Death Rally
+1996|co2530|The Settlers II: Veni, Vidi, Vici
+1996|cobclw|Fire Emblem: Genealogy of the Holy War
+1996|co2n5m|Destruction Derby 2
+1996|co2abx|Z
+1996|co67ti|Alien Trilogy
+1996|co71r2|Toonstruck
+1996|co5iq6|Pilotwings 64
+1996|co2pxe|Discworld II: Mortality Bytes!
+1996|co4ay9|Wipeout XL
+1996|co8e94|Super Puzzle Fighter II Turbo
+1996|codwx6|Wild Arms
+1996|coc7nb|Dungeons & Dragons: Shadow over Mystara
+1996|co4l0u|Dragon Ball Z: The Legend
+1996|coablk|Dead or Alive
+1996|co3cug|Harvester
+1996|co86fo|Phantasmagoria 2: A Puzzle of Flesh
+1996|co3qrs|Pajama Sam In: No Need to Hide When It's Dark Outside
+1996|co4l0m|Dragon Ball Z: Hyper Dimension
+1996|co24rs|Samurai Shodown IV: Amakusa's Revenge
+1996|co2f6v|FIFA Soccer 97
+1996|co4t7m|VectorMan 2
+1996|co44dy|Time Commando
+1996|coc4ll|Descent II
+1996|co2khv|Wing Commander IV: The Price of Freedom
+1996|co55or|Casper
+1996|co3ilo|Bubsy 3D
+1996|co5443|Syndicate Wars
+1996|co2ctp|Cruis'n World
+1996|co26ip|Star Ocean
+1996|co8ap8|Rage Racer
+1996|co1ztj|Sonic Blast
+1996|co2ww1|Donkey Kong Land 2
+1996|co2n5p|Vandal Hearts
+1996|co8ixu|Panzer Dragoon II Zwei
+1996|cob4cm|19XX: The War Against Destiny
+1997|co53m8|Castlevania: Symphony of the Night
+1997|co1zsh|Age of Empires
+1997|co1ybn|Fallout: A Post Nuclear Role Playing Game
+1997|co8d7q|Tekken 3
+1997|co82vt|Crash Bandicoot 2: Cortex Strikes Back
+1997|co2lb0|Grand Theft Auto
+1997|cocckw|GoldenEye 007
+1997|co9bg8|Quake II
+1997|co3whn|Tomb Raider II
+1997|co30yu|The Curse of Monkey Island
+1997|co6e10|Gran Turismo
+1997|cob8pu|Star Fox 64
+1997|codglm|Oddworld: Abe's Oddysee
+1997|co3wfx|Theme Hospital
+1997|codacn|Mortal Kombat 4
+1997|coaudb|Need for Speed II
+1997|co2yx4|Final Fantasy Tactics
+1997|co1wgj|Diddy Kong Racing
+1997|co2n5v|Carmageddon
+1997|co3wg6|Dungeon Keeper
+1997|co5l0x|Disney's Hercules Action Game
+1997|cocwnb|Broken Sword: The Smoking Mirror
+1997|coar91|Mega Man X4
+1997|co1u3k|FIFA: Road to World Cup 98
+1997|co260t|Yoshi's Story
+1997|co255x|MDK
+1997|co25xt|Star Wars: Jedi Knight - Dark Forces II
+1997|co2pkw|Blood
+1997|co1xjb|Worms 2
+1997|co7yfg|Postal
+1997|co3c4m|Klonoa: Door to Phantomile
+1997|co8yzh|Turok: Dinosaur Hunter
+1997|co2gro|Doom 64
+1997|co2jlf|Riven: The Sequel to Myst
+1997|co3g3u|Shadow Warrior
+1997|co54d3|Dragon Ball GT: Final Bout
+1997|co255g|Tibia
+1997|co1zz1|Blade Runner
+1997|codvrj|Fighting Force
+1997|co2dmk|Croc: Legend of the Gobbos
+1997|co54xq|Bomberman 64
+1997|coc5fo|The King of Fighters '97
+1997|cocikz|Kirby's Dream Land 3
+1997|co4l7r|Total Annihilation
+1997|co2y4u|Claw
+1997|co9jxg|Breath of Fire III
+1997|co1y23|Mortal Kombat Mythologies: Sub-Zero
+1997|cob1ls|Mega Man Legends
+1997|co8iho|Marvel Super Heroes vs. Street Fighter
+1997|coafk6|Grandia
+1997|co5j7q|Nightmare Creatures
+1997|co2rru|Ultima Online
+1997|co4zdx|Outlaws
+1997|co55st|Tomba!
+1997|co9q6v|Bloody Roar
+1997|co2a4b|Ignition
+1997|co2pdj|Ace Combat 2
+1997|co25gh|Rampage World Tour
+1997|co2896|Blast Corps
+1997|co3tlr|Alundra
+1997|cobyes|Mischief Makers
+1997|co7rup|International Superstar Soccer 64
+1997|co1w4q|Street Fighter III: New Generation
+1997|co8a4j|Moto Racer
+1997|co3hp5|LEGO Island
+1997|co2nnx|Hexen II
+1997|co49gz|Frogger
+1997|co1p35|Time Crisis II
+1997|co20d8|Castlevania Legends
+1997|cocjgw|Rival Schools: United by Fate
+1997|co1y80|Bushido Blade
+1997|co28cg|Snowboard Kids
+1998|coc2ea|Half-Life
+1998|co3nnx|The Legend of Zelda: Ocarina of Time
+1998|cobpak|Metal Gear Solid
+1998|co9n6m|StarCraft
+1998|co8ado|Fallout 2
+1998|co2vz0|Resident Evil 2
+1998|co873w|Crash Bandicoot: Warped
+1998|co25r3|Grim Fandango
+1998|cobbr5|Banjo-Kazooie
+1998|co3kmh|Spyro the Dragon
+1998|co20gb|Baldur's Gate
+1998|co2097|Need for Speed III: Hot Pursuit
+1998|coar13|Commandos: Behind Enemy Lines
+1998|co5jac|Sonic Adventure
+1998|co3h9u|Tomb Raider III: Adventures of Lara Croft
+1998|co22qr|Mario Party
+1998|co24zi|Metal Slug 2
+1998|co22ne|Thief: The Dark Project
+1998|co1tjk|MediEvil
+1998|co2ojr|Pokémon Trading Card Game
+1998|co7k18|Star Wars: Rogue Squadron
+1998|cocckr|Unreal
+1998|co1x6g|SoulCalibur
+1998|codglj|Oddworld: Abe's Exoddus
+1998|cobxj4|Xenogears
+1998|co4pup|Parasite Eve
+1998|co8r3z|Marvel vs. Capcom: Clash of Super Heroes
+1998|co94nt|Colin McRae Rally
+1998|co6w2v|FIFA 99
+1998|co53i2|F-Zero X
+1998|co1y6a|Suikoden II
+1998|co3si6|Carmageddon II: Carpocalypse Now
+1998|co9wcg|Jazz Jackrabbit 2
+1998|coc1hi|Caesar III
+1998|co2890|Sanitarium
+1998|co4bca|Dune 2000
+1998|co23nl|Heart of Darkness
+1998|co6auw|Street Fighter Alpha 3
+1998|co1ygo|Tom Clancy's Rainbow Six
+1998|co2zqs|Turok 2: Seeds of Evil
+1998|cocz1i|1080° Snowboarding
+1998|co2f38|Tenchu: Stealth Assassins
+1998|cobzr3|The King of Fighters '98
+1998|co5nra|The House of the Dead 2
+1998|co3xv2|Anno 1602: Creation of a New World
+1998|co3b83|Vigilante 8
+1998|co8sty|A Bug's Life
+1998|co226c|The Settlers III
+1998|co2dk4|Delta Force
+1998|co86ta|R4: Ridge Racer Type 4
+1998|co4qfz|Wario Land II
+1998|cobzee|Mega Man & Bass
+1998|co6vcj|South Park
+1998|co2q8n|Gex: Enter the Gecko
+1998|co25er|Populous: The Beginning
+1998|co489q|Bloody Roar 2
+1998|co25zg|Star Wars: Jedi Knight - Mysteries of the Sith
+1998|co44jv|Knights and Merchants: The Shattered Kingdom
+1998|co207z|World Cup 98
+1998|co1ta8|Twisted Metal III
+1998|co2lat|Legend of Legaia
+1998|coavc2|Blood II: The Chosen
+1998|co3czc|Might and Magic VI: The Mandate of Heaven
+1998|co4an2|Microsoft Spider Solitaire
+1998|co2fl6|SiN
+1998|co6xqx|Mission: Impossible
+1998|co9fjr|Star Ocean: The Second Story
+1998|co1tez|Guilty Gear
+1998|co3whq|Glover
+1998|co2hhs|LSD: Dream Emulator
+1998|cocbq1|Snake
+1998|co3ahu|Duke Nukem: Time to Kill
+1999|co55xo|Age of Empires II: The Age of Kings
+1999|co2a47|Heroes of Might and Magic III: The Restoration of Erathia
+1999|co2vye|Silent Hill
+1999|co2lb2|Grand Theft Auto 2
+1999|co2z7d|Final Fantasy VIII
+1999|co2tso|Super Smash Bros.
+1999|co2vvb|Resident Evil 3: Nemesis
+1999|co7r52|Crash Team Racing
+1999|co5pid|Pokémon Silver Version
+1999|co3ggb|Planescape: Torment
+1999|co1ybj|Quake III Arena
+1999|co802y|Half-Life: Opposing Force
+1999|co5pia|Pokémon Gold Version
+1999|co4bak|System Shock 2
+1999|co1rkc|Worms Armageddon
+1999|co1yyd|Pokémon Stadium
+1999|co2k3b|Unreal Tournament
+1999|co4qiz|Pokémon Snap
+1999|co1y79|Tony Hawk's Pro Skater
+1999|co7jt6|Crazy Taxi
+1999|coc53l|Driver
+1999|co2r6q|RollerCoaster Tycoon
+1999|co3ktq|Spyro 2: Ripto's Rage!
+1999|co20af|Gran Turismo 2
+1999|co3wj7|Star Wars: Episode I - Racer
+1999|co81im|Rayman 2: The Great Escape
+1999|co5vwq|The Longest Journey
+1999|co289i|Donkey Kong 64
+1999|co1yal|Legacy of Kain: Soul Reaver
+1999|co530k|Dino Crisis
+1999|co2q3l|Medal of Honor
+1999|co88lw|Command & Conquer: Tiberian Sun
+1999|co1o4e|SimCity 3000
+1999|co22na|Dungeon Keeper 2
+1999|co3hbt|Tomb Raider: The Last Revelation
+1999|co21yt|Mario Party 2
+1999|co3wmr|Shenmue
+1999|co3wv5|Toy Story 2: Buzz Lightyear to the Rescue!
+1999|co1oj7|Chrono Cross
+1999|co55sp|Disney's Tarzan
+1999|co84r8|Tekken Tag Tournament
+1999|co1z4y|Pokémon Pinball
+1999|co1y7j|Syphon Filter
+1999|co1n29|Re-Volt
+1999|co2gzc|Ape Escape
+1999|co2f4d|Commandos: Beyond the Call of Duty
+1999|co7k5d|Bugs Bunny: Lost in Time
+1999|co209a|Need for Speed: High Stakes
+1999|co1ui5|Yu-Gi-Oh! Forbidden Memories
+1999|co1n2k|Digimon World
+1999|co4pan|The Legend of Dragoon
+1999|coba6s|Star Wars: Episode I - The Phantom Menace
+1999|co6xs1|LEGO Racers
+1999|co7txl|Parasite Eve II
+1999|co6t3o|Dead or Alive 2
+1999|co898j|Persona 2: Innocent Sin
+1999|co2lfe|Pharaoh
+1999|co4l1t|Aliens versus Predator
+1999|coc6i8|Homeworld
+1999|coc32j|Team Fortress Classic
+1999|co2eya|Garou: Mark of the Wolves
+1999|co2uk5|Mario Golf
+1999|co2s8n|Metal Gear Solid: VR Missions
+1999|co3wp5|Sid Meier's Alpha Centauri
+1999|co31ar|Pepsiman
+1999|co9aej|Midtown Madness
+1999|co7l0k|Jet Force Gemini
+1999|coa3h5|Sim Theme Park
+1999|co28qh|Jagged Alliance 2
+1999|co2dk3|Delta Force 2
+1999|co2f1k|Virtua Tennis
+1999|coaydo|Legend of Mana
+2000|co3gfq|Diablo II
+2000|co2unc|Final Fantasy IX
+2000|co3pah|The Legend of Zelda: Majora's Mask
+2000|cocc3x|Deus Ex
+2000|coc32b|Counter-Strike
+2000|co71yr|Baldur's Gate II: Shadows of Amn
+2000|co8j9a|The Sims
+2000|coar4c|Command & Conquer: Red Alert 2
+2000|co1y77|Tony Hawk's Pro Skater 2
+2000|co4bkw|Hitman: Codename 47
+2000|co2xxq|Spider-Man
+2000|co1qda|Paper Mario
+2000|co9bt7|Need for Speed: Porsche Unleashed
+2000|co7t4m|Spyro: Year of the Dragon
+2000|cobu6p|Metal Slug 3
+2000|cobhr9|Crash Bash
+2000|co4w07|Pokémon Stadium 2
+2000|co77xv|Perfect Dark
+2000|co6c1w|Banjo-Tooie
+2000|co8qbu|Dino Crisis 2
+2000|co2bwl|American McGee's Alice
+2000|co698n|Thief II: The Metal Age
+2000|co7jjl|Colin McRae Rally 2.0
+2000|co2311|Escape from Monkey Island
+2000|co8yzl|The Operative: No One Lives Forever
+2000|co5xso|Soldier of Fortune
+2000|co870e|Marvel vs. Capcom 2: New Age of Heroes
+2000|co6djx|Mario Tennis
+2000|co1wcz|Kirby 64: The Crystal Shards
+2000|co1t8h|Icewind Dale
+2000|co7t4j|Driver 2: Back on the Streets
+2000|co21yu|Mario Party 3
+2000|co3h20|Tomb Raider: Chronicles
+2000|co2mmm|Project I.G.I.: I'm Going In
+2000|co558j|Mega Man X5
+2000|co2rso|Vagrant Story
+2000|co2gft|Syphon Filter 2
+2000|co8yzk|Medal of Honor: Underground
+2000|co6opw|Breath of Fire IV
+2000|cod3ga|Dark Cloud
+2000|co2vzn|Resident Evil Code: Veronica
+2000|co3tp5|Resident Evil Survivor
+2000|co7nl9|Vampire: The Masquerade - Redemption
+2000|co255w|MDK2
+2000|co86jc|Shogun: Total War
+2000|co2f37|Tenchu 2: Birth of the Stealth Assassins
+2000|co21ek|Nox
+2000|co2sb2|Grandia II
+2000|co1tan|FIFA 2001: Major League Soccer
+2000|co4qgc|Wario Land 3
+2000|co7k5e|Bugs Bunny & Taz: Time Busters
+2000|co1tji|MediEvil II
+2000|co6k6n|Persona 2: Eternal Punishment
+2000|co2hln|Rune
+2000|co1ywa|Pokémon Puzzle League
+2000|co2f8i|Jackie Chan: Stuntmaster
+2000|co1zoo|Carmageddon TDR 2000
+2000|co5hul|Hogs of War
+2000|co2rxs|Zeus: Master of Olympus
+2000|co1p36|TimeSplitters
+2000|co86yp|Disney's 102 Dalmatians: Puppies to the Rescue
+2000|co2ojm|Skies of Arcadia
+2000|cocck5|WWF SmackDown!
+2000|cocck6|WWF SmackDown! 2: Know Your Role
+2000|co9elj|The King of Fighters 2000
+2000|coctc7|Metal Gear: Ghost Babel
+2000|co9232|SSX
+2000|co6t3f|Midtown Madness 2
+2000|co27s6|Elasto Mania
+2000|coav0d|Star Wars: Episode I - Jedi Power Battles
+2000|co8j85|Fear Effect
+2000|co2e9c|Star Trek: Voyager - Elite Force
+2001|co3wb2|Max Payne
+2001|co2lb8|Grand Theft Auto III
+2001|co2vyg|Silent Hill 2
+2001|co21yv|Super Smash Bros. Melee
+2001|co1tr1|Final Fantasy X
+2001|co5e1c|Metal Gear Solid 2: Sons of Liberty
+2001|co2r2r|Halo: Combat Evolved
+2001|co1xzr|Return to Castle Wolfenstein
+2001|co25r2|Gothic
+2001|co802z|Half-Life: Blue Shift
+2001|co9ck7|Devil May Cry
+2001|co1w7q|Jak and Daxter: The Precursor Legacy
+2001|co3jh0|Harry Potter and the Sorcerer's Stone
+2001|co3r78|Ico
+2001|co2nj3|Tony Hawk's Pro Skater 3
+2001|co7nlk|Serious Sam: The First Encounter
+2001|co1wr1|Luigi's Mansion
+2001|co7nln|Stronghold
+2001|co2tw0|The Legend of Zelda: Oracle of Seasons
+2001|co55ex|Crash Bandicoot: The Wrath of Cortex
+2001|co7o0u|Mario Kart: Super Circuit
+2001|cobofe|Tekken 4
+2001|cobqpd|Sonic Adventure 2
+2001|co6nqg|Pikmin
+2001|co1otp|Commandos 2: Men of Courage
+2001|co2jvj|Sid Meier's Civilization III
+2001|co2tw1|The Legend of Zelda: Oracle of Ages
+2001|co48x2|Red Faction
+2001|co1xjg|Worms World Party
+2001|co22rm|Empire Earth
+2001|co1uq6|Conker's Bad Fur Day
+2001|co1uca|Golden Sun
+2001|cocjzm|Black & White
+2001|cobbep|RuneScape
+2001|co26ed|Arcanum: of Steamworks and Magick Obscura
+2001|cob9nu|Advance Wars
+2001|co5xru|Gran Turismo 3: A-Spec
+2001|co1upk|Sonic Advance
+2001|cobcr5|Castlevania: Circle of the Moon
+2001|co93d6|Legacy of Kain: Soul Reaver 2
+2001|co1ybr|Fallout Tactics: Brotherhood of Steel
+2001|co22xz|Desperados: Wanted Dead or Alive
+2001|co4r26|Onimusha: Warlords
+2001|co22u7|Zoo Tycoon
+2001|co2eh6|Aliens versus Predator 2
+2001|co2lab|Spider-Man 2: Enter Electro
+2001|co2raf|Shenmue II
+2001|co1tay|Baldur's Gate: Dark Alliance
+2001|co2lcb|Oni
+2001|co1zuh|Clive Barker's Undying
+2001|co1ygn|Tom Clancy's Ghost Recon
+2001|co1wpx|Wario Land 4
+2001|co558x|Mega Man X6
+2001|co2eki|NBA Street
+2001|co2vai|FIFA Soccer 2002: Major League Soccer
+2001|co2sup|SSX Tricky
+2001|coca14|Operation Flashpoint: Cold War Crisis
+2001|co9jki|Fatal Frame
+2001|co7nll|Cossacks: European Wars
+2001|co3wi6|Myst III: Exile
+2001|co7nlh|Star Wars: Galactic Battlegrounds
+2001|codxlq|Mega Man Battle Network
+2001|co9v76|Star Wars: Rogue Squadron II - Rogue Leader
+2001|co2234|Runaway: A Road Adventure
+2001|co48x8|The Simpsons: Road Rage
+2001|co2hl1|Tropico
+2001|co1wc4|Alone in the Dark: The New Nightmare
+2001|co1qjb|Ikaruga
+2001|co2zfm|Digimon Rumble Arena
+2001|co2au3|Dead or Alive 3
+2001|co6e7x|Burnout
+2001|cobyl9|Rez
+2002|co2lbb|Grand Theft Auto: Vice City
+2002|co1xuq|Warcraft III: Reign of Chaos
+2002|co1qrt|Mafia
+2002|co3ohz|The Legend of Zelda: The Wind Waker
+2002|co3w4w|Metroid Prime
+2002|co2knd|The Elder Scrolls III: Morrowind
+2002|cob8q1|Super Mario Sunshine
+2002|co907c|Age of Mythology
+2002|co25ag|Gothic II
+2002|cod9y3|Hitman 2: Silent Assassin
+2002|co95ri|Tom Clancy's Splinter Cell
+2002|co1zhq|Pokémon Ruby Version
+2002|co7nlr|Medal of Honor: Allied Assault
+2002|co86zw|Syberia
+2002|co1y67|Star Wars: Jedi Knight II - Jedi Outcast
+2002|co3w49|Metroid Fusion
+2002|co1zhp|Pokémon Sapphire Version
+2002|co1oym|Ratchet & Clank
+2002|co20dl|Harry Potter and the Chamber of Secrets
+2002|co2098|Need for Speed: Hot Pursuit 2
+2002|co1xb2|Battlefield 1942
+2002|co2vz8|Resident Evil
+2002|co1t13|Neverwinter Nights
+2002|cody3s|Heroes of Might and Magic IV
+2002|co62a6|SoulCalibur II
+2002|co2e35|Serious Sam: The Second Encounter
+2002|co7nlx|Stronghold Crusader
+2002|co1p0r|Sly Cooper and the Thievius Raccoonus
+2002|co48wx|Tony Hawk's Pro Skater 4
+2002|co2dws|RollerCoaster Tycoon 2
+2002|co1p17|Spider-Man
+2002|co1ot8|BloodRayne
+2002|cod74h|The Lord of the Rings: The Two Towers
+2002|co2w3w|Resident Evil Zero
+2002|cob1vn|TimeSplitters 2
+2002|co2acz|Unreal Tournament 2003
+2002|co30sk|Medal of Honor: Frontline
+2002|co2348|Dungeon Siege
+2002|co26dt|James Bond 007: Nightfire
+2002|cob9a6|Castlevania: Harmony of Dissonance
+2002|co1pek|Star Fox Adventures
+2002|co3wl8|No One Lives Forever 2: A Spy in H.A.R.M.'s Way
+2002|co2jxh|Mario Party 4
+2002|co1ox7|Metal Slug 4
+2002|co1wcd|Kirby: Nightmare in Dream Land
+2002|co1sa8|Eternal Darkness: Sanity's Requiem
+2002|co20kf|Mortal Kombat: Deadly Alliance
+2002|co3ttg|Dragon Ball Z: Budokai
+2002|co25rt|Golden Sun: The Lost Age
+2002|co20ig|Command & Conquer: Renegade
+2002|cobkv1|Mega Man Zero
+2002|co2il9|Medieval: Total War
+2002|co1t8o|Icewind Dale II
+2002|co8q0q|Soldier of Fortune II: Double Helix
+2002|co1p2p|The Lord of the Rings: The Fellowship of the Ring
+2002|co2zpp|Arx Fatalis
+2002|co3yd5|Red Faction II
+2002|co1zv8|Sonic Advance 2
+2002|co1u9g|Dragon Ball Z: The Legacy of Goku
+2002|cocs4e|Ragnarok Online
+2002|co87hw|Jet Set Radio Future
+2002|co2pmn|Burnout 2: Point of Impact
+2002|co26ey|Divine Divinity
+2002|co3yly|Robin Hood: The Legend of Sherwood
+2002|co1p32|The Thing
+2002|co9gcv|Duke Nukem: Manhattan Project
+2002|co2h0w|Enclave
+2002|co22lv|Disciples II: Dark Prophecy
+2002|co1otn|Colin McRae Rally 3
+2002|cobag0|Fire Emblem: Fuuin no Tsurugi
+2002|co2euz|2002 FIFA World Cup
+2002|co3qjh|Spyro: Enter the Dragonfly
+2003|co1tmz|Star Wars: Knights of the Old Republic
+2003|co2lcl|Max Payne 2: The Fall of Max Payne
+2003|co2n19|Call of Duty
+2003|co209g|Need for Speed: Underground
+2003|co4t8l|Prince of Persia: The Sands of Time
+2003|co3kol|Silent Hill 3
+2003|co5c44|Star Wars: Jedi Knight - Jedi Academy
+2003|co2n6b|Beyond Good & Evil
+2003|co7ndu|Mario Kart: Double Dash!!
+2003|co2uk7|The Simpsons: Hit & Run
+2003|co8fqo|Postal 2
+2003|co20of|The Lord of the Rings: The Return of the King
+2003|co1nyd|Command & Conquer: Generals
+2003|co2lcm|Manhunt
+2003|co3diu|Devil May Cry 2
+2003|co9olx|Sonic Heroes
+2003|cob947|Castlevania: Aria of Sorrow
+2003|co2agi|Jak II
+2003|coc51y|SimCity 4
+2003|co2x4s|Final Fantasy X-2
+2003|coba9f|Mario & Luigi: Superstar Saga
+2003|co2aya|Rise of Nations
+2003|co230n|Ratchet & Clank: Going Commando
+2003|co2g2b|Tony Hawk's Underground
+2003|co7nn4|Neighbours from Hell
+2003|co1oum|Enter the Matrix
+2003|cob8fn|Final Fantasy Tactics Advance
+2003|co87no|XIII
+2003|cobbmr|Fire Emblem
+2003|co3jky|Rayman 3: Hoodlum Havoc
+2003|coar05|Freedom Fighters
+2003|co2tpe|Pokémon Colosseum
+2003|co3iyp|SpongeBob SquarePants: Battle for Bikini Bottom
+2003|co1peo|Tales of Symphonia
+2003|coboyb|Deus Ex: Invisible War
+2003|co3lq1|Tomb Raider: The Angel of Darkness
+2003|co1wpz|WarioWare, Inc.: Mega Microgame$!
+2003|co1p3n|True Crime: Streets of LA
+2003|co1xjk|Worms 3D
+2003|cociug|Eve Online
+2003|co25zj|Saya no Uta
+2003|co2u6y|Medal of Honor: Rising Sun
+2003|co1v0a|Broken Sword: The Sleeping Dragon
+2003|co1o4m|SSX 3
+2003|co1v0d|Commandos 3: Destination Berlin
+2003|co525x|F-Zero GX
+2003|co1u7b|Dragon Ball Z: Budokai 2
+2003|co2224|Samorost
+2003|co2jxf|Mario Party 5
+2003|co6nwh|Kirby Air Ride
+2003|co25th|Metal Slug 5
+2003|co1nhg|Lineage II
+2003|co2dk5|Delta Force: Black Hawk Down
+2003|co2sym|Zuma
+2003|co211n|The Black Mirror
+2003|co3wjl|Unreal II: The Awakening
+2003|co3pya|Crash Nitro Kart
+2003|co20dn|Harry Potter: Quidditch World Cup
+2003|co24qi|Legacy of Kain: Defiance
+2003|co3gum|Alien Shooter
+2003|co2o9j|Day of Defeat
+2003|co1r8d|I.G.I.-2: Covert Strike
+2003|co2ibd|Freelancer
+2003|co6nqo|Viewtiful Joe
+2003|co2w5p|Resident Evil Outbreak
+2003|coc44n|Wolfenstein: Enemy Territory
+2003|co3gma|SpellForce: The Order of Dawn
+2003|co691j|FIFA Soccer 2004
+2003|co1ov0|Fatal Frame II: Crimson Butterfly
+2003|co4agx|Drakengard
+2003|co45j9|Pirates of the Caribbean
+2003|co4ico|WWE Smackdown! Here Comes the Pain
+2004|co2lb9|Grand Theft Auto: San Andreas
+2004|co1nmw|Half-Life 2
+2004|co5ei5|Metal Gear Solid 3: Snake Eater
+2004|co2l7z|World of Warcraft
+2004|co209h|Need for Speed: Underground 2
+2004|co1qrj|Star Wars: Knights of the Old Republic II - The Sith Lords
+2004|co1x77|Halo 2
+2004|co2n14|Vampire: The Masquerade - Bloodlines
+2004|co25us|Paper Mario: The Thousand-Year Door
+2004|co1vpf|Far Cry
+2004|co1ziq|Pokémon FireRed Version
+2004|co3dm5|The Sims 2
+2004|co9x1a|Prince of Persia: Warrior Within
+2004|co1txv|Counter-Strike: Source
+2004|co8pgw|Garry's Mod
+2004|co1v3n|Doom 3
+2004|co3nsk|The Legend of Zelda: The Minish Cap
+2004|co2h1z|Star Wars: Battlefront
+2004|co2q4c|Fable
+2004|co1ovw|Hitman: Contracts
+2004|co1zt9|Rome: Total War
+2004|co1vci|Metroid: Zero Mission
+2004|co2vyk|Silent Hill 4: The Room
+2004|co1zip|Pokémon LeafGreen Version
+2004|co2nc6|Spider-Man 2
+2004|co1tx3|Counter-Strike: Condition Zero
+2004|co20og|The Lord of the Rings: The Battle for Middle-earth
+2004|co9eos|Tom Clancy's Splinter Cell: Pandora Tomorrow
+2004|co1y53|Burnout 3: Takedown
+2004|co2u80|Super Mario 64 DS
+2004|co1wep|Warhammer 40,000: Dawn of War
+2004|co6kks|Jak 3
+2004|co3wjn|Syberia II
+2004|co1oyn|Ratchet & Clank: Up Your Arsenal
+2004|co97i2|FlatOut
+2004|co20dp|Harry Potter and the Prisoner of Azkaban
+2004|cobbn6|Metroid Prime 2: Echoes
+2004|co1p3f|Tony Hawk's Underground 2
+2004|co1yk9|Medal of Honor: Pacific Assault
+2004|co1mp7|The Chronicles of Riddick: Escape from Butcher Bay
+2004|co2b98|Painkiller
+2004|cobcx5|Sly 2: Band of Thieves
+2004|co6dfo|Dragon Ball Z: Budokai 3
+2004|co67mq|Katamari Damacy
+2004|co25q4|Fire Emblem: The Sacred Stones
+2004|co2rom|Thief: Deadly Shadows
+2004|co7cty|Cave Story
+2004|co55if|Crash Twinsanity
+2004|co2wrx|Kingdom Hearts: Chain of Memories
+2004|co7vf2|Dragon Quest VIII: Journey of the Cursed King
+2004|co3ko7|Killzone
+2004|co1rjq|Sid Meier's Pirates!
+2004|co3w0i|RollerCoaster Tycoon 3
+2004|co5y6q|Pikmin 2
+2004|co1xb1|Battlefield Vietnam
+2004|co20ky|Mortal Kombat: Deception
+2004|co1w9u|Kirby & the Amazing Mirror
+2004|co2u81|Sacred
+2004|co4b7s|WarioWare: Touched!
+2004|co1oue|Driv3r
+2004|co81f2|Yume Nikki
+2004|co1v8c|Metal Gear Solid: The Twin Snakes
+2004|co9x12|Neighbours from Hell 2: On Vacation
+2004|co2lcn|Red Dead Revolver
+2004|co9xme|Def Jam: Fight for NY
+2004|co4agb|The Suffering
+2004|co691k|FIFA Soccer 2005
+2004|co1p2u|The Punisher
+2004|co9824|ObsCure
+2004|co1ot9|BloodRayne 2
+2004|co4qts|Onimusha 3: Demon Siege
+2004|co1pee|Shrek 2
+2005|co2wk8|Resident Evil 4
+2005|co1ozz|Shadow of the Colossus
+2005|co3acf|Call of Duty 2
+2005|co3ddc|God of War
+2005|co209j|Need for Speed: Most Wanted
+2005|co30t1|Kingdom Hearts II
+2005|cob1g4|Star Wars: Battlefront II
+2005|co1utk|F.E.A.R.
+2005|co4ta0|Prince of Persia: The Two Thrones
+2005|co1xy6|Age of Empires III
+2005|cob7ms|Psychonauts
+2005|co3rhh|Indigo Prophecy
+2005|cob9rx|Mario Kart DS
+2005|co1u6u|Devil May Cry 3: Dante's Awakening
+2005|coamhg|Tom Clancy's Splinter Cell: Chaos Theory
+2005|co2nal|Battlefield 2
+2005|co1rjp|Sid Meier's Civilization IV
+2005|co2au4|Star Wars: Republic Commando
+2005|co4930|LEGO Star Wars: The Video Game
+2005|co1o1t|Quake 4
+2005|co2lbg|Grand Theft Auto: Liberty City Stories
+2005|co2eis|Condemned: Criminal Origins
+2005|co2r9u|Serious Sam II
+2005|co2rry|Ultimate Spider-Man
+2005|co20dq|Harry Potter and the Goblet of Fire
+2005|co3xuh|SWAT 4
+2005|co3wms|Animal Crossing: Wild World
+2005|co28op|Gun
+2005|co25r5|Half-Life 2: Lost Coast
+2005|co1owf|Peter Jackson's King Kong: The Official Game of the Movie
+2005|co4kmb|SoulCalibur III
+2005|co1x4v|Call of Cthulhu: Dark Corners of the Earth
+2005|coba41|Mario & Luigi: Partners in Time
+2005|co50cc|The Movies
+2005|co1ofh|Fire Emblem: Path of Radiance
+2005|co1wa0|Guitar Hero
+2005|co1oyo|Ratchet: Deadlocked
+2005|co1p3c|Tony Hawk's American Wasteland
+2005|co21x1|Jade Empire
+2005|cob9z0|Castlevania: Dawn of Sorrow
+2005|coay80|Guild Wars
+2005|co2nhp|Burnout Revenge
+2005|co1up3|Shadow the Hedgehog
+2005|co1p0q|Sly 3: Honor Among Thieves
+2005|co21em|Pokémon Mystery Dungeon: Red Rescue Team
+2005|co21s3|TimeSplitters: Future Perfect
+2005|co1zk4|Pokémon XD: Gale of Darkness
+2005|co28fb|Brothers in Arms: Road to Hill 30
+2005|co1xd3|Super Mario Strikers
+2005|co8ey2|Samorost 2
+2005|co1u9x|Dragon Ball Z: Budokai Tenkaichi
+2005|co3zfe|Sonic Rush
+2005|co1p3i|Total Overdose
+2005|co2d1g|Madagascar
+2005|co1yyk|Pokémon Mystery Dungeon: Blue Rescue Team
+2005|co1p2r|The Matrix: Path of Neo
+2005|co7ocb|Crash Tag Team Racing
+2005|co2347|Dungeon Siege II
+2005|co1p0u|Sniper Elite
+2005|co1p1m|Star Wars: Episode III - Revenge of the Sith
+2005|co222h|Still Life
+2005|co2079|FIFA Soccer 06
+2005|co20ld|Mortal Kombat: Shaolin Monks
+2005|co1vgu|Black & White 2
+2005|co610o|Day of Defeat: Source
+2005|co20b8|FIFA Street
+2005|cocrp4|Brothers in Arms: Earned in Blood
+2005|co3b67|Call of Duty 2: Big Red One
+2005|co29tp|Yakuza
+2005|co1umj|Destroy All Humans!
+2005|co2yzp|The Warriors
+2005|co2594|Club Penguin
+2006|co8fpz|The Elder Scrolls IV: Oblivion
+2006|co9c5r|Half-Life 2: Episode One
+2006|co3mtv|The Legend of Zelda: Twilight Princess
+2006|co2dm6|Hitman: Blood Money
+2006|co209k|Need for Speed: Carbon
+2006|co8rkr|Gears of War
+2006|cociyw|Roblox
+2006|co3vge|Wii Sports
+2006|co21rm|New Super Mario Bros.
+2006|cocd6z|Bully
+2006|co1zht|Pokémon Diamond Version
+2006|co3rhx|Final Fantasy XII
+2006|co1wku|Call of Duty 3
+2006|co97i4|FlatOut 2
+2006|co1nnv|Tomb Raider: Legend
+2006|co2sms|Heroes of Might and Magic V
+2006|co3mpk|Ōkami
+2006|co20oh|The Lord of the Rings: The Battle for Middle-earth II
+2006|co8xje|Medieval II: Total War
+2006|co2ht7|Company of Heroes
+2006|co23t5|Dark Messiah of Might and Magic
+2006|co2lc8|Grand Theft Auto: Vice City Stories
+2006|co25oe|Gothic 3
+2006|co1zio|Pokémon Pearl Version
+2006|co20xf|Dead Rising
+2006|co55mn|Prey
+2006|co2hgu|LEGO Star Wars II: The Original Trilogy
+2006|co1z4f|Titan Quest
+2006|co1ypg|Tom Clancy's Splinter Cell: Double Agent
+2006|co1qqg|Call of Juarez
+2006|co23af|Just Cause
+2006|co2idz|Marvel: Ultimate Alliance
+2006|co97zc|Guitar Hero II
+2006|coa3qi|Mother 3
+2006|co3oy8|Dreamfall: The Longest Journey
+2006|co1ypo|Tom Clancy's Rainbow Six: Vegas
+2006|co1syd|Neverwinter Nights 2
+2006|co4dyp|The Godfather
+2006|cob07f|Winning Eleven: Pro Evolution Soccer 2007
+2006|co60u4|Final Fantasy III
+2006|co1y0j|Mortal Kombat: Armageddon
+2006|co2b4m|Resistance: Fall of Man
+2006|co207a|FIFA Soccer 07
+2006|co5mo6|Persona 3
+2006|co45g0|Lost Planet: Extreme Condition
+2006|co1u7c|Dragon Ball Z: Budokai Tenkaichi 2
+2006|co1voy|F.E.A.R. Extraction Point
+2006|cocae8|Sonic the Hedgehog
+2006|co1nrw|Star Wars: Empire at War
+2006|co25h5|Test Drive Unlimited
+2006|co8c32|Black
+2006|co1xbb|Battlefield 2142
+2006|cobwcx|Wii Play
+2006|co1z5b|Pokémon Ranger
+2006|co81iy|Rayman Raving Rabbids
+2006|co4b0v|WarioWare: Smooth Moves
+2006|co3lem|Warhammer 40,000: Dawn of War - Dark Crusade
+2006|cob9kg|Castlevania: Portrait of Ruin
+2006|cod6di|Metin2
+2006|co1iod|Flow
+2006|co2w7c|Saints Row
+2006|co3vnv|Sonic Riders
+2006|co55n7|God Hand
+2006|co1z85|Pokémon Battle Revolution
+2006|co1yht|Tom Clancy's Ghost Recon Advanced Warfighter
+2006|co1pn3|Daxter
+2006|co20b2|FIFA Street 2
+2006|co4kc7|WWE SmackDown vs. Raw 2007
+2006|co1ozp|Scarface: The World Is Yours
+2006|co4385|Kirby: Squeak Squad
+2006|co1pnk|LocoRoco
+2006|co432t|The Blackwell Legacy
+2007|coay61|Portal
+2007|co2mli|BioShock
+2007|co1x7o|Mass Effect
+2007|co1wko|Call of Duty 4: Modern Warfare
+2007|co1rrw|Assassin's Creed
+2007|co2mw2|Half-Life 2: Episode Two
+2007|co21ro|Super Mario Galaxy
+2007|co1tp7|Uncharted: Drake's Fortune
+2007|co3dik|God of War II
+2007|co6rzl|Team Fortress 2
+2007|co1xhc|Halo 3
+2007|co1xrx|The Witcher
+2007|co2on1|Crysis
+2007|coa4s4|S.T.A.L.K.E.R.: Shadow of Chernobyl
+2007|co1qrr|LEGO Star Wars: The Complete Saga
+2007|co1wqm|Guitar Hero III: Legends of Rock
+2007|co3ocu|The Legend of Zelda: Phantom Hourglass
+2007|co3r52|Dragon Ball Z: Budokai Tenkaichi 3
+2007|co209l|Need for Speed: ProStreet
+2007|coaesz|Tomb Raider: Anniversary
+2007|co8a4m|Osu!
+2007|co2qnx|Medal of Honor: Airborne
+2007|co1qqd|Command & Conquer 3: Tiberium Wars
+2007|coc6k5|Professor Layton and the Curious Village
+2007|coba44|Super Paper Mario
+2007|cobo7r|Tekken 6
+2007|co1trb|Crisis Core: Final Fantasy VII
+2007|co247s|Overlord
+2007|co44f7|Kane & Lynch: Dead Men
+2007|co8542|Ratchet & Clank Future: Tools of Destruction
+2007|co2sje|Unreal Tournament III
+2007|cobaun|Metroid Prime 3: Corruption
+2007|co2vyq|Silent Hill: Origins
+2007|co5z8n|Apollo Justice: Ace Attorney
+2007|cobloo|No More Heroes
+2007|co5rub|The Lord of the Rings Online
+2007|co20dt|Harry Potter and the Order of the Phoenix
+2007|co2nc4|Spider-Man 3
+2007|coba2w|Mario Party 8
+2007|coajt4|Peggle
+2007|co5cv8|Crash of the Titans
+2007|co2ma9|The Simpsons Game
+2007|co20bb|Rock Band
+2007|co2k37|TimeShift
+2007|co2lcs|Manhunt 2
+2007|co1ya0|Clive Barker's Jericho
+2007|cobauy|Professor Layton and the Diabolical Box
+2007|co1n67|The World Ends with You
+2007|co1vow|F.E.A.R. Perseus Mandate
+2007|co2f4c|Colin McRae: Dirt
+2007|co4eii|The Darkness
+2007|co71g4|FIFA Soccer 08
+2007|co1w65|Crackdown
+2007|co85jk|Penumbra: Overture
+2007|co2y76|Final Fantasy IV
+2007|coba90|Mario Party DS
+2007|coankv|Ratchet & Clank: Size Matters
+2007|cobb09|Fire Emblem: Radiant Dawn
+2007|co30sq|Kingdom Hearts Re:Chain of Memories
+2007|co1u7e|Stranglehold
+2007|co2jpd|Supreme Commander
+2007|co218m|Hellgate: London
+2007|co5vzk|Pro Evolution Soccer 2008
+2007|co220c|Mario Strikers Charged
+2007|co6hns|Skate
+2007|co9f5i|Hotel Dusk: Room 215
+2007|co2w7o|Resident Evil: The Umbrella Chronicles
+2007|co2cpm|World in Conflict
+2007|co1wvp|Mario & Sonic at the Olympic Games
+2007|co2o00|Transformers: The Game
+2007|cobe8f|Patapon
+2007|co21mo|Two Worlds
+2008|co2lbv|Grand Theft Auto IV
+2008|co1ycw|Fallout 3
+2008|co2g7w|Dead Space
+2008|co1wl8|Call of Duty: World at War
+2008|co5gbw|Mirror's Edge
+2008|co1qrm|Left 4 Dead
+2008|co5eju|Metal Gear Solid 4: Guns of the Patriots
+2008|co25ni|Braid
+2008|co214e|Mario Kart Wii
+2008|co221w|Super Smash Bros. Brawl
+2008|co1vpo|Far Cry 2
+2008|co28p7|Burnout Paradise
+2008|co1u6n|Devil May Cry 4
+2008|co25xx|Star Wars: The Force Unleashed
+2008|co28gg|Gears of War 2
+2008|co2ac9|Spore
+2008|co2bva|Prince of Persia
+2008|coaskv|Castle Crashers
+2008|co24jz|World of Goo
+2008|co3dip|God of War: Chains of Olympus
+2008|co1yt7|Saints Row 2
+2008|co209n|Need for Speed: Undercover
+2008|co1qrn|LEGO Batman: The Videogame
+2008|co1y2h|Fable II
+2008|co4p0f|LittleBigPlanet
+2008|co1u07|Persona 4
+2008|co1voc|Tomb Raider: Underworld
+2008|co5pz9|S.T.A.L.K.E.R.: Clear Sky
+2008|co2on4|Crysis Warhead
+2008|co4w36|LEGO Indiana Jones: The Original Adventures
+2008|co3m4l|Command & Conquer: Red Alert 3
+2008|co1w4t|Street Fighter IV
+2008|co2vyn|Silent Hill: Homecoming
+2008|co1xbe|Battlefield: Bad Company
+2008|co3o2w|Race Driver: Grid
+2008|co1yps|Tom Clancy's Rainbow Six: Vegas 2
+2008|co1ud3|Audiosurf
+2008|bvmjjiorjpcclmdorauw|Valkyria Chronicles
+2008|co5ujz|Spider-Man: Web of Shadows
+2008|co2v6p|Sonic Unleashed
+2008|co1wng|Guitar Hero World Tour
+2008|co2egl|Mount & Blade
+2008|co9ay2|SoulCalibur IV
+2008|co1wp9|Rock Band 2
+2008|co39vd|Resistance 2
+2008|co5x88|Army of Two
+2008|co1x4h|Ratchet & Clank Future: Quest for Booty
+2008|co1u9d|Naruto: Ultimate Ninja Storm
+2008|cobav0|Professor Layton and the Unwound Future
+2008|co2073|FIFA Soccer 09
+2008|co85wr|Alone in the Dark
+2008|cob9km|Castlevania: Order of Ecclesia
+2008|cobaaw|Animal Crossing: City Folk
+2008|co28fa|Brothers in Arms: Hell's Highway
+2008|co3g9j|Kirby Super Star Ultra
+2008|co1y13|Mortal Kombat vs. DC Universe
+2008|co24py|King's Bounty: The Legend
+2008|co8hw6|Dark Sector
+2008|co85jj|Penumbra: Black Plague
+2008|co3dvu|James Bond 007: Quantum of Solace
+2008|co5vzo|Pro Evolution Soccer 2009
+2008|co2sjb|Turok
+2008|co1quo|Warhammer 40,000: Dawn of War - Soulstorm
+2008|cobx93|Rhythm Heaven
+2008|co205i|Dissidia Final Fantasy
+2008|co3n2m|Crash: Mind Over Mutant
+2008|co90ny|Fire Emblem: Shadow Dragon
+2008|co2io6|Mercenaries 2: World in Flames
+2008|co53lc|Guitar Hero: Aerosmith
+2008|co1pa6|TrackMania Nations Forever
+2008|co2lcu|Midnight Club: Los Angeles
+2008|cob9eg|Mega Man 9
+2009|co1rcf|Assassin's Creed II
+2009|co1voj|Batman: Arkham Asylum
+2009|co1tnb|Uncharted 2: Among Thieves
+2009|co2mvs|Dragon Age: Origins
+2009|co3cwt|Call of Duty: Modern Warfare 2
+2009|co1y2f|Left 4 Dead 2
+2009|co20tx|Borderlands
+2009|coc99o|League of Legends
+2009|cobtgs|Resident Evil 5
+2009|co69id|Plants vs. Zombies
+2009|coavu6|The Sims 3
+2009|co8nf4|Bayonetta
+2009|co27lo|Machinarium
+2009|coboys|Final Fantasy XIII
+2009|co1ql2|Prototype
+2009|co1xhh|Halo 3: ODST
+2009|co27sk|Demon's Souls
+2009|co1z59|Pokémon SoulSilver Version
+2009|co525t|Infamous
+2009|co5ff7|Steins;Gate
+2009|co1z57|Pokémon HeartGold Version
+2009|co21tj|New Super Mario Bros. Wii
+2009|co1uts|F.E.A.R. 2: Project Origin
+2009|co25z6|Trine
+2009|coa4r9|S.T.A.L.K.E.R.: Call of Pripyat
+2009|co1y02|Wolfenstein
+2009|co1rrn|Torchlight
+2009|co27c8|Brütal Legend
+2009|co4adm|Angry Birds
+2009|co1q8r|Flower
+2009|co209o|Need for Speed: Shift
+2009|cocdbp|Wii Sports Resort
+2009|co2pn0|Call of Juarez: Bound In Blood
+2009|co4hsz|Nine Hours, Nine Persons, Nine Doors
+2009|co3oj6|The Legend of Zelda: Spirit Tracks
+2009|co23vr|The Saboteur
+2009|co2lba|Grand Theft Auto: Chinatown Wars
+2009|co1rjd|Risen
+2009|co3j9z|Killzone 2
+2009|co2d9p|The Secret of Monkey Island: Special Edition
+2009|co214k|Empire: Total War
+2009|co2sn9|Killing Floor
+2009|co2h9b|Red Faction: Guerrilla
+2009|co6fjt|Ratchet & Clank Future: A Crack in Time
+2009|co21vr|Mario & Luigi: Bowser's Inside Story
+2009|co2hnp|Colin McRae: Dirt 2
+2009|co9qhz|Dawn of Discovery
+2009|co1wc0|Halo Wars
+2009|co3lu2|Warhammer 40,000: Dawn of War II
+2009|co31qj|Kingdom Hearts 358/2 Days
+2009|co2426|X-Men Origins: Wolverine
+2009|co2vyp|Silent Hill: Shattered Memories
+2009|co20du|Harry Potter and the Half-Blood Prince
+2009|co2072|FIFA Soccer 10
+2009|co1xia|Assassin's Creed: Bloodlines
+2009|co20oj|The Lord of the Rings: Conquest
+2009|co3z3i|Pro Evolution Soccer 2010
+2009|co2o9p|The Godfather II
+2009|co2gjz|Marvel: Ultimate Alliance 2
+2009|co6up6|LEGO Indiana Jones 2: The Adventure Continues
+2009|co8bqs|The Chronicles of Riddick: Assault on Dark Athena
+2009|co4zdv|Tales of Monkey Island
+2009|co5z8q|Ace Attorney Investigations: Miles Edgeworth
+2009|co247q|Overlord II
+2009|co91qf|Forza Motorsport 3
+2009|co2ehb|Arma 2
+2009|co5x8f|Skate 2
+2009|co53lb|Guitar Hero 5
+2009|co3rej|Yakuza 3
+2009|co2j9g|King's Bounty: Armored Princess
+2009|co2e6l|James Cameron's Avatar: The Game
+2009|co2q8p|Ghostbusters: The Video Game
+2010|co20ac|Mass Effect 2
+2010|co2lcv|Red Dead Redemption
+2010|co1u60|Fallout: New Vegas
+2010|cocdky|Assassin's Creed Brotherhood
+2010|co1qrs|Limbo
+2010|co1wkl|Call of Duty: Black Ops
+2010|co2n13|Mafia II
+2010|co20up|Sid Meier's Civilization V
+2010|co1tnn|StarCraft II: Wings of Liberty
+2010|coaajv|Heavy Rain
+2010|co2mlj|BioShock 2
+2010|co2dft|Alan Wake
+2010|co21tl|Super Mario Galaxy 2
+2010|coctol|Metro 2033
+2010|co276m|Super Meat Boy
+2010|co3koi|God of War III
+2010|co1xha|Halo: Reach
+2010|co1xbi|Battlefield: Bad Company 2
+2010|co1qq5|Amnesia: The Dark Descent
+2010|co1qri|Just Cause 2
+2010|co29t0|Darksiders
+2010|co2h9s|Need for Speed: Hot Pursuit
+2010|co1y8y|Mount & Blade: Warband
+2010|co1z1x|Pokémon Black Version
+2010|co1n1w|Danganronpa: Trigger Happy Havoc
+2010|co1ypl|Tom Clancy's Splinter Cell: Conviction
+2010|co3jhe|Medal of Honor
+2010|co25xw|Star Wars: The Force Unleashed II
+2010|co1z21|Pokémon White Version
+2010|co231s|Fable III
+2010|co1r7l|Singularity
+2010|co3dio|God of War: Ghost of Sparta
+2010|co2i0q|Prince of Persia: The Forgotten Sands
+2010|co24l9|Vanquish
+2010|co28oa|Dante's Inferno
+2010|co2gzw|Dead Rising 2
+2010|co2slv|Castlevania: Lords of Shadow
+2010|coawb5|Metal Gear Solid: Peace Walker
+2010|co1qrp|LEGO Harry Potter: Years 1-4
+2010|coczfb|Enslaved: Odyssey to the West
+2010|co1wf4|Donkey Kong Country Returns
+2010|co4ieg|VVVVVV
+2010|co2lcw|Red Dead Redemption: Undead Nightmare
+2010|co2a29|Aliens vs. Predator
+2010|co2ych|Kingdom Hearts Birth by Sleep
+2010|co4azn|Blur
+2010|co25mo|Alpha Protocol
+2010|co2xiv|Spider-Man: Shattered Dimensions
+2010|coc8ap|Xenoblade Chronicles
+2010|co1o4l|Skate 3
+2010|coa7yf|Kane & Lynch 2: Dog Days
+2010|co2071|FIFA Soccer 11
+2010|coapbf|Nier
+2010|co1vod|Lara Croft and the Guardian of Light
+2010|co2bw4|Split/Second
+2010|co5z46|Back to the Future: The Game
+2010|co554v|Fruit Ninja
+2010|co4wdr|Sonic Colors
+2010|co2e42|Sniper: Ghost Warrior
+2010|co2ssk|Naruto Shippuden: Ultimate Ninja Storm 2
+2010|co25f2|Shank
+2010|co2yj9|Ghost Trick: Phantom Detective
+2010|co21dg|Napoleon: Total War
+2010|co3z3j|Pro Evolution Soccer 2011
+2010|co2eiv|Costume Quest
+2010|co20a9|Need for Speed: World
+2010|co49nr|Cut the Rope
+2010|co8blu|Monkey Island 2 Special Edition: LeChuck's Revenge
+2010|cod9rh|Kirby's Epic Yarn
+2010|co20kx|Arcania: Gothic 4
+2010|co9a64|Transformers: War for Cybertron
+2010|cobc4u|Metroid: Other M
+2011|co1rs4|Portal 2
+2011|cocs1l|The Elder Scrolls V: Skyrim
+2011|co1voh|Batman: Arkham City
+2011|coa77e|Minecraft: Java Edition
+2011|co1x78|Dark Souls
+2011|co1tp8|Uncharted 3: Drake's Deception
+2011|co1wy4|The Witcher 2: Assassins of Kings
+2011|co1xih|Assassin's Creed Revelations
+2011|co1wkn|Call of Duty: Modern Warfare 3
+2011|co20xq|Dead Space 2
+2011|co1xbu|Battlefield 3
+2011|coaamg|Terraria
+2011|co1rd2|Deus Ex: Human Revolution
+2011|co2ldn|L.A. Noire
+2011|co1qlj|Bastion
+2011|co2634|Saints Row: The Third
+2011|co2mw1|Dragon Age II
+2011|co2on2|Crysis 2
+2011|co3lym|Dead Island
+2011|co600u|The Legend of Zelda: Ocarina of Time 3D
+2011|co25yv|To the Moon
+2011|co20mc|Mortal Kombat
+2011|co1qll|The Binding of Isaac
+2011|co1v7k|Rayman Origins
+2011|co5wrj|The Legend of Zelda: Skyward Sword
+2011|cobab1|Super Mario 3D Land
+2011|co7abq|Bulletstorm
+2011|co2a21|Gears of War 3
+2011|co2n91|Alice: Madness Returns
+2011|co1ybv|Rage
+2011|codfo3|World of Tanks
+2011|co525u|Infamous 2
+2011|co25z7|Trine 2
+2011|co2146|Mario Kart 7
+2011|co20a4|Need for Speed: The Run
+2011|co1zvv|Sonic Generations
+2011|co20xa|Star Wars: The Old Republic
+2011|co2f1v|Duke Nukem Forever
+2011|co1utt|F.E.A.R. 3
+2011|coc25q|Dirt 3
+2011|co2j9b|Homefront
+2011|co1rbw|Ni no Kuni: Wrath of the White Witch
+2011|co1qru|Magicka
+2011|co2rpy|Total War: Shogun 2
+2011|co1tx9|Warhammer 40,000: Space Marine
+2011|co244u|Catherine
+2011|co2gdt|Driver: San Francisco
+2011|co1tr9|Final Fantasy XIII-2
+2011|co2hd4|Serious Sam 3: BFE
+2011|co2ijw|LittleBigPlanet 2
+2011|co20p9|The Lord of the Rings: War in the North
+2011|co6hah|FIFA Soccer 12
+2011|co68m7|Payday: The Heist
+2011|co2mer|Killzone 3
+2011|co2qk0|LEGO Pirates of the Caribbean: The Video Game
+2011|co1qro|LEGO Harry Potter: Years 5-7
+2011|co2qk2|LEGO Star Wars III: The Clone Wars
+2011|co2ace|Tropico 4
+2011|co1un0|Uncharted: Golden Abyss
+2011|co1qs0|Orcs Must Die!
+2011|co1sgu|Kingdom Rush
+2011|coaw1p|Jetpack Joyride
+2011|co9syc|Might & Magic: Heroes VI
+2011|co2jjv|Red Faction: Armageddon
+2011|co20a7|Need for Speed: Shift 2 Unleashed
+2011|co6g4n|Tera
+2011|co2b3y|Resistance 3
+2011|co1niy|Anno 2070
+2011|co1pxk|Brink
+2011|co2290|Forza Motorsport 4
+2011|co2fe2|Superbrothers: Sword & Sworcery EP
+2011|co2h9o|Gemini Rue
+2012|co1vpd|Far Cry 3
+2012|coabgu|Dishonored
+2012|co9ba3|Borderlands 2
+2012|co1x7q|Mass Effect 3
+2012|co2j1g|The Walking Dead
+2012|co1xii|Assassin's Creed III
+2012|coc32n|Counter-Strike: Global Offensive
+2012|co1vqp|Hotline Miami
+2012|cob9lk|Journey
+2012|co2mjo|Max Payne 3
+2012|co2l1u|Diablo III
+2012|co1wkv|Call of Duty: Black Ops II
+2012|co2acb|Spec Ops: The Line
+2012|co1qrc|Hitman: Absolution
+2012|co2e3z|Sleeping Dogs
+2012|cobgod|Resident Evil 6
+2012|co29i2|XCOM: Enemy Unknown
+2012|co1xhf|Halo 4
+2012|co1rd9|Fez
+2012|co20a5|Need for Speed: Most Wanted
+2012|co7et5|Euro Truck Simulator 2
+2012|co9chw|FTL: Faster Than Light
+2012|coaug7|Game Dev Tycoon
+2012|co25z8|Torchlight II
+2012|coct0w|Guild Wars 2
+2012|co2sfv|Mark of the Ninja
+2012|co1wi5|Darksiders II
+2012|co2eh1|Alan Wake's American Nightmare
+2012|cobcko|Fire Emblem Awakening
+2012|co2h6j|Danganronpa 2: Goodbye Despair
+2012|cob8m6|Animal Crossing: New Leaf
+2012|co20jt|Prototype 2
+2012|co1mxv|The Darkness II
+2012|co1mwa|Crusader Kings II
+2012|co2e41|Sniper Elite V2
+2012|co27bf|The Room
+2012|co54dy|Resident Evil: Revelations
+2012|co206y|FIFA Soccer 13
+2012|co20pp|LEGO The Lord of the Rings
+2012|co1mb8|Clash of Clans
+2012|co1qqn|Deponia
+2012|co25rk|Kingdoms of Amalur: Reckoning
+2012|co1z8d|Pokémon Black Version 2
+2012|co47m4|Spelunky
+2012|co21ts|New Super Mario Bros. U
+2012|co1xim|Assassin's Creed III: Liberation
+2012|co8ak5|Thomas Was Alone
+2012|co2eez|Dear Esther
+2012|co1z8e|Pokémon White Version 2
+2012|cobaah|New Super Mario Bros. 2
+2012|co2ish|Dust: An Elysian Tail
+2012|co2so4|Medal of Honor: Warfighter
+2012|co2j0q|LEGO Batman 2: DC Super Heroes
+2012|co253v|Little Inferno
+2012|co228y|Forza Horizon
+2012|co1rfw|The Cat Lady
+2012|co1zvw|Sonic & All-Stars Racing Transformed
+2012|co260l|Zero Escape: Virtue's Last Reward
+2012|co7fvi|Subway Surfers
+2012|co1qqc|Chivalry: Medieval Warfare
+2012|co1my3|Scribblenauts Unlimited
+2012|co4iei|Super Hexagon
+2012|co2srt|Syndicate
+2012|co24mj|Botanicula
+2012|co3wg7|Deadlight
+2012|co2qyq|Plague Inc.
+2012|coarps|Pro Evolution Soccer 2013
+2012|co1xzx|Mortal Kombat: Komplete Edition
+2012|co2l1s|The Amazing Spider-Man
+2012|co1ypp|Tom Clancy's Ghost Recon: Future Soldier
+2012|co1qsi|The Testament of Sherlock Holmes
+2012|eksi5x5lmj3vh2z69ydl|Orcs Must Die! 2
+2013|co2lbd|Grand Theft Auto V
+2013|co1r7f|The Last of Us
+2013|co2n12|BioShock Infinite
+2013|co1rbu|Tomb Raider
+2013|co4qfn|Assassin's Creed IV Black Flag
+2013|co1rcy|The Wolf Among Us
+2013|co1nmf|Battlefield 4
+2013|co2k36|The Walking Dead: Season Two
+2013|co1nmd|Batman: Arkham Origins
+2013|co1rro|Brothers: A Tale of Two Sons
+2013|co8r4w|Beyond: Two Souls
+2013|codwvp|Dota 2
+2013|co3b15|Call of Duty: Ghosts
+2013|co2h9d|Metro: Last Light
+2013|co1vep|Papers, Please
+2013|co3p0j|The Legend of Zelda: A Link Between Worlds
+2013|co1yat|Outlast
+2013|co1nrn|Saints Row IV
+2013|co2l1t|Metal Gear Rising: Revengeance
+2013|qwhxxrcxzw7inwfrfkbq|Gone Home
+2013|codyf3|Warframe
+2013|coaaqu|Payday 2
+2013|co1u77|DmC: Devil May Cry
+2013|co1n6w|Path of Exile
+2013|co2int|Dead Space 3
+2013|cob8wi|Super Mario 3D World
+2013|co2on3|Crysis 3
+2013|co1vpp|Far Cry 3: Blood Dragon
+2013|co1qqw|Don't Starve
+2013|coag64|Call of Juarez: Gunslinger
+2013|co27fi|Rogue Legacy
+2013|co8616|Injustice: Gods Among Us
+2013|co1ygp|Tom Clancy's Splinter Cell: Blacklist
+2013|co2r7y|Ryse: Son of Rome
+2013|co1z9m|Pokémon Y
+2013|co1z8y|Pokémon X
+2013|co52n5|StarCraft II: Heart of the Swarm
+2013|co2h9u|Remember Me
+2013|co7jou|Geometry Dash
+2013|co5bze|LEGO Marvel Super Heroes
+2013|co206x|FIFA 14
+2013|co20a3|Need for Speed: Rivals
+2013|co3die|God of War: Ascension
+2013|coaarv|Europa Universalis IV
+2013|co1rdf|Amnesia: A Machine for Pigs
+2013|co1p78|War Thunder
+2013|cobl9m|Final Fantasy XIV Online
+2013|coe18g|Star Citizen
+2013|cob1ud|SteamWorld Dig
+2013|co4xsf|Deadpool
+2013|co2gjy|Assassin's Creed: Freedom Cry
+2013|co7kod|Project Zomboid
+2013|co91kp|Shadow Warrior
+2013|co2ify|BattleBlock Theater
+2013|coado3|Antichamber
+2013|co1qs5|Total War: Rome II
+2013|co2g6i|Guacamelee!
+2013|co2fhj|Shadowrun Returns
+2013|coatev|The Swapper
+2013|co3wf7|TagPro
+2013|co2h9r|Grid 2
+2013|co2k2z|Risk of Rain
+2013|co1y6x|SimCity
+2013|co1yg0|Dead Island: Riptide
+2013|co1v40|Killzone: Shadow Fall
+2013|co2jpa|State of Decay
+2013|co2y2a|Gears of War: Judgment
+2013|co2pvc|Dead Rising 3
+2013|co2vgz|The Room Two
+2013|coaaut|Arma 3
+2013|coaayw|Company of Heroes 2
+2013|codbkb|Naruto Shippuden: Ultimate Ninja Storm 3
+2014|co20pd|Middle-earth: Shadow of Mordor
+2014|co21c0|Wolfenstein: The New Order
+2014|co1v8x|South Park: The Stick of Truth
+2014|co2p5w|Watch Dogs
+2014|co2npa|Far Cry 4
+2014|co2mvy|Dragon Age: Inquisition
+2014|co1xiq|Assassin's Creed Unity
+2014|cobysr|Dark Souls II
+2014|co1vzu|Alien: Isolation
+2014|co1sh2|Hearthstone
+2014|co213q|Mario Kart 8
+2014|co3h3l|The Sims 4
+2014|co1wky|Call of Duty: Advanced Warfare
+2014|co1xir|Assassin's Creed Rogue
+2014|co20tr|Tales from the Borderlands
+2014|coaare|The Binding of Isaac: Rebirth
+2014|cobaa7|Shovel Knight
+2014|co1izy|Infamous: Second Son
+2014|co1v88|Metal Gear Solid V: Ground Zeroes
+2014|co1rco|Destiny
+2014|cob23o|Transistor
+2014|co1rb5|The Talos Principle
+2014|co5wgs|The Evil Within
+2014|co25zo|Valiant Hearts: The Great War
+2014|co20tq|Borderlands: The Pre-Sequel
+2014|co1nrt|Game of Thrones: A Telltale Games Series
+2014|co3ans|This War of Mine
+2014|co1r7q|The Vanishing of Ethan Carter
+2014|co21q2|Child of Light
+2014|co9nt3|The Elder Scrolls Online
+2014|co22nc|Thief
+2014|co5xg8|The Last of Us: Left Behind
+2014|co213x|Super Smash Bros. for Wii U
+2014|co2dhr|Goat Simulator
+2014|co1r7a|Murdered: Soul Suspect
+2014|co27ah|The Banner Saga
+2014|co206w|FIFA 15
+2014|co3wo1|Titanfall
+2014|co2axn|Divinity: Original Sin
+2014|cocjdd|Pokémon Omega Ruby
+2014|cob9e9|Bayonetta 2
+2014|coaeoe|Monument Valley
+2014|cocjde|Pokémon Alpha Sapphire
+2014|co2e40|Sniper Elite III
+2014|coclea|Black Desert
+2014|co1wvk|Super Smash Bros. for Nintendo 3DS
+2014|cocsmq|Smite
+2014|co8jkn|Elite: Dangerous
+2014|co1li9|Banished
+2014|co2vh9|Broken Age
+2014|co1sqz|Sherlock Holmes: Crimes & Punishments
+2014|co1ygu|Infamous: First Light
+2014|co2jtc|The Crew
+2014|co2h1t|Never Alone: Kisima Ingitchuna
+2014|co8efb|Five Nights at Freddy's
+2014|co20td|Sunset Overdrive
+2014|co1nzt|Lords of the Fallen
+2014|co1wf2|Donkey Kong Country: Tropical Freeze
+2014|co21sm|A Story About My Uncle
+2014|co2q3w|Everlasting Summer
+2014|co2f5s|Forza Horizon 2
+2014|co2qyz|Plants vs. Zombies: Garden Warfare
+2014|co2pnz|Castlevania: Lords of Shadow 2
+2014|co1odr|Lisa: The Painful
+2014|co213z|Captain Toad: Treasure Tracker
+2014|co43mw|Insurgency
+2014|co1voe|Lara Croft and the Temple of Osiris
+2014|cocsb7|LEGO The Hobbit
+2014|co2b6x|Trials Fusion
+2014|co2acd|Tropico 5
+2014|co3t1c|LittleBigPlanet 3
+2014|co3p0r|Hyrule Warriors
+2015|coaarl|The Witcher 3: Wild Hunt
+2015|cob1t2|Undertale
+2015|cob99l|Bloodborne
+2015|co1r8e|Life Is Strange
+2015|co1yc6|Fallout 4
+2015|coagib|Batman: Arkham Knight
+2015|co1y41|Ori and the Blind Forest
+2015|co1rqa|Rise of the Tomb Raider
+2015|codzmk|Rocket League
+2015|co1v85|Metal Gear Solid V: The Phantom Pain
+2015|co65yq|Dying Light
+2015|co1xis|Assassin's Creed Syndicate
+2015|co2s5q|Until Dawn
+2015|coaas0|Cities: Skylines
+2015|co2a20|Soma
+2015|co20yw|Call of Duty: Black Ops III
+2015|co1uuh|Mad Max
+2015|cocsnm|Rainbow Six Siege
+2015|co252x|Yakuza 0
+2015|co1y08|Mortal Kombat X
+2015|co2res|Star Wars Battlefront
+2015|co3wf6|Hotline Miami 2: Wrong Number
+2015|co21et|Wolfenstein: The Old Blood
+2015|coab5n|Just Cause 3
+2015|co6p4w|Fallout Shelter
+2015|co28vv|Broforce
+2015|co1nmg|Battlefield Hardline
+2015|co9sx0|Heroes of the Storm
+2015|co8tzg|Pillars of Eternity
+2015|co2gzl|Her Story
+2015|co1xhg|Halo 5: Guardians
+2015|co2rn6|The Order: 1886
+2015|co20a2|Need for Speed
+2015|co2rz1|The Beginner's Guide
+2015|co92d9|Resident Evil: Revelations 2
+2015|co206v|FIFA 16
+2015|co52n6|StarCraft II: Legacy of the Void
+2015|co21vl|Super Mario Maker
+2015|co26n5|Kerbal Space Program
+2015|co62ch|Prison Architect
+2015|co3way|Everybody's Gone to the Rapture
+2015|cob9x9|The Legend of Zelda: Majora's Mask 3D
+2015|coa98w|Plague Inc: Evolved
+2015|co23fw|Saints Row: Gat Out of Hell
+2015|cobaog|Crypt of the NecroDancer
+2015|cob8ra|Splatoon
+2015|co1u94|Dragon Ball: Xenoverse
+2015|co1kml|Axiom Verge
+2015|co1srp|Dirt Rally
+2015|co6f8q|Emily Is Away
+2015|co2sor|HuniePop
+2015|co1qy6|Assassin's Creed Chronicles: China
+2015|co1vi7|Minecraft: Story Mode
+2015|co2561|Mini Metro
+2015|co284e|Downwell
+2015|co1mws|LEGO Jurassic World
+2015|co8lrn|Fran Bow
+2015|aykvlxlmax2rcvljwkqn|Keep Talking and Nobody Explodes
+2015|co2r07|Project CARS
+2015|co217x|Grow Home
+2015|cob1ue|SteamWorld Heist
+2015|co1s88|Trine 3: The Artifacts of Power
+2015|coa2ha|Evolve
+2015|co20xe|Tabletop Simulator
+2015|co1uvv|The Escapists
+2015|co7h4x|Rusty Lake Hotel
+2015|cwcj7fd5sulqavyme3vc|Nuclear Throne
+2015|cobab2|Fire Emblem Fates: Birthright
+2015|co2xo0|Titan Souls
+2015|cod0v3|World of Warships
+2015|cobaaj|Fire Emblem Fates: Conquest
+2015|co1sym|BeamNG.drive
+2016|co1r7h|Uncharted 4: A Thief's End
+2016|cob9ed|Dark Souls III
+2016|co1nc7|Doom
+2016|coa93h|Stardew Valley
+2016|co2fca|Inside
+2016|cob1ts|Firewatch
+2016|co1rcb|Overwatch
+2016|co1r76|Persona 5
+2016|co2n9d|Battlefield 1
+2016|fhbeilnghyhhmjqhinqa|Titanfall 2
+2016|co9e29|Dishonored 2
+2016|co2p3j|Watch Dogs 2
+2016|cocnm2|No Man's Sky
+2016|coaaqr|Sid Meier's Civilization VI
+2016|co6nz1|Final Fantasy XV
+2016|co25jt|Deus Ex: Mankind Divided
+2016|co2fgr|Hitman
+2016|co7ybp|SuperHot
+2016|co3hih|The Witness
+2016|co2mll|Mafia III
+2016|co28ha|Far Cry: Primal
+2016|co9gmb|Pokémon Go
+2016|co28sy|Abzu
+2016|co230k|Ratchet & Clank
+2016|co1yvf|Tom Clancy's The Division
+2016|coaaw2|Darkest Dungeon
+2016|co1mvj|XCOM 2
+2016|co5zky|Dead by Daylight
+2016|co1wkp|Call of Duty: Infinite Warfare
+2016|co2hlq|Oxenfree
+2016|co8gsr|Quantum Break
+2016|co1u65|Batman: The Telltale Series
+2016|co262g|Overcooked!
+2016|co27bk|The Walking Dead: A New Frontier
+2016|co28r2|Mirror's Edge Catalyst
+2016|cobl6c|Enter the Gungeon
+2016|co271e|The Last Guardian
+2016|co95jp|Unravel
+2016|cob1qh|Yakuza Kiwami
+2016|coaaru|Stellaris
+2016|co1nhw|Layers of Fear
+2016|co206t|FIFA 17
+2016|cocx4j|Human: Fall Flat
+2016|co2y29|Gears of War 4
+2016|coaaqp|Don't Starve Together
+2016|co2edn|Hyper Light Drifter
+2016|co3co7|Pokémon Sun
+2016|co3co8|Pokémon Moon
+2016|co4b19|Starbound
+2016|coaaql|Hearts of Iron IV
+2016|co2md0|The Walking Dead: Michonne
+2016|co2e25|Forza Horizon 3
+2016|co41h4|Grim Dawn
+2016|cobkn1|Furi
+2016|co3whm|Naruto Shippuden: Ultimate Ninja Storm 4
+2016|cobb48|Clash Royale
+2016|co1r8c|Shadow Tactics: Blades of the Shogun
+2016|co1pka|Street Fighter V
+2016|co2coc|Killing Floor 2
+2016|co2z8k|VA-11 Hall-A: Cyberpunk Bartender Action
+2016|co2hqv|Pony Island
+2016|cod3sc|Steep
+2016|co1rk1|Tales of Berseria
+2016|coduw3|OneShot
+2016|cobaac|Owlboy
+2016|co86n5|Zero Escape: Zero Time Dilemma
+2016|co7ajm|Orwell: Keeping an Eye on You
+2016|co2rq0|Total War: Warhammer
+2016|coavqn|Shadow Warrior 2
+2016|co9hs4|Dragon Ball: Xenoverse 2
+2016|co1te0|Super Mario Run
+2016|co1zzh|Tyranny
+2017|co3p2d|The Legend of Zelda: Breath of the Wild
+2017|co2una|Horizon Zero Dawn
+2017|cobfzp|Hollow Knight
+2017|co1mxf|Super Mario Odyssey
+2017|co5pcj|Nier: Automata
+2017|co1rbe|Assassin's Creed Origins
+2017|cobtwh|Resident Evil 7: Biohazard
+2017|co2l7l|Hellblade: Senua's Sacrifice
+2017|co1rbj|What Remains of Edith Finch
+2017|co62ao|Cuphead
+2017|co1rdi|Little Nightmares
+2017|co9aoh|Prey
+2017|coc89g|Destiny 2
+2017|co1rdj|Call of Duty: WWII
+2017|co21c5|Wolfenstein II: The New Colossus
+2017|coaam4|PUBG: Battlegrounds
+2017|co39vk|Mass Effect: Andromeda
+2017|co3wi7|Star Wars Battlefront II
+2017|co1tp9|Uncharted: The Lost Legacy
+2017|co6p5e|Doki Doki Literature Club!
+2017|co20pq|Middle-earth: Shadow of War
+2017|co1twj|Life Is Strange: Before the Storm
+2017|co1y5v|Divinity: Original Sin II
+2017|co1v8w|South Park: The Fractured But Whole
+2017|cob1t0|Sonic Mania
+2017|co4ovg|Night in the Woods
+2017|co1ku7|Tom Clancy's Ghost Recon: Wildlands
+2017|co5wgu|The Evil Within 2
+2017|coclez|For Honor
+2017|co1uxd|FIFA 18
+2017|co6i3u|Brawlhalla
+2017|cocsmo|Paladins
+2017|co20x8|Outlast II
+2017|co493k|Ark: Survival Evolved
+2017|co1xym|Injustice 2
+2017|cob1uc|A Hat in Time
+2017|co209y|Need for Speed: Payback
+2017|co2h4w|RiME
+2017|co73i2|Slime Rancher
+2017|co5pd2|Dishonored: Death of the Outsider
+2017|cocnyc|Danganronpa V3: Killing Harmony
+2017|cob8r9|Splatoon 2
+2017|co20xg|Nioh
+2017|co24t8|Sniper Elite 4
+2017|cob8r2|Xenoblade Chronicles 2
+2017|co2274|Mario + Rabbids Kingdom Battle
+2017|co1vga|The Long Dark
+2017|co24u8|SteamWorld Dig 2
+2017|co208l|Batman: The Enemy Within
+2017|co3kby|Gorogoa
+2017|coaary|Unturned
+2017|cob1qc|Yakuza Kiwami 2
+2017|co256h|Observer
+2017|co24is|Gang Beasts
+2017|co8kr5|Hello Neighbor
+2017|cocsxx|Albion Online
+2017|cod680|We Were Here
+2017|co3wl5|Getting Over It with Bennett Foddy
+2017|co9ttv|Pyre
+2017|co1wq3|Thimbleweed Park
+2017|co1x9d|Dragon Quest XI: Echoes of an Elusive Age
+2017|co2tge|Tacoma
+2017|co6knu|Ruiner
+2017|co1z4v|Yooka-Laylee
+2017|co1zr8|Sonic Forces
+2017|co86z5|Stick Fight: The Game
+2017|co3j82|Metroid: Samus Returns
+2017|co1odu|The Surge
+2017|co3wk2|Gran Turismo Sport
+2017|co9rsu|Total War: Warhammer II
+2017|coba3w|Fire Emblem Echoes: Shadows of Valentia
+2017|cobuhu|VRChat
+2018|co1q1f|Red Dead Redemption 2
+2018|cobkt6|God of War
+2018|co1r77|Marvel's Spider-Man
+2018|cob9dh|Celeste
+2018|cocot9|Detroit: Become Human
+2018|co2nul|Assassin's Creed Odyssey
+2018|co2255|Super Smash Bros. Ultimate
+2018|co21a6|Far Cry 5
+2018|co1vcn|Shadow of the Tomb Raider
+2018|co1vca|A Way Out
+2018|co7jfv|Dead Cells
+2018|coa938|Subnautica
+2018|co1rst|Monster Hunter: World
+2018|co6kqt|Among Us
+2018|co1qv5|Gris
+2018|co4aqi|Kingdom Come: Deliverance
+2018|co27j9|Return of the Obra Dinn
+2018|co2e1a|Forza Horizon 4
+2018|co1xbv|Battlefield V
+2018|coar27|Frostpunk
+2018|cobyi6|The Forest
+2018|cobmel|Shadow of the Colossus
+2018|co1r7p|Life Is Strange 2
+2018|co2558|Sea of Thieves
+2018|co2qcq|Hitman 2
+2018|coasbb|Overcooked! 2
+2018|co8lrg|Vampyr
+2018|co1yc4|Fallout 76
+2018|coaaqj|RimWorld
+2018|co1v9y|The Walking Dead: The Final Season
+2018|coajjj|Rust
+2018|co2gjp|Into the Breach
+2018|co1nih|Dragon Ball FighterZ
+2018|co1qv8|Donut County
+2018|co206s|FIFA 19
+2018|cobugo|The Awesome Adventures of Captain Spirit
+2018|co95jr|Unravel Two
+2018|co1wkf|Call of Duty: Black Ops 4
+2018|cob1th|The Messenger
+2018|cod6xb|Beat Saber
+2018|coaaqs|DayZ
+2018|co1qsk|Thronebreaker: The Witcher Tales
+2018|cod2n4|Gwent: The Witcher Card Game
+2018|cobaa9|Super Mario Party
+2018|co27or|Just Cause 4
+2018|co1vck|Moonlighter
+2018|cocj93|Octopath Traveler
+2018|co2d3a|Call of Cthulhu
+2018|co1zjy|Pokémon: Let's Go, Pikachu!
+2018|co20u8|Warhammer: Vermintide 2
+2018|coa90w|Bloons TD 6
+2018|co3vof|Wreckfest
+2018|co1qqk|Darksiders III
+2018|co2569|State of Decay 2
+2018|co1zjz|Pokémon: Let's Go, Eevee!
+2018|co25ub|Ni no Kuni II: Revenant Kingdom
+2018|co235d|Two Point Hospital
+2018|co1njn|PUBG Mobile
+2018|coa36a|Far: Lone Sails
+2018|co1x6j|SoulCalibur VI
+2018|coab5o|The Crew 2
+2018|co1vcj|Minit
+2018|co295l|Florence
+2018|co1uzy|Jurassic World Evolution
+2018|co4xdy|House Flipper
+2018|co2wuo|Pillars of Eternity II: Deadfire
+2018|cob89x|Yoku's Island Express
+2018|coa90l|Conan Exiles
+2018|guqifzispzew1rubnyzd|Northgard
+2018|co1z3b|Mutant Year Zero: Road to Eden
+2018|co28wy|CrossCode
+2018|co4b39|Dusk
+2019|co1ir3|Resident Evil 2
+2019|co2a23|Sekiro: Shadows Die Twice
+2019|co1sfj|Disco Elysium
+2019|co1rbi|Star Wars Jedi: Fallen Order
+2019|co2evj|Control
+2019|cocsvh|Death Stranding
+2019|co65ac|Outer Wilds
+2019|co1lat|A Plague Tale: Innocence
+2019|coaroh|Metro Exodus
+2019|codd3d|Apex Legends
+2019|co2eew|The Outer Worlds
+2019|co94bn|Days Gone
+2019|co20r3|Borderlands 3
+2019|co1rb4|Devil May Cry 5
+2019|co1iyf|Slay the Spire
+2019|co1rsg|Call of Duty: Modern Warfare
+2019|co1isp|Katana Zero
+2019|co1n8t|Fire Emblem: Three Houses
+2019|co20mh|Mortal Kombat 11
+2019|codc10|Blasphemous
+2019|co1xrm|Tom Clancy's The Division 2
+2019|co1zk2|Pokémon Sword
+2019|co1qve|The Legend of Zelda: Link's Awakening
+2019|coct8j|Remnant: From the Ashes
+2019|co6e83|A Short Hike
+2019|co1omz|The Dark Pictures Anthology: Man of Medan
+2019|co1uqz|Superliminal
+2019|co2oz5|Gears 5
+2019|co1vqc|Untitled Goose Game
+2019|co1tpy|Kingdom Hearts III
+2019|co1vpg|Far Cry New Dawn
+2019|coar0x|Need for Speed: Heat
+2019|co1zk1|Pokémon Shield
+2019|co22a9|Luigi's Mansion 3
+2019|co1rbm|Rage 2
+2019|cobc4a|Bloodstained: Ritual of the Night
+2019|co1r69|Code Vein
+2019|co21vy|Super Mario Maker 2
+2019|cocsi1|GreedFall
+2019|coa4j0|My Friend Pedro
+2019|co2n94|Anthem
+2019|co2hqt|Baba Is You
+2019|co21by|Wolfenstein: Youngblood
+2019|co206p|FIFA 20
+2019|cocuvs|Hunt: Showdown 1896
+2019|co1vqe|Call of Duty: Mobile
+2019|cocsbm|Children of Morta
+2019|co7kpe|The Sinking City
+2019|coa9g1|Pikuniku
+2019|co1r67|Anno 1800
+2019|co7ugt|Oxygen Not Included
+2019|co1kw9|Little Misfortune
+2019|co2i4r|World War Z
+2019|cobyfe|Astroneer
+2019|cocsmb|Teamfight Tactics
+2019|cobtgz|Blair Witch
+2019|co4w4j|Lost Ark
+2019|cocogs|Tom Clancy's Ghost Recon: Breakpoint
+2019|co1ilk|Ace Combat 7: Skies Unknown
+2019|coctbs|My Time at Portia
+2019|cobbvz|AI: The Somnium Files
+2019|co2uls|13 Sentinels: Aegis Rim
+2019|co2gx1|Sayonara Wild Hearts
+2019|co1zta|Ape Out
+2019|cobd39|Astral Chain
+2019|co2wvy|Crash Team Racing Nitro-Fueled
+2019|cock8f|Tetris 99
+2019|co1n1f|Darksiders Genesis
+2019|co86yq|Forager
+2019|co1ndy|Pathologic 2
+2019|co26c0|Observation
+2019|co1sro|Dirt Rally 2.0
+2020|coaih8|Cyberpunk 2077
+2020|co5ziw|The Last of Us Part II
+2020|cob9kr|Hades
+2020|co2crj|Ghost of Tsushima
+2020|codvcy|Fortnite
+2020|co3p5n|Doom Eternal
+2020|coa9dy|Genshin Impact
+2020|cocw1u|Resident Evil 3
+2020|cocjl7|Ori and the Will of the Wisps
+2020|cobg1j|Marvel's Spider-Man: Miles Morales
+2020|coa7cs|Fall Guys
+2020|cobcwt|Final Fantasy VII Remake
+2020|co20n4|Black Mesa
+2020|cod8u8|Valorant
+2020|co3wls|Animal Crossing: New Horizons
+2020|co26vl|Mafia: Definitive Edition
+2020|co2ed3|Assassin's Creed Valhalla
+2020|co9hb4|Astro's Playroom
+2020|co1tfy|Factorio
+2020|coaavb|Risk of Rain 2
+2020|coaat4|Deep Rock Galactic
+2020|co87vg|Half-Life: Alyx
+2020|co2nbk|Ghostrunner
+2020|co2n6j|Call of Duty: Black Ops Cold War
+2020|co2kj9|Demon's Souls
+2020|co2edq|Marvel's Avengers
+2020|co2dru|Streets of Rage 4
+2020|co20xn|The Dark Pictures Anthology: Little Hope
+2020|co2eau|Carrion
+2020|co1xlp|Omori
+2020|cocleh|Crusader Kings III
+2020|cocsvn|Watch Dogs: Legion
+2020|co2em9|Yakuza: Like a Dragon
+2020|co20o8|Call of Duty: Warzone
+2020|co279z|Helltaker
+2020|co233r|Minecraft Dungeons
+2020|coaar4|Mount & Blade II: Bannerlord
+2020|co9kcb|Immortals Fenyx Rising
+2020|co2hp4|Crash Bandicoot 4: It's About Time
+2020|co3wlz|Star Wars: Squadrons
+2020|co2ej1|Tell Me Why
+2020|co2fe7|Spiritfarer
+2020|coaazs|Golf With Your Friends
+2020|co2ir4|Call of the Sea
+2020|co3wm2|FIFA 21
+2020|co2dqk|Microsoft Flight Simulator
+2020|co1lx6|Maneater
+2020|co51km|Desperados III
+2020|co2620|Wasteland 3
+2020|co227z|Mortal Shell
+2020|co2iuo|Amnesia: Rebirth
+2020|cocsi3|Dragon Ball Z: Kakarot
+2020|co1xrg|SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated
+2020|co7ybo|SuperHot: Mind Control Delete
+2020|co1qp1|Noita
+2020|cobh9g|Trackmania
+2020|co4522|Sackboy: A Big Adventure
+2020|co46s3|Ultrakill
+2020|co66n4|Milk Inside a Bag of Milk Inside a Bag of Milk
+2020|co1h7d|Visage
+2020|coaasd|Squad
+2020|co55rx|Coffee Talk
+2020|co2zoq|Persona 5 Strikers
+2020|co1pkf|Journey to the Savage Planet
+2020|coaazp|SnowRunner
+2020|cocsma|Legends of Runeterra
+2020|co2e5b|Dirt 5
+2020|cob89j|Paper Mario: The Origami King
+2020|co9cnc|Besiege
+2020|co8tqp|Monster Train
+2020|cob22n|Hyrule Warriors: Age of Calamity
+2020|co2g6j|Destroy All Humans!
+2021|cob22v|It Takes Two
+2021|coab9q|Resident Evil Village
+2021|co39pu|Marvel's Guardians of the Galaxy
+2021|co401c|Inscryption
+2021|co3ofx|Forza Horizon 5
+2021|coa17l|Little Nightmares II
+2021|co2dto|Halo Infinite
+2021|co2str|Ratchet & Clank: Rift Apart
+2021|co4nzt|Deathloop
+2021|co2npg|Far Cry 6
+2021|co1t45|Unpacking
+2021|co9hwy|Kena: Bridge of Spirits
+2021|co29lt|Hitman 3
+2021|co77xc|Twelve Minutes
+2021|co2vpp|Life Is Strange: True Colors
+2021|cob7mx|Psychonauts 2
+2021|coba9g|Metroid Dread
+2021|co3wc1|Returnal
+2021|co45xc|Death's Door
+2021|cocsv7|Totally Accurate Battle Simulator
+2021|coamyk|The Dark Pictures Anthology: House of Ashes
+2021|cockn5|The Medium
+2021|co2mfy|Loop Hero
+2021|co3muu|The Forgotten City
+2021|co7dfn|Battlefield 2042
+2021|co77x7|Road 96
+2021|co39tg|Age of Empires IV
+2021|co39ve|Subnautica: Below Zero
+2021|co1rse|Biomutant
+2021|co3uzk|Monster Hunter Rise
+2021|co2mhj|Back 4 Blood
+2021|co3kq8|Call of Duty: Vanguard
+2021|coaoc1|New World: Aeternum
+2021|co3dsm|FIFA 22
+2021|co9avm|Pokémon Unite
+2021|co3b6l|Scarlet Nexus
+2021|co2e4r|Outriders
+2021|co5ls2|Tales of Arise
+2021|co25o1|The Ascent
+2021|cobi3t|Poppy Playtime
+2021|coc2zr|Before Your Eyes
+2021|co610v|Muck
+2021|co97ni|Toem
+2021|co9s9e|Ender Lilies: Quietus of the Knights
+2021|co3b9t|Pokémon Brilliant Diamond
+2021|co4kc1|Turnip Boy Commits Tax Evasion
+2021|co2lby|Guilty Gear: Strive
+2021|co3yzs|Sable
+2021|cocvwb|Lake
+2021|co49u0|The Gunk
+2021|cob9yl|Mario Party Superstars
+2021|co2u4x|Hot Wheels Unleashed
+2021|co2e3n|The Artful Escape
+2021|coapmq|Bright Memory: Infinite
+2021|coce28|Naraka: Bladepoint
+2021|co2oil|New Pokémon Snap
+2021|co3rj8|Crypto Cars World
+2021|co46sr|Crab Game
+2021|co2yqh|Chivalry 2
+2021|co2pbe|Bowser's Fury
+2021|coabod|Jurassic World Evolution 2
+2021|co47m2|Everhood
+2021|co39vi|Chernobylite
+2021|co1xs1|Humankind
+2021|co53ld|Lost Judgment
+2021|co36h5|Behind the Frame: The Finest Scenery
+2021|co69f8|Devour
+2021|co1uq7|Pathfinder: Wrath of the Righteous
+2021|co62th|Dagon
+2021|co39zk|Shin Megami Tensei V
+2021|co1zv7|Curse of the Dead Gods
+2021|co2tvg|Knockout City
+2022|co4jni|Elden Ring
+2022|coba3d|God of War Ragnarök
+2022|coa1gq|The Last of Us Part I
+2022|co4tt2|Stray
+2022|co2gvu|Horizon Forbidden West
+2022|co4bzv|Vampire Survivors
+2022|co5pwb|A Plague Tale: Requiem
+2022|co65yk|Dying Light 2: Stay Human
+2022|td1t8kb33gyo8mvhl2pc|Tunic
+2022|cobbwj|Cult of the Lamb
+2022|co4kl4|The Quarry
+2022|co4h5s|Sifu
+2022|co3d03|Pokémon Legends: Arceus
+2022|co55xn|Ghostwire: Tokyo
+2022|co67qo|High on Life
+2022|co4sbw|Call of Duty: Modern Warfare II
+2022|co4w87|Teenage Mutant Ninja Turtles: Shredder's Revenge
+2022|co4v5c|Scorn
+2022|co62ig|Signalis
+2022|co1xdc|Raft
+2022|co4ymo|The Callisto Protocol
+2022|co28yb|LEGO Star Wars: The Skywalker Saga
+2022|co5d1l|Grounded
+2022|co2tgh|Neon White
+2022|co5sfa|Pokémon Violet
+2022|co7gek|PowerWash Simulator
+2022|coclej|Stalzone
+2022|co8l47|Marvel Snap
+2022|co2g84|Gran Turismo 7
+2022|co3vlw|Kirby and the Forgotten Land
+2022|co4zw5|FIFA 23
+2022|co4v1e|Pentiment
+2022|co2pwy|Diablo Immortal
+2022|co4v2t|As Dusk Falls
+2022|co5sfi|Pokémon Scarlet
+2022|co59x3|Splatoon 3
+2022|co5fsv|Need for Speed: Unbound
+2022|coamte|The Dark Pictures Anthology: The Devil in Me
+2022|co56kr|Return to Monkey Island
+2022|codugi|The Case of the Golden Idol
+2022|co5p52|Sonic Frontiers
+2022|co390m|Tiny Tina's Wonderlands
+2022|coan1t|Metal: Hellsinger
+2022|co6p4x|Quake Champions
+2022|co4ibh|Aperture Desk Job
+2022|co521n|Sunflower Land
+2022|co3s9z|Gotham Knights
+2022|co4zl5|Citizen Sleeper
+2022|co4p88|Trek to Yomi
+2022|co4udq|Evil West
+2022|co3ofr|Marvel's Midnight Suns
+2022|co5pxl|Saints Row
+2022|co5j6u|Warhammer 40,000: Darktide
+2022|co2wcz|Nobody Saves the World
+2022|co6qox|Somerville
+2022|co4ehj|Sniper Elite 5
+2022|co887d|A Little to the Left
+2022|co4ocq|Xenoblade Chronicles 3
+2022|codfy0|Yu-Gi-Oh! Master Duel
+2022|co7avn|Teardown
+2022|co2lzk|Dorfromantik
+2022|coaecf|Total War: Warhammer III
+2022|co4z2i|Bayonetta 3
+2022|co4z90|Goddess of Victory: Nikke
+2022|co4bsb|Strange Horticulture
+2022|co5he3|Iron Lung
+2022|co4p51|Rogue Legacy 2
+2022|co45x3|Shadow Warrior 3
+2022|co57rh|Needy Streamer Overload
+2022|co554t|Tinykin
+2022|co2pow|Potion Craft
+2022|co55cl|Immortality
+2023|co670h|Baldur's Gate III
+2023|co5vmg|The Legend of Zelda: Tears of the Kingdom
+2023|coaav6|Hogwarts Legacy
+2023|co6bo0|Resident Evil 4
+2023|coe3to|Overwatch
+2023|cobg1k|Marvel's Spider-Man 2
+2023|co69sm|Diablo IV
+2023|co39vv|Starfield
+2023|coaczd|Counter-Strike 2
+2023|co6lxr|Lies of P
+2023|co6jar|Alan Wake II
+2023|co5uzk|Star Wars Jedi: Survivor
+2023|cod6ev|The Finals
+2023|co68ag|Atomic Heart
+2023|cobkv5|Dead Space
+2023|co9kyk|Dredge
+2023|cobd9i|Final Fantasy XVI
+2023|co6nnl|Super Mario Bros. Wonder
+2023|co5ive|Lethal Company
+2023|co57sj|Assassin's Creed Mirage
+2023|cod0ux|Honkai: Star Rail
+2023|cocdlv|Dave the Diver
+2023|co5469|Dead Island 2
+2023|co7ctx|Call of Duty: Modern Warfare III
+2023|co6219|Hi-Fi Rush
+2023|cod3rt|My Hero Ultra Rumble
+2023|co85h5|Buckshot Roulette
+2023|co4v2z|Cocoon
+2023|co4ykm|RoboCop: Rogue City
+2023|co6qqa|EA Sports FC 24
+2023|co215b|Sea of Stars
+2023|coaauv|Brotato
+2023|co9wxo|Street Fighter 6
+2023|co3910|Planet of Lana
+2023|coc408|Armored Core VI: Fires of Rubicon
+2023|coaev1|Viewfinder
+2023|co9b8f|Mortal Kombat 1
+2023|co9mjo|Chants of Sennaar
+2023|co6lnp|Remnant II
+2023|co6ej3|Blasphemous II
+2023|cocld8|Ready or Not
+2023|co72u9|Lords of the Fallen
+2023|co61ol|The Invincible
+2023|coa2kv|Jusant
+2023|co5us3|Amnesia: The Bunker
+2023|co6f01|Bramble: The Mountain King
+2023|co7fw1|The Exit 8
+2023|co5uu1|Pizza Tower
+2023|co1ik8|System Shock
+2023|co5byi|Dark and Darker
+2023|coajo3|Throne and Liberty
+2023|co6bk4|The Murder of Sonic the Hedgehog
+2023|co6lzd|Forza Motorsport
+2023|codulr|Palia
+2023|coba9n|Super Mario RPG
+2023|co9oe3|Avatar: Frontiers of Pandora
+2023|co6grp|Darkest Dungeon II
+2023|co501b|Slay the Princess
+2023|cocjk6|Wo Long: Fallen Dynasty
+2023|co6jbl|The Talos Principle II
+2023|co3hem|Storyteller
+2023|co7ds7|Octopath Traveler II
+2023|co6vn4|Venba
+2023|coc5d3|Fire Emblem Engage
+2023|co4u6r|Forspoken
+2023|coaasz|Cities: Skylines II
+2023|co73z1|Football Manager 2024
+2023|co6ljw|Party Animals
+2023|co97mh|Ghostrunner II
+2023|coa97f|Barotrauma
+2023|co6ln4|Like a Dragon Gaiden: The Man Who Erased His Name
+2023|coar0k|Trepang2
+2024|codxci|Marvel Rivals
+2024|co9f4g|Balatro
+2024|coduo5|Delta Force
+2024|coabbf|Helldivers 2
+2024|coavaf|Silent Hill 2
+2024|co8h3y|Black Myth: Wukong
+2024|coe0y7|Wuthering Waves
+2024|co7nbc|Indiana Jones and the Great Circle
+2024|cocqoz|S.T.A.L.K.E.R. 2: Heart of Chornobyl
+2024|coaaqz|7 Days to Die
+2024|co81i4|Hellblade II: Senua's Saga
+2024|co8zis|Call of Duty: Black Ops 6
+2024|co8tfy|Satisfactory
+2024|co5vab|Warhammer 40,000: Space Marine II
+2024|coba3k|Astro Bot
+2024|co8gj5|Dragon Age: The Veilguard
+2024|co9s0t|Stellar Blade
+2024|cocnek|Zenless Zone Zero
+2024|cob9k6|Final Fantasy VII Rebirth
+2024|co7e6i|MiSide
+2024|co6lli|Prince of Persia: The Lost Crown
+2024|coc4jz|Persona 3 Reload
+2024|co9nh7|Star Wars Outlaws
+2024|co7lbb|Tekken 8
+2024|cobyfc|Sons of the Forest
+2024|co8d9t|Metaphor: ReFantazio
+2024|coauhs|Where Winds Meet
+2024|co4hdh|Animal Well
+2024|co70oi|Mouthwashing
+2024|codebl|The First Descendant
+2024|co8dbd|Still Wakes the Deep
+2024|co8d9b|The Legend of Zelda: Echoes of Wisdom
+2024|co7yle|MultiVersus
+2024|co4l2s|Nine Sols
+2024|coe0y2|Once Human
+2024|co833w|Dragon's Dogma II
+2024|coa755|EA Sports FC 25
+2024|co7w0e|Nobody Wants to Die
+2024|co85mc|Indika
+2024|co6dta|XDefiant
+2024|co8bhn|Dragon Ball: Sparking! Zero
+2024|coby9v|V Rising
+2024|co7p46|Last Epoch
+2024|co7t2e|Pacific Drive
+2024|co6lmo|Banishers: Ghosts of New Eden
+2024|co8086|Content Warning
+2024|co9qxt|Until Dawn
+2024|co8x5c|Neva
+2024|co81li|Smuta
+2024|co8356|Like a Dragon: Infinite Wealth
+2024|coaazz|Chained Together
+2024|co6yyq|Thank Goodness You're Here!
+2024|coauu2|Animal Company
+2024|co8bp9|Life Is Strange: Double Exposure
+2024|co6mbt|Little Kitty, Big City
+2024|codgun|Infinity Nikki
+2024|co4yl7|Skull and Bones
+2024|codw9f|The Outlast Trials
+2024|coa1g8|Alone in the Dark
+2024|co6mrs|Another Crab's Treasure
+2024|co6z44|The Plucky Squire
+2024|co7ptq|Granblue Fantasy: Relink
+2024|co8yrc|Frostpunk 2
+2024|cocytn|Core Keeper
+2024|co9g9y|Spectre Divide
+2024|co40fu|Suicide Squad: Kill the Justice League
+2024|co65yp|Halls of Torment
+2024|co7trf|Rise Online World
+2024|co59v0|Rise of the Ronin
+2024|cobiw3|Pokémon Trading Card Game Pocket
+2024|cocd87|Gray Zone Warfare
+2024|co7h9r|No Rest for the Wicked
+2025|co9gam|Clair Obscur: Expedition 33
+2025|cobebu|Hollow Knight: Silksong
+2025|cod379|Arena Breakout: Infinite
+2025|cob5ql|Dispatch
+2025|co8qmv|Kingdom Come: Deliverance II
+2025|coe2au|Escape from Tarkov
+2025|co9rk1|ARC Raiders
+2025|coa5zt|Battlefield 6
+2025|co95gf|Split Fiction
+2025|co9b3o|Doom: The Dark Ages
+2025|co87cu|Assassin's Creed Shadows
+2025|coa9dq|Mafia: The Old Country
+2025|coaknx|Hades II
+2025|co9coo|Ghost of Yotei
+2025|co9ipx|Death Stranding 2: On the Beach
+2025|co9lxz|R.E.P.O.
+2025|co9wy4|Silent Hill f
+2025|cocokj|Peak
+2025|co7nbb|Avowed
+2025|cob9s9|Mario Kart World
+2025|co9mzd|Blue Prince
+2025|co95gk|Elden Ring Nightreign
+2025|co9adi|Schedule I
+2025|co9m71|Deltarune
+2025|cobf3a|Dune: Awakening
+2025|coab6r|Vampire: The Masquerade - Bloodlines 2
+2025|coac1n|Metal Gear Solid Delta: Snake Eater
+2025|coaaju|The Alters
+2025|co8pfe|Inzoi
+2025|co904o|Monster Hunter Wilds
+2025|coa171|Little Nightmares III
+2025|cobd1q|Donkey Kong Bananza
+2025|cody1a|Cronos: The New Dawn
+2025|co9wzc|Pokémon Legends: Z-A
+2025|co9xwv|Call of Duty: Black Ops 7
+2025|co8bot|South of Midnight
+2025|co9xx4|The Outer Worlds 2
+2025|co9zuq|Borderlands 4
+2025|cob9xh|Metroid Prime 4: Beyond
+2025|coa8e2|Supermarket Simulator
+2025|cocmja|Dying Light: The Beast
+2025|co9xif|Wuchang: Fallen Feathers
+2025|co9vum|Hell Is Us
+2025|co9xid|Ball x Pit
+2025|coabof|Supervive
+2025|codbpb|FragPunk
+2025|cobqc9|Marble Racing Manager
+2025|codyp8|Aion 2
+2025|co9dar|Atomfall
+2025|coak26|Rematch
+2025|coajvh|No, I'm Not A Human
+2025|co8roc|The First Berserker: Khazan
+2025|coagq6|Megabonk
+2025|co9zu1|Mecha Break
+2025|co9aeu|My Summer Car
+2025|coc4vo|Escape the Backrooms
+2025|co9xx2|Sword of the Sea
+2025|co4qyc|Mini Royale
+2025|co95en|A Game About Digging A Hole
+2025|coa5wx|EA Sports FC 26
+2025|co85d2|Abiotic Factor
+2025|co9e16|Sonic Racing: CrossWorlds
+2025|coac6d|Skate.
+2025|co65pk|Tainted Grail: The Fall of Avalon
+2025|coapv6|Keeper
+2025|coatin|Absolum
+2025|co9qrg|Ninja Gaiden: Ragebound
+2025|coakkw|Marvel Cosmic Invasion
+2025|co68ah|Deep Rock Galactic: Survivor
+2025|co9b3p|Ninja Gaiden 4
+2025|coa05f|Scum
+2025|cocvke|RV There Yet?
+2026|cocv1v|Grand Theft Auto VI
+2026|cobmj0|Resident Evil Requiem
+2026|cocygu|Valheim
+2026|co7n02|Palworld
+2026|coaoiz|007 First Light
+2026|codxst|Path of Exile 2
+2026|coamcz|Phasmophobia
+2026|cobxnx|Pragmata
+2026|cocyjx|Crimson Desert Enhanced
+2026|cocv5r|The Legend of Zelda: Ocarina of Time
+2026|cobc5n|Forza Horizon 6
+2026|coc21i|Reanimal
+2026|cob7ym|The Blood of Dawnwalker
+2026|coe1cs|NTE: Neverness to Everness
+2026|cobc4t|Hytale
+2026|cob5mk|Marvel's Wolverine
+2026|coc64f|Control Resonant
+2026|cococe|Phantom Blade Zero
+2026|coc79u|Resonance: A Plague Tale Legacy
+2026|coc7cr|Meccha Chameleon
+2026|codwbh|Marathon
+2026|cod12a|Enshrouded
+2026|cocdt3|Onimusha: Way of the Sword
+2026|co39rf|Replaced
+2026|coc4mu|Call of Duty: Modern Warfare 4
+2026|coc2wi|Mixtape
+2026|coe34r|Arknights: Endfield
+2026|cobyue|Assassin's Creed Black Flag Resynced
+2026|co8t96|Directive 8020
+2026|cocle0|Slay the Spire II
+2026|coab09|LEGO Batman: Legacy of the Dark Knight
+2026|coaacx|Mouse: P.I. For Hire
+2026|co8yd0|Subnautica 2
+2026|coc5sw|Silent Hill: Townfall
+2026|cobdqk|Cairn
+2026|coc77n|Gears of War: E-Day
+2026|cobdqd|Tomodachi Life: Living the Dream
+2026|coaqxe|Halo: Campaign Evolved
+2026|cobc5q|Beast of Reincarnation
+2026|cocqos|Mortal Shell II
+2026|co9lfu|Gothic 1 Remake
+2026|co9n5k|Mewgenics
+2026|codxey|Silver Palace
+2026|co4g15|Mina the Hollower
+2026|coc7pp|2XKO
+2026|codded|Castlevania: Belmont's Curse
+2026|coajye|Saros
+2026|coa5o9|Clive Barker's Hellraiser: Revival
+2026|cobihx|Star Wars: Galactic Racer
+2026|cobbur|Pokémon Pokopia
+2026|co7h9m|Big Walk
+2026|coaazc|Valor Mortis
+2026|cob0h1|Ace Combat 8: Wings of Theve
+2026|cob0ha|Highguard
+2026|coc7a0|Star Wars Zero Company
+2026|cocxak|Scrap Mechanic
+2026|cobotz|Librarian: Tidy Up the Arcane Library!
+2026|cobf3x|Nioh 3
+2026|codxcd|Aniimo
+2026|co9xyv|High on Life 2
+2026|co8o8l|TCG Card Shop Simulator
+2026|cocldz|Mistfall Hunter
+2026|cobrkd|Aphelion
+2026|cocrau|End of Abyss
+2026|cob8bc|Quarantine Zone: The Last Check
+2026|cocs6d|Wardogs
+2026|cod5g2|Rob Run
+2026|co7uod|The Sinking City 2
+2026|cod2rg|Silver Pines
+2026|cociit|Marvel Tokon: Fighting Souls
+2026|coc11a|Star Fox
+2026|co9e1h|Darwin's Paradox!
