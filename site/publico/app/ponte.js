@@ -65,7 +65,7 @@ const pedidas = new Set(); let fila = Promise.resolve()
 // "deitadas": já têm imagem, mas não em pé. A que a pessoa escolheu não muda.
 async function procuraCapas(ids, deitadas) {
   for (const id of ids) { if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || (deitadas ? W.imgs['c:' + id] : capasDe({ jogos: [g] })[id])) continue
-    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (r.status === 429) return; const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], ...(j.id ? { sid: String(j.id) } : {}), ...(j.ano ? { ano: j.ano } : {}), ...(j.pc ? { pc: j.pc } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { return } }
+    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (!r.ok) throw Error(r.status); const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], ...(j.id ? { sid: String(j.id) } : {}), ...(j.ano ? { ano: j.ano } : {}), ...(j.pc ? { pc: j.pc } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { for (const x of ids.slice(ids.indexOf(id))) pedidas.delete(x); return } }
 }
 const TIPOS_F = ['Steam', 'Epic', 'GOG', 'Ubisoft', 'EA', 'Battle.net', 'Rockstar', 'Amazon', 'Microsoft', 'itch.io', 'PlayStation', 'Xbox', 'Nintendo']
 window.estante = {

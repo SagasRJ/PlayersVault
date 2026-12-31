@@ -1,9 +1,9 @@
 {
- "versao": "1.97.0",
+ "versao": "1.97.1",
  "data": "2026-12-31",
- "notas": "- Listas agora tem aba própria no topo.\n- Tier lists: níveis com nome e cor à sua escolha, e capas para arrastar. Dá para buscar jogos, colar uma lista pronta ou trazer os da sua biblioteca.\n- \"Transformar em ranking\": a tier list vira um Top 10, 20, 30 ou completo, já em ordem.\n- \"Só com o link\": mostre uma lista a quem quiser, sem abrir o resto do seu perfil.",
- "arquivo": "players-vault-1.97.0.pv",
- "tamanho": 2802331,
- "sha256": "a74ff82dffb6e453171484121b745f1f98be01e997c9e7ba4638dec87001657f",
+ "notas": "- Corrigido: no site e no celular, a lista da biblioteca aparecia embaixo das outras abas.\n- Corrigido: capas que não carregavam dentro das listas.\n- \"Buscar jogos\" e \"Adicionar jogo\" aparecem só na biblioteca. No celular, não ficam mais presos no alto.\n- Tier list: traga jogos por nota mínima, por gênero ou de uma lista sua. \"Apagar\" fica no fim da página.",
+ "arquivo": "players-vault-1.97.1.pv",
+ "tamanho": 2803052,
+ "sha256": "d70b113e405199f5f2e9a71021176fe932efc84397a563baa55dc72ddae1ceb6",
  "electron": "45.8.2"
 }

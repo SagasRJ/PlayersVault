@@ -56,3 +56,4 @@
 .tiL{position:relative}.tiLp{position:absolute;right:5px;bottom:5px;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;opacity:.5}button.tiL:hover .tiLp{opacity:1}#nvNovo{margin:2px 0 6px}
 .rkQ{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rkQ button[aria-pressed=true]{outline:3px solid var(--acao);outline-offset:2px}
 .rkP{list-style:none;margin:0 0 12px;padding:0;max-height:264px;overflow:auto;border:1px solid var(--risco);border-radius:var(--r1);background:var(--papel)}.rkP li{display:grid;grid-template-columns:38px 28px minmax(0,1fr);gap:12px;align-items:center;padding:5px 12px}.rkP li+li{border-top:1px solid var(--risco)}.rkP b{text-align:right}#liD .rkP .capa.capa{width:28px;height:42px;aspect-ratio:auto;font-size:0;border-radius:4px;cursor:inherit;color:transparent;box-shadow:none}.rkP span{overflow-wrap:anywhere}
+.tiX{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--risco)}
