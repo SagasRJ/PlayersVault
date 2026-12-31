@@ -133,6 +133,11 @@ async function procura(url, ip, db) {
   const { l, falhou } = await Fora.procura(n)
   const z = new Response(JSON.stringify({ l, falhou }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + (falhou ? 3600 : 604800), 'x-content-type-options': 'nosniff' } }); if (c) await c.put(chave, z.clone()); return z
 }
+// Os mais conhecidos de um ano, da tabela semanal do repositório público.
+async function doAno(url) {
+  const a = +(url.searchParams.get('a') || 0), H = s => ({ headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + s, 'x-content-type-options': 'nosniff' } }); if (!(a > 1949 && a < 2100)) return J({ l: [] })
+  try { const r = await fetch('https://raw.githubusercontent.com/SagasRJ/PlayersVault/main/tempos/populares.txt', { signal: AbortSignal.timeout(8000), cf: { cacheTtl: 86400, cacheEverything: true } }); if (!r.ok) throw 0; const l = []; for (const li of (await r.text()).split('\n')) if (li.startsWith(a + '|')) { const p = li.split('|'); if (/^[a-z0-9_]{3,40}$/i.test(p[1])) l.push({ n: p.slice(2).join('|'), ano: a, img: 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/' + p[1] + '.jpg' }) } return new Response(JSON.stringify({ l }), H(86400)) } catch { return new Response('{"l":[]}', H(60)) }
+}
 // Número e capa na Steam de um jogo escrito à mão no site. Só vale nome igual. A resposta fica guardada na borda por um mês.
 const lisa = t => String(t).normalize('NFKD').replace(/\p{M}/gu, '').replace(/[™®©]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
 async function jogo(url, ip, db) {
@@ -149,6 +154,7 @@ export default {
       if (p.startsWith('/api/')) {
         if (p === '/api/denuncia' && req.method === 'POST') { if (req.headers.get('sec-fetch-site') !== 'same-origin') return J({ erro: 'nao' }, 403); const b = await corpo(req, 5000), m = String((b && b.motivo) || '').slice(0, 500).trim(); return b && m ? J(await db.denuncia(nomeP(b.slug), m, ip)) : J({ erro: 'dados' }, 400) }
         if (p === '/api/jogo' && req.method === 'GET') return await jogo(u, ip, db)
+        if (p === '/api/ano' && req.method === 'GET') return await doAno(u)
         if (p === '/api/busca' && req.method === 'GET') return await procura(u, ip, db)
         if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db))
         if (p.startsWith('/api/social/')) return await social(req, p.slice(12), u, ip, db)
