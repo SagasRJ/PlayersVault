@@ -20,7 +20,7 @@ export function tema(x) {
 }
 const ID = /^[a-z0-9]{4,24}$/
 // Listas públicas. Só chegam aqui as que a pessoa marcou como públicas.
-const PREMIOS = ['jogo', 'jogab', 'hist', 'arte', 'musica', 'multi'], premios = p => { const r = {}; if (p && typeof p === 'object') for (const k of PREMIOS) { const i = p[k], o = i && typeof i === 'object' && limpo({ n: txt(i.n, 120), a: num(i.a, 1950, 2100), c: img(i.c), t: txt(i.t, 300) }); if (o && o.n) r[k] = o } return Object.keys(r).length ? r : undefined }
+const PREMIOS = ['jogo', 'hist', 'arte', 'musica', 'multi', 'acao', 'avent', 'rpg', 'luta', 'fam', 'sim', 'esp'], premios = p => { const r = {}; if (p && typeof p === 'object') for (const k of PREMIOS) { const i = p[k], o = i && typeof i === 'object' && limpo({ n: txt(i.n, 120), a: num(i.a, 1950, 2100), c: img(i.c), t: txt(i.t, 300) }); if (o && o.n) r[k] = o } return Object.keys(r).length ? r : undefined }
 // Tudo o que há numa lista: a ordem e os prêmios do Jogo do ano.
 export const daLista = l => [...l.itens, ...Object.values(l.pr || {})]
 export const listas = l => (Array.isArray(l) ? l : []).slice(0, 100).map(x => x && typeof x === 'object' && ID.test(x.id) ? limpo({ id: x.id, nome: txt(x.nome, 80), desc: txt(x.desc, 1000), tipo: ['livre', 'ordem', 'goty'].includes(x.tipo) ? x.tipo : 'livre', ano: x.tipo === 'goty' ? num(x.ano, 1950, 2100) : undefined, em: num(x.em, 1e12, 1e13), pr: x.tipo === 'goty' ? premios(x.pr) : undefined, itens: (Array.isArray(x.itens) ? x.itens : []).slice(0, 500).map(i => limpo({ n: txt(i && i.n, 120), a: num(i && i.a, 1950, 2100), c: img(i && i.c), t: txt(i && i.t, 300) })).filter(i => i.n) }) : null).filter(x => x && x.nome)

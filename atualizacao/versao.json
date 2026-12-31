@@ -1,9 +1,9 @@
 {
- "versao": "1.95.0",
+ "versao": "1.96.0",
  "data": "2026-12-31",
- "notas": "- Configurações, Geral: quadro novo \"No navegador\", com \"Abrir no navegador\" e \"Copiar o link\", para usar o Player's Vault sem instalar nada.\n- O site abre na mesma aba em que você está no programa, se você já entrou na sua conta lá.\n- Uma faixa fina embaixo da janela leva ao site com um clique. O × esconde a faixa até você abrir o programa de novo.",
- "arquivo": "players-vault-1.95.0.pv",
- "tamanho": 2783537,
- "sha256": "e905c7470ce0c69e83fe44537641aafcd286ac936c41a6967f6836c2467667d4",
+ "notas": "- Jogo do ano: sete prêmios novos por gênero (ação, ação e aventura, RPG, luta, família, simulação e estratégia, esporte e corrida).\n- Cada um sugere só os jogos da sua categoria. No multiplayer, os online vêm primeiro. \"Ver todos do ano\" mostra o resto, e a busca aceita qualquer jogo.\n- \"Melhor jogabilidade\" saiu.",
+ "arquivo": "players-vault-1.96.0.pv",
+ "tamanho": 2786602,
+ "sha256": "11a561577922821020f5bf5cc053a2b800727963cd3015d435ed8c11e0d07846",
  "electron": "45.8.2"
 }
