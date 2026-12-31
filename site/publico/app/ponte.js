@@ -138,8 +138,8 @@ const ficha = (d, x) => { const arte = {}; for (const y of x.s.split(';')) { con
 function procura({ q, ger } = {}) {
   const d = abre(), pal = plano(String(q || '').slice(0, 80)).split(' ').filter(Boolean); if (!pal.join('') || pal.join('').length < 2) return { l: [], tot: 0 }
   const quer = new Set((Array.isArray(ger) && ger.length ? ger : [0, 1, 2, 3, 4, 6, 7]).flatMap(i => (GER[i] || [0, []])[1]).map(c => d.sis.indexOf(c))), alvo = pal.join(' '), r = []
-  const ini = pal.map(w => ' ' + w)
-  for (const x of d.l) { if (!x.sis.some(s => quer.has(s))) continue; const p = ' ' + x.p; let ok = true; for (const w of ini) if (!p.includes(w)) { ok = false; break } if (!ok) continue
+  const ini = pal.map(w => ' ' + w), ps = palavras(String(q).slice(0, 80))
+  for (const x of d.l) { if (!x.sis.some(s => quer.has(s))) continue; const p = ' ' + x.p; let ok = true; for (const w of ini) if (!p.includes(w)) { ok = false; break } if (!ok && !(ps.every(w => /\d/.test(w) || p.includes(' ' + w[0])) && acha(ps, x.b))) continue
     r.push([(x.p === alvo || x.p === 'the ' + alvo ? 0 : x.p.startsWith(alvo) || x.p.startsWith('the ' + alvo) ? 2 : 2.5) + (x.j ? 1.5 : 0) + (x.s.includes(',') ? 0 : 1.5) - Math.min(x.sis.length, 5) * 0.12, x]) }
   r.sort((a, b) => a[0] - b[0] || a[1].p.length - b[1].p.length || a[1].p.localeCompare(b[1].p))
   return { tot: r.length, l: r.slice(0, 60).map(([, x]) => { const arte = ficha(d, x), c = [...new Set(x.sis)].map(s => d.sis[s]), da = c.filter(k => quer.has(d.sis.indexOf(k))), k = da.find(y => arte[y]) || c.find(y => arte[y]); return { n: bonito(x.b), c, da, ano: x.ano || undefined, img: k && arte[k], arte } }) }

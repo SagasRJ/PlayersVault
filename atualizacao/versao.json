@@ -1,9 +1,9 @@
 {
- "versao": "1.92.0",
+ "versao": "1.93.0",
  "data": "2026-12-31",
- "notas": "- As plataformas (PC, PlayStation, Xbox e Nintendo) agora têm o mesmo estilo em todas as telas e em todos os visuais: ícone, nome, quantidade e a faixa da cor. Ficaram menores no computador e se ajustam ao tamanho da janela.\n- Listas: dá para escrever uma nota em cada jogo, ver em linhas, ordenar por nome, lançamento, estrelas ou horas (sem perder a sua ordem) e destacar os que faltam jogar.\n- Na lista de outra pessoa você também pode ordenar, ver em linhas e ler as notas dela.",
- "arquivo": "players-vault-1.92.0.pv",
- "tamanho": 2763808,
- "sha256": "5b6f860618bc229bee43dedd216a14d16c47318568bfbff6c5dbb130de1d34be",
+ "notas": "- Listas, Jogo do ano, Backlog e colar lista: a busca agora entende abreviações (\"GTA 6\", \"RE4\"), número comum ou romano e nome junto ou separado (\"Dragonball\", \"Bio Shock\").\n- Plataformas: botões mais largos e fáceis de ver em todas as telas.\n- Assinaturas: PS Plus, Game Pass e os outros serviços usam o mesmo desenho das plataformas, com o ícone de cada uma.\n- Aviso quando um jogo saiu da assinatura e continua instalado, com o espaço que ele ocupa e o botão de desinstalar.",
+ "arquivo": "players-vault-1.93.0.pv",
+ "tamanho": 2768579,
+ "sha256": "efca806a7fee1fffff5442ddc0f647f7746fe60e505b3f01a8f7c8f53c63aeee",
  "electron": "45.8.2"
 }

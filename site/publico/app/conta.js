@@ -13,7 +13,7 @@ const Conta = (() => {
   let E = null, st = { indo: false, erro: '', em: 0 }, ouve = []; const conta = o => { Object.assign(st, o); ouve.forEach(f => f()) }
   const guarda = () => window.estante.conta('guarda', E), auth = () => ({ authorization: 'Perfil ' + E.u + ':' + E.prova })
   // ---------- Juntar as mudanças dos dois lados
-  const J = x => JSON.stringify(x), LOCAIS = new Set(['saveId', 'autoQuando', 'pixVisto', 'janela', 'painel'])
+  const J = x => JSON.stringify(x), LOCAIS = new Set(['avSaiu', 'saveId', 'autoQuando', 'pixVisto', 'janela', 'painel'])
   const tres = (u, m, d, vence) => J(m) === J(d) ? m : J(u) === J(m) ? d : J(u) === J(d) ? m : vence === 'm' ? m : d
   function objeto(u = {}, m = {}, d = {}, vence, fora) { const r = {}; for (const k of new Set([...Object.keys(m), ...Object.keys(d)])) { const v = fora && fora.has(k) ? m[k] : tres(u[k], m[k], d[k], vence); if (v !== undefined) r[k] = v } return r }
   const poeMapa = b => new Map([...b.jogos.map(g => [g.id, { q: 'jogos', g }]), ...(b.fora || []).map(g => [g.id, { q: 'fora', g }])])

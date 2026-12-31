@@ -147,12 +147,13 @@
   // A loja entregou a lista completa de PC: o que estava "a conferir" e não veio nela não é uma cópia de PC.
   function ausentes(base, fonte, achados) { const tem = new Set(achados.map(a => chave(a.t))); for (const g of base.jogos) for (const l of g.l) if (l.f === fonte && l.lic === 'conferir' && !l.fixo && !l.conf && !l.auto && !tem.has(chave(l.t))) l.o = 'A ' + fonte + ' não lista este jogo no PC da sua conta; deve ser de console. Se não tem no PC, tire da lista' }
   // A Ubisoft lista junto o que é da assinatura. Quando a assinatura acaba, o jogo some da conta; compra não some.
+  // inst(g) = ainda está no PC: fica na lista, com o aviso, até a pessoa desinstalar.
   // naConta = nomes da lista inteira. O que a pessoa disse que é dela não muda. O que era do Ubisoft+ só sai na segunda falta, em outro dia, para uma falha da loja não apagar nada.
-  function sairam(base, fonte, naConta, hoje) {
+  function sairam(base, fonte, naConta, hoje, inst = () => false) {
     const r = { duvida: [], foi: [] }, tem = new Set(naConta.map(chave)); if (!tem.size) return r
     for (const g of [...base.jogos]) for (const l of [...g.l]) { if (l.f !== fonte || l.auto || l.lic === 'gratis' || !l.c.includes('PC')) continue
       if (tem.has(chave(l.t))) { l.conta = 1; delete l.sumiu; continue } if (!l.conta || (l.lic === 'meu' && ((!l.ded && !l.prova) || l.fixo))) continue
-      if (l.lic === 'assinatura') { if (!l.sumiu) l.sumiu = hoje; else if (l.sumiu < hoje) { g.l.splice(g.l.indexOf(l), 1); if (!g.l.length) { guardaFora(base, g, l); base.jogos.splice(base.jogos.indexOf(g), 1) } r.foi.push(g.nome) } continue }
+      if (l.lic === 'assinatura') { if (!l.sumiu) l.sumiu = hoje; else if (l.sumiu < hoje && !inst(g)) { g.l.splice(g.l.indexOf(l), 1); if (!g.l.length) { guardaFora(base, g, l); base.jogos.splice(base.jogos.indexOf(g), 1) } r.foi.push(g.nome) } continue }
       if (!l.sumiu) { const comp = l.prova && !l.ded; l.sumiu = hoje; l.lic = 'conferir'; delete l.ded; delete l.prova; l.o = 'Não está mais na sua conta ' + fonte + (comp ? ', mas está nos seus pedidos. Pode ter sido reembolsado; confirme' : '. Se veio do Ubisoft+, saiu com o fim da assinatura; confirme'); r.duvida.push(g.nome) } }
     return r
   }

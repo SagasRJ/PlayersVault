@@ -29,10 +29,12 @@ function achaC(ix, x) {
   // Uma letra trocada ou a mais: "Thrsaaee Houses" é "Three Houses". Só em nomes longos, e a pessoa vê o que escreveu.
   const torto = k.length < 9 ? [] : ix.l.filter(e => Math.abs(e.k.length - k.length) <= 4 && e.k.slice(0, 4) === k.slice(0, 4) && (e.k.match(/\d+/g) || []).join() === (k.match(/\d+/g) || []).join() && difL(e.k, k) <= Math.min(4, Math.floor(k.length / 5)))
   if (torto.length) { const u = [...new Map(torto.sort((p, q) => difL(p.k, k) - difL(q.k, k)).map(e => [e.g.id, e.g])).values()]; return { perto: u.slice(0, 5) } }
-  const perto = ix.l.map(e => ({ g: e.g, n: ws.filter(q => e.w.includes(q)).length, w: e.w })).filter(e => ws.length && e.n === ws.length && nums(e.w) === nums(w)).sort((p, q) => p.w.length - q.w.length); return { perto: [...new Map(perto.map(e => [e.g.id, e.g])).values()].slice(0, 5) }
+  const perto = ix.l.map(e => ({ g: e.g, n: ws.filter(q => e.w.includes(q)).length, w: e.w })).filter(e => ws.length && e.n === ws.length && nums(e.w) === nums(w)).sort((p, q) => p.w.length - q.w.length)
+  if (!perto.length) { const p = palavras(x.n); perto.push(...ix.l.filter(e => acha(p, e.t)).sort((p, q) => p.w.length - q.w.length)) } // sigla ou nome junto: "GTA 5", "dragonball"
+  return { perto: [...new Map(perto.map(e => [e.g.id, e.g])).values()].slice(0, 5) }
 }
 function planoLista(txt, ano) {
-  const l = [...jogosLog(), ...B.jogos.filter(naEstante)], js = [...new Map(l.map(g => [g.id, g])).values()].sort((a, b) => (estado(b) !== 'nao') - (estado(a) !== 'nao')), ix = { ix: A.indice(js), l: js.flatMap(g => [...new Set(nomesDe(g))].map(t => { const w = romC(t); return { g, w, k: w.join('') } })) }
+  const l = [...jogosLog(), ...B.jogos.filter(naEstante)], js = [...new Map(l.map(g => [g.id, g])).values()].sort((a, b) => (estado(b) !== 'nao') - (estado(a) !== 'nao')), ix = { ix: A.indice(js), l: js.flatMap(g => [...new Set(nomesDe(g))].map(t => { const w = romC(t); return { g, t, w, k: w.join('') } })) }
   return (Array.isArray(txt) ? txt : leLinhas(txt, ano)).map(x => ({ x, ...achaC(ix, x) }))
 }
 function fazC(p) {

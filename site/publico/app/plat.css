@@ -1,18 +1,21 @@
-/* Fileira de plataformas: um estilo só em todo o aplicativo (Biblioteca, Backlog e Estatísticas) e em todos os visuais.
+/* Fileira de plataformas: um estilo só em todo o aplicativo (Biblioteca, Backlog, Estatísticas e, com os serviços no lugar das plataformas, Assinaturas) e em todos os visuais.
    Ícone em cima, nome, quantidade, faixa da cor da plataforma no topo; a escolhida fica na cor de ação da paleta.
    Os visuais só mexem nos detalhes, pelas variáveis --pR (canto), --pT (faixa), --pL (contorno) e --pS (sombra). */
-nav#plat,.platB{--pR:min(var(--r1),10px);--pT:3px;--pL:0 0 0 1px var(--risco);--pS:0 0 #0000;display:flex;flex-flow:row wrap;align-items:stretch;gap:7px;margin:12px 0;padding:0;min-width:0;overflow:visible}
+nav#plat,.platB{--pR:min(var(--r1),10px);--pT:3px;--pL:0 0 0 1px var(--risco);--pS:0 0 #0000;display:flex;flex-flow:row wrap;align-items:stretch;gap:9px;margin:12px 0;padding:0;min-width:0;overflow:visible}
 nav#plat{margin:14px 0 12px}header>nav#plat{margin-bottom:0;padding-bottom:12px}
 :is(nav#plat,.platB) [data-p]{--c:var(--acao)}:is(nav#plat,.platB) [data-p=PC]{--c:var(--pc)}:is(nav#plat,.platB) [data-p=PlayStation]{--c:var(--ps)}:is(nav#plat,.platB) [data-p=Xbox]{--c:var(--xb)}:is(nav#plat,.platB) [data-p=Nintendo]{--c:var(--sw)}:is(nav#plat,.platB) [data-p=Outros]{--c:var(--fraca)}
-body :is(nav#plat,.platB)>button[data-p]{position:relative;display:flex;flex:0 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:80px;min-height:50px;margin:0;padding:5px 12px 4px;border:0;border-top:var(--pT) solid var(--c);border-radius:var(--pR);background:var(--papel);color:var(--tinta);font:600 12.5px/1.1 var(--fonte);font-size-adjust:none;letter-spacing:0;text-transform:none;text-shadow:none;text-align:center;white-space:nowrap;opacity:1;box-shadow:var(--pL),var(--pS)}
+body :is(nav#plat,.platB)>button[data-p]{position:relative;display:flex;flex:0 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:136px;min-height:60px;margin:0;padding:5px 24px 4px;border:0;border-top:var(--pT) solid var(--c);border-radius:var(--pR);background:var(--papel);color:var(--tinta);font:600 14px/1.1 var(--fonte);font-size-adjust:none;letter-spacing:0;text-transform:none;text-shadow:none;text-align:center;white-space:nowrap;opacity:1;box-shadow:var(--pL),var(--pS)}
 body :is(nav#plat,.platB)>button[data-p]:hover{background:color-mix(in srgb,var(--c) 14%,var(--papel))}
 body :is(nav#plat,.platB)>button[data-p][aria-pressed=true]{background:var(--acao);color:var(--acaot);border-top-color:var(--acao)}
 body :is(nav#plat,.platB)>button[data-p]:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
-body :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:17px;height:17px;margin:0;flex:none}body :is(nav#plat,.platB)>button[data-p] .icX{background:#fff;padding:1px;border-radius:4px}
-body :is(nav#plat,.platB)>button[data-p] small{margin:0;font:700 13.5px/1.1 var(--fonte);color:inherit;opacity:1;font-variant-numeric:tabular-nums}
+body :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:20px;height:20px;margin:0;flex:none}body :is(nav#plat,.platB)>button[data-p] .icX{background:#fff;padding:1px;border-radius:4px}
+body :is(nav#plat,.platB)>button[data-p] small{margin:0;font:700 15px/1.1 var(--fonte);color:inherit;opacity:1;font-variant-numeric:tabular-nums}
 .eBarra .platB{flex:1 1 100%;margin:0}
+/* Assinaturas: PS Plus é da PlayStation; Game Pass é de Xbox e PC, com os dois desenhos e a faixa meio a meio */
+.platS{margin:0;flex:1 1 0}.platS .icD{display:flex;gap:6px}body :is(nav#plat,.platS)>button[data-p][data-k=serv-gp]:not([aria-pressed=true]){border-top-color:#0000;background:linear-gradient(var(--papel),var(--papel)) padding-box,linear-gradient(90deg,var(--xb) 50%,var(--pc) 0) border-box}body :is(nav#plat,.platS)>button[data-p][data-k=serv-gp]:not([aria-pressed=true]):hover{background:linear-gradient(color-mix(in srgb,var(--c) 14%,var(--papel)) 0 0) padding-box,linear-gradient(90deg,var(--xb) 50%,var(--pc) 0) border-box}
+.planos.filaUm{flex-wrap:nowrap}.planos.filaUm .bAtual{flex:none}
 /* Detalhes de cada visual */
-[data-layout=compacta] :is(nav#plat,.platB){gap:4px;--pT:2px}[data-layout=compacta] nav#plat{margin:8px 0}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p]{min-width:74px;min-height:46px;padding:4px 10px;gap:2px;font-size:12px}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:16px;height:16px}
+[data-layout=compacta] :is(nav#plat,.platB){gap:6px;--pT:2px}[data-layout=compacta] nav#plat{margin:8px 0}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p]{min-width:112px;min-height:52px;padding:5px 18px 4px;gap:3px;font-size:13px}body[data-layout=compacta] :is(nav#plat,.platB)>button[data-p] :is(.ic,.icX){width:18px;height:18px}
 [data-layout=blocos] :is(nav#plat,.platB){--pR:14px;--pT:5px}
 [data-layout=locadora] :is(nav#plat,.platB){--pR:0px;--pT:5px;--pL:0 0 0 2px var(--risco)}
 [data-layout=cinema] :is(nav#plat,.platB){--pS:0 6px 16px #0006}[data-layout=cinema] nav#plat{margin:-68px 24px 6px;position:relative;align-items:flex-end}[data-layout=cinema] #destaque[hidden]~nav#plat{margin-top:12px;min-height:0}
@@ -23,7 +26,7 @@ body :is(nav#plat,.platB)>button[data-p] small{margin:0;font:700 13.5px/1.1 var(
 [data-layout=cyberpunk] nav#plat{margin:10px 24px 12px}
 [data-layout=cyberpunk] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 1px color-mix(in srgb,var(--c,var(--acao)) 60%,transparent)}[data-layout=cyberpunk] :is(nav#plat,.platB)>button{border-bottom-right-radius:12px!important}
 [data-layout=medieval] :is(nav#plat,.platB){--pR:2px;--pL:0 0 0 1px #8a6414}
-body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p]{font-size:14px}body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p] small{font-size:15.5px}body[data-layout=fliperama] :is(nav#plat,.platB)>button[data-p]{font-size:12.5px}
+body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p]{font-size:15px}body:is([data-layout=terminal],[data-layout=fliperama]) :is(nav#plat,.platB)>button[data-p] small{font-size:16.5px}body[data-layout=fliperama] :is(nav#plat,.platB)>button[data-p]{font-size:12.5px}
 [data-layout=terminal] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 1px var(--risco)}
 [data-layout=fliperama] :is(nav#plat,.platB){--pR:0px;--pT:4px;--pL:0 0 0 2px var(--risco)}
 [data-layout=cordel] :is(nav#plat,.platB){--pR:0px;--pL:0 0 0 2px var(--risco);--pS:4px 4px 0 1px color-mix(in srgb,var(--risco) 30%,transparent)}
@@ -38,6 +41,8 @@ body[data-layout] :is(nav#plat,.platB)>button[data-p]{flex:1 1 auto;min-width:0;
 }
 @media(max-width:700px){body[data-layout] nav#plat{margin-inline:0}body[data-layout=lateral] nav#plat{display:flex;flex-direction:row}}
 @media(max-width:345px){body :is(nav#plat,.platB){gap:3px}body[data-layout] :is(nav#plat,.platB)>button[data-p]{padding-inline:1px;font-size:11px}}
+/* Assinaturas no celular: os serviços na largura toda (com muitos, em duas linhas) e o botão de atualizar embaixo */
+@media(max-width:700px),(max-height:500px){.planos.filaUm{flex-wrap:wrap;gap:4px}.platS{flex:1 1 100%}body .platS{flex-wrap:wrap}}
 /* O nome curto (PS5, Switch 2, Xbox) entra onde o comprido não cabe; o leitor de tela continua lendo o comprido */
 .np::before{display:none;content:attr(data-m) / ""}
 @media(max-width:700px),(max-height:500px){:is(nav#plat,.platB) .np{font-size:0}:is(nav#plat,.platB) .np::before{display:inline;font-size:12px}}

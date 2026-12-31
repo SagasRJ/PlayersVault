@@ -98,10 +98,10 @@ function verFoto(g, i) {
 }
 
 // ---------- Botão direito: jogo instalado
+const desinst = async (g, a) => { const r = await window.estante.desinstalar({ f: a.f, id: a.id, nome: g.nome }); avisar(r === 'steam' ? 'A Steam vai pedir a sua confirmação' : r === 'loja' ? 'Abri o programa da ' + a.f + '. Desinstale ' + g.nome + ' por lá' : r === 'windows' ? 'Abri a lista de aplicativos do Windows. Procure ' + g.nome + ' e clique em Desinstalar' : 'Não consegui abrir o programa da ' + a.f) }
 function opInst(g, op, sub) {
   const l = lojaInst(g).filter(a => a.inst); if (!l.length) return []
-  const tira = async a => { const r = await window.estante.desinstalar({ f: a.f, id: a.id, nome: g.nome }); avisar(r === 'steam' ? 'A Steam vai pedir a sua confirmação' : r === 'loja' ? 'Abri o programa da ' + a.f + '. Desinstale ' + g.nome + ' por lá' : r === 'windows' ? 'Abri a lista de aplicativos do Windows. Procure ' + g.nome + ' e clique em Desinstalar' : 'Não consegui abrir o programa da ' + a.f) }
-  return [l.some(a => a.dir) && op('Abrir a pasta do jogo', async () => { if (!await window.estante.local(g.id)) avisar('Não achei a pasta de ' + g.nome + ' neste PC') }, 'pasta'), l.length === 1 ? op('Desinstalar (' + l[0].f + ')…', () => tira(l[0]), 'lixo') : sub('Desinstalar', l.map(a => op(a.f + '…', () => tira(a))), 'lixo')].filter(Boolean)
+  return [l.some(a => a.dir) && op('Abrir a pasta do jogo', async () => { if (!await window.estante.local(g.id)) avisar('Não achei a pasta de ' + g.nome + ' neste PC') }, 'pasta'), l.length === 1 ? op('Desinstalar (' + l[0].f + ')…', () => desinst(g, l[0]), 'lixo') : sub('Desinstalar', l.map(a => op(a.f + '…', () => desinst(g, a))), 'lixo')].filter(Boolean)
 }
 
 // ---------- Estatísticas

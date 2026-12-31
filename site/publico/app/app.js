@@ -82,7 +82,14 @@ const serve = (l, s = v.s, p = v.p) => (p === 'Tudo' || plats(l).includes(p)) &&
 const lojasMinhas = g => { const s = new Set(lv(g).filter(licMinha).map(l => l.f)); if (s.has('Steam') || s.has('Epic')) { s.delete('Ubisoft'); s.delete('Rockstar') } return s.size }
 // Está no PC, não é seu em loja nenhuma e veio de um serviço (ou ninguém sabe de onde: fica para conferir).
 const instServ = g => !ehMeu(g) && ((D[g.id] || {}).alvos || []).some(a => a.inst && lv(g).some(l => l.f === a.f && !['meu', 'gratis'].includes(l.lic)))
-const REP = { rep: ['Só os seus repetidos em mais de uma loja', g => lojasMinhas(g) > 1, 'repetidos'], uma: ['Só os seus que estão em uma loja só', g => lojasMinhas(g) === 1, 'em uma loja só'], inst: ['Só os instalados por serviço, que não são seus', instServ, 'instalados por serviço'] }
+// Saiu da assinatura e continua ocupando espaço. Só se afirma com a lista do serviço lida há pouco (Xbox e EA) ou com a conta da Ubisoft, e nunca do que é da pessoa.
+const SAIU = new Map(), saiuServ = g => { if (!instServ(g)) return ''; const at = new Set(D[g.id].alvos.filter(a => a.inst).map(a => a.f)), l = lv(g).find(l => at.has(l.f) && l.lic === 'assinatura' && (l.sumiu || (SAIU.get(l.f) || new Set()).has(N.chave(l.t)))); return l ? servico(l) : '' }
+const doPara = s => (/^(Assinatura|Nintendo)/.test(s) ? 'da ' : 'do ') + s
+function avisaSaiu() {
+  const l = B.jogos.filter(g => saiuServ(g)), ja = new Set(B.cfg.avSaiu || []), nov = l.filter(g => !ja.has(g.id)); B.cfg.avSaiu = l.map(g => g.id); if (!B.cfg.avSaiu.length) delete B.cfg.avSaiu
+  if (nov.length) avisar(nov.length === 1 ? nov[0].nome + ' saiu ' + doPara(saiuServ(nov[0])) + ' e continua instalado' : nov.length + ' jogos saíram da assinatura e continuam instalados. Em Instalados, eles têm a etiqueta Saiu'); return nov.length || ja.size !== l.length
+}
+const REP = { saiu: ['Saíram da assinatura e continuam instalados', g => !!saiuServ(g), 'fora da assinatura'], rep: ['Só os seus repetidos em mais de uma loja', g => lojasMinhas(g) > 1, 'repetidos'], uma: ['Só os seus que estão em uma loja só', g => lojasMinhas(g) === 1, 'em uma loja só'], inst: ['Só os instalados por serviço, que não são seus', instServ, 'instalados por serviço'] }
 // Dois jeitos de combinar o que está marcado, à escolha na chavinha do filtro:
 // somar (padrão) = aparece quem for de QUALQUER tipo marcado; cruzar = só quem for de TODOS ao mesmo tempo.
 const cruza = () => !!(B && B.cfg.cruza)
@@ -217,7 +224,7 @@ function blocoTipo(onde) {
     el('div', { class: 'filhos', role: 'group', 'aria-label': 'Serviços' }, ...servs.map(t => !total.get(t) ? el('div', { class: 'marca semJogo' }, el('span', {}, t, el('small', {}, 'nenhum na sua lista')), el('button', { onclick: () => verCatalogo(t) }, 'Ver catálogo')) : tipo(t, t))),
     tipo('gratis', 'Gratuitos'), tipo('conferir', 'A conferir'), el('hr', {}),
     v.tp.size && !v.tp.has('meu') ? caixa('fora', 'Esconder os que você também tem como seus', null, l => { v.soFora = l }, v.soFora) : null,
-    ...Object.entries(REP).map(([k, [t]]) => caixa(k, t, sobraRep(k), l => { v.rep = l ? k : '' }, v.rep === k))].filter(Boolean)
+    ...Object.entries(REP).filter(([k]) => k !== 'saiu' || v.rep === k || sobraRep(k)).map(([k, [t]]) => caixa(k, t, sobraRep(k), l => { v.rep = l ? k : '' }, v.rep === k))].filter(Boolean)
 }
 function tipoBotao() {
   const NM = { meu: 'Jogos seus', serv: 'Por serviço', gratis: 'Gratuitos', conferir: 'A conferir' }, t = [...v.tp], b = $('#bTipo'), p = $('#tipo'), partes = [t.length > 2 ? t.length + ' marcados' : t.map(x => NM[x] || x).join(cruza() ? ' e também ' : ' + '), v.rep && REP[v.rep][2]].filter(Boolean)
@@ -257,11 +264,11 @@ const info = g => [estado(g) !== 'nao' && estado(g) !== 'jogado' && EST[estado(g
 function cartao(g) {
   const ps = PLATS.filter(p => lv(g).some(l => plats(l).includes(p)))
   const li = el('li', { title: [g.nome, ...lv(g).map(l => l.f + ' (' + l.c.join(', ') + '): ' + (l.lic === 'meu' ? 'é seu' : servicos(l).join(' e ')))].join('\n') }, capa(g), el('span', { class: 'lomb' }, ...ps.map(p => el('i', { class: 'l' + p }))), el('strong', {}, g.nome),
-    el('small', {}, ...lojasEl(g)), info(g) && el('small', {}, info(g)), medalha(g), mostraNota(g), botaoConf(g), g.x && g.x.fav && el('span', { class: 'fav', title: 'Favorito' }, icone('estrela')), lv(g).some(l => l.novo) ? el('span', { class: 'tag' }, 'Novo') : g.x && g.x.oculto && el('span', { class: 'tag' }, 'Oculto')); alvo(li, g); abreAoClicar(li, g); return li
+    el('small', {}, ...lojasEl(g)), info(g) && el('small', {}, info(g)), medalha(g), mostraNota(g), botaoConf(g), g.x && g.x.fav && el('span', { class: 'fav', title: 'Favorito' }, icone('estrela')), saiuServ(g) ? el('span', { class: 'tag sai' }, 'Saiu ' + doPara(saiuServ(g))) : lv(g).some(l => l.novo) ? el('span', { class: 'tag' }, 'Novo') : g.x && g.x.oculto && el('span', { class: 'tag' }, 'Oculto')); alvo(li, g); abreAoClicar(li, g); return li
 }
 function linha(g) {
   const ps = PLATS.filter(p => lv(g).some(l => plats(l).includes(p)))
-  const li = el('li', {}, el('div', { class: 'nome' }, el('span', { class: 'lomb', title: ps.join(', ') }, ...ps.map(p => el('i', { class: 'l' + p }))), el('span', {}, g.nome, info(g) && el('small', {}, info(g))), medalha(g), g.x && g.x.fav && el('span', { class: 'fav' }, icone('estrela')), lv(g).some(l => l.novo) ? el('span', { class: 'tag' }, 'Novo') : g.x && g.x.oculto && el('span', { class: 'tag' }, 'Oculto')),
+  const li = el('li', {}, el('div', { class: 'nome' }, el('span', { class: 'lomb', title: ps.join(', ') }, ...ps.map(p => el('i', { class: 'l' + p }))), el('span', {}, g.nome, info(g) && el('small', {}, info(g))), medalha(g), g.x && g.x.fav && el('span', { class: 'fav' }, icone('estrela')), saiuServ(g) ? el('span', { class: 'tag sai' }, 'Saiu ' + doPara(saiuServ(g))) : lv(g).some(l => l.novo) ? el('span', { class: 'tag' }, 'Novo') : g.x && g.x.oculto && el('span', { class: 'tag' }, 'Oculto')),
     el('div', { class: 'lic' }, ...lv(g).map(l => el('span', { class: l.lic === 'conferir' ? 'conferir' : l.lic === 'meu' ? '' : 'sub', title: [l.t, l.o].filter(Boolean).join('\n') }, B.cfg.lojaTexto ? el('b', {}, l.f) : logoEl(l.f), (l.f === 'PlayStation' || l.f === 'Nintendo' ? ' ' + l.c.filter(temC).join(' e ') : l.f === 'Xbox' && l.c.join() === 'Xbox Series' ? ' Series X|S' : '') + (l.lic === 'meu' ? '' : ' [' + servicos(l).join(' e ') + ']'))), v.s !== 'conferir' && botaoConf(g)), mostraNota(g))
   if (estrelasDe(g) != null) li.classList.add('cNota'); li.prepend(capa(g)); alvo(li, g); if (v.s !== 'conferir') abreAoClicar(li, g)
   if (v.s === 'conferir') g.l.forEach((l, i) => { if (l.lic !== 'conferir' || !l.c.some(temC)) return
@@ -374,6 +381,7 @@ function detalhe() {
   d.replaceChildren(pg ? el('button', { id: 'dVolta', onclick: voltar }, '← Voltar') : '',
     fundoPag(g), el('div', { class: 'dtopo' }, capa(g), el('div', { class: 'dtit' }, el('h2', {}, g.nome), el('p', {}, [V('dev') || V('pub'), V('ano')].filter(Boolean).join(' · ')),
       el('div', { class: 'dbot' }, pr && el('button', { class: 'forte', id: 'dAbre', onclick: () => abrirNa(g, pr) }, icone('baixa'), nomeAcao(pr)), el('button', { id: 'dFav', 'aria-pressed': String(!!(g.x && g.x.fav)), onclick: () => favoritar(g) }, icone('estrela'), g.x && g.x.fav ? 'Favorito' : 'Favoritar')),
+      saiuServ(g) ? el('p', { class: 'dSaiu' }, 'Este jogo saiu ' + doPara(saiuServ(g)) + ' e continua instalado' + (V('tam') ? ', ocupando ' + tamTxt(V('tam')) : '') + '. ', el('button', { id: 'dTiraI', onclick: () => desinst(g, D[g.id].alvos.find(a => a.inst)) }, 'Desinstalar')) : '',
       el('dl', { class: 'dnum' }, ...par('Tempo jogado', V('min') > 0 ? [tempo(V('min')), !(g.x && g.x.min) && (V('cta') || V('pn')) && el('small', { class: 'viaPn' }, V('cta') ? 'pela conta ' + (V('cta')) : 'pelo Playnite')].filter(Boolean) : 'Sem registro'), ...par('Última sessão', V('ult') ? quando(V('ult')) : 'Sem registro'), ...par('Nota dos jogadores', notasEl(g)), ...par('Tempo para zerar', zerEl(D[g.id])), ...par('Quanto costuma durar', (D[g.id] || {}).zer && D[g.id].zer[3] >= 5 ? null : durTxt(D[g.id])), ...par('Estado', est), ...par('Sua nota', [estrelasEd(g), estrelasDe(g) != null && el('button', { id: 'dSemNota', class: 'tiraN', onclick: () => darNota(g, null) }, 'Tirar a nota')].filter(Boolean))), blocoReg(g), blocoConq(g), achaJ(g.id) ? blocoExp(g) : '', V('desc') ? el('p', { class: 'ddesc' }, V('desc')) : '', linksPag(g))), fotosPag(g),
     el('h3', {}, new Set(g.l.map(l => l.f)).size > 1 ? 'Lojas em que você tem' : 'Loja em que você tem'), el('ul', { class: 'dloj' }, ...linhasL.map(loja)),
     ...assNoDetalhe(g), el('h3', {}, 'Sobre o jogo'), el('dl', { class: 'dinf' }, ...par('Distribuidora', V('pub')), ...par('Desenvolvedora', V('dev')), ...par('Lançamento', V('lanc') && !(g.x && g.x.ano) ? dataTxt(V('lanc')) : V('ano') && String(V('ano'))), ...par('Gênero', (V('gen') || []).slice(0, 5).join(', ')), ...par('Série', V('serie')), ...par('Plataformas', cs.join(', ')), ...par('Classificação indicativa', V('cls')),
@@ -525,7 +533,7 @@ async function buscar(so, mais) {
 function juntaLojas(r) {
   const res = []; for (const g of B.jogos) for (const l of g.l) delete l.novo
   const mudou = [], foram = []
-  for (const [f, x] of Object.entries(r).sort((a, b) => (a[0] === 'Rockstar') - (b[0] === 'Rockstar'))) { if (f === 'Rockstar') x.itens = semRepetirRockstar(B, x.itens); if (x.soConsole) N.passarXbox(B, x.soConsole); if (x.testes && x.testes.length) N.tiraTestes(B, f, x.testes); N.acertarConsole(B, f, x.itens); mudou.push(...N.promover(B, f, x.itens)); if (x.completo) N.ausentes(B, f, x.itens); if (f === 'Ubisoft') N.rebaixar(B, f, x.itens); const n = N.juntar(B, f, x.itens, hoje()); if (x.naConta) { const s = N.sairam(B, f, [...x.naConta, ...x.itens.map(y => y.t)], hoje()); foram.push(...s.foi) } B.ultima[f] = hoje(); res.push(...n.map(t => t + ' (' + f + ')')) }
+  for (const [f, x] of Object.entries(r).sort((a, b) => (a[0] === 'Rockstar') - (b[0] === 'Rockstar'))) { if (f === 'Rockstar') x.itens = semRepetirRockstar(B, x.itens); if (x.soConsole) N.passarXbox(B, x.soConsole); if (x.testes && x.testes.length) N.tiraTestes(B, f, x.testes); N.acertarConsole(B, f, x.itens); mudou.push(...N.promover(B, f, x.itens)); if (x.completo) N.ausentes(B, f, x.itens); if (f === 'Ubisoft') N.rebaixar(B, f, x.itens); const n = N.juntar(B, f, x.itens, hoje()); if (x.naConta) { const s = N.sairam(B, f, [...x.naConta, ...x.itens.map(y => y.t)], hoje(), g => ((D[g.id] || {}).alvos || []).some(a => a.f === f && a.inst)); foram.push(...s.foi) } B.ultima[f] = hoje(); res.push(...n.map(t => t + ' (' + f + ')')) }
   mudou.push(...irmasPS()); compradasUbi(); return { res, mudou, foram }
 }
 async function receber(r) {
