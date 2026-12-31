@@ -87,8 +87,8 @@
 1980|co671u|Warlords
 1980|co5qhq|Fishing Derby
 1980|co5qwx|Rally-X
-1980|co9iws|The Wizard and the Princess
 1980|co3j6p|Moon Cresta
+1980|co9iws|The Wizard and the Princess
 1980|co7kth|Dragster
 1980|co3c5e|Armor Attack
 1980|co986n|Golf
@@ -192,10 +192,10 @@
 1982|co9ibk|Deadline
 1982|co1pg3|Dragonfire
 1982|co7yj2|Alien
+1982|coc1m6|Pengo
 1982|bi6swt2b9qowicfstpee|Aztec Challenge
 1982|co9oha|Jungle Hunt
 1982|co2zgd|Zork III: The Dungeon Master
-1982|coc1m6|Pengo
 1982|co6i2b|Grand Prix
 1982|co853m|Tron
 1982|co1pfs|Advanced Dungeons & Dragons Cartridge
@@ -734,10 +734,10 @@
 1987|co4o95|Head Over Heels
 1987|co2zpj|Time Soldiers
 1987|co52d4|Wonder Boy: Monster Land
-1987|co91p7|Golvellius: Valley of Doom
 1987|co6v2o|Bases Loaded
 1987|co3z7x|RoadBlasters
 1987|co4o80|Xybots
+1987|co91p7|Golvellius: Valley of Doom
 1987|co28a4|Darius
 1987|co9v03|Superman
 1987|co4i83|Wings of Fury
@@ -921,7 +921,6 @@
 1988|co5tts|Wizardry V: Heart of the Maelstrom
 1988|co2vfg|Atomic Robo-Kid
 1988|co6nu8|Cyberball
-1988|elda7w0x20ojqybgljqt|Katakis
 1988|co2s7l|Neuromancer
 1988|co4wya|Ys II: Ancient Ys Vanished - The Final Chapter
 1988|co6oxx|Wayne Gretzky Hockey
@@ -936,6 +935,7 @@
 1988|co2zlq|Batman: The Caped Crusader
 1988|co5wvf|Times of Lore
 1988|co6xph|Titan
+1988|elda7w0x20ojqybgljqt|Katakis
 1988|co3wlk|The Manhole
 1988|co8i8r|Blade Eagle 3-D
 1988|co3rkd|Twin Eagle
@@ -1037,7 +1037,6 @@
 1989|co6yfl|Future Wars
 1989|co8gox|J.R.R. Tolkien's War in Middle Earth
 1989|co4tup|Herzog Zwei
-1989|co6orn|Monster Party
 1989|co6695|Mother
 1989|co4qsx|Motocross Maniacs
 1989|co9cxx|Bloodwych
@@ -1049,6 +1048,7 @@
 1989|co5p1u|World Championship Soccer
 1989|co5lgz|Hellfire
 1989|coa5bl|Military Madness
+1989|co6orn|Monster Party
 1989|co3w9e|Arch Rivals
 1989|co211k|688 Attack Sub
 1989|co2msq|Dragon Breed
@@ -1116,6 +1116,7 @@
 1989|co2z1l|Twin Hawk
 1989|co96bt|Neutopia
 1989|co5vvz|Pipe Dream
+1989|co27g6|Dynamite Duke
 1989|co1xu6|A Nightmare on Elm Street
 1989|co9812|X-Men: Madness in Murderworld
 1989|co8pzj|Secret Quest
@@ -1194,10 +1195,10 @@
 1990|codbv7|Ultima VI: The False Prophet
 1990|co7trb|Dragon Warrior IV
 1990|co4iaf|A Boy and His Blob: Trouble on Blobolonia
+1990|co9uzq|Snake Rattle 'n' Roll
 1990|co264b|Mercs
 1990|co5x43|Little Nemo: The Dream Master
 1990|co4ek8|Crystalis
-1990|co9uzq|Snake Rattle 'n' Roll
 1990|co4ert|Phantasy Star III: Generations of Doom
 1990|co8thq|Dick Tracy
 1990|co67qx|Bonanza Bros.
@@ -1206,13 +1207,13 @@
 1990|co21vc|Red Baron
 1990|co4tut|Ghostbusters
 1990|coctbt|Rick Dangerous 2
+1990|cob9o2|Kid Dracula
 1990|co4o43|Bomberman
 1990|co2dfq|King's Bounty
 1990|co285x|Wizardry: Bane of the Cosmic Forge
 1990|coctep|Ski or Die
 1990|co84zb|Lotus Esprit Turbo Challenge
 1990|co31gk|Kick Off 2
-1990|cob9o2|Kid Dracula
 1990|co2gm6|M.U.S.H.A.
 1990|co5ntg|Klax
 1990|co287t|Air Buster
@@ -1236,14 +1237,15 @@
 1990|co9207|Adventures in the Magic Kingdom
 1990|co5fxr|Target Earth
 1990|co47z6|Magician Lord
+1990|co6nzm|Gun Nac
 1990|co4atz|Worlds of Ultima: The Savage Empire
 1990|co5ntn|LHX: Attack Chopper
 1990|co9ebe|Mad Dog McCree
 1990|co5mun|Joe Montana Football
 1990|co2jhz|Shadow of the Beast II
-1990|co6nzm|Gun Nac
 1990|co9i99|Solar Striker
 1990|co2dp3|The Amazing Spider-Man
+1990|co6os1|A Nightmare on Elm Street
 1990|co8hgs|Sid Meier's Railroad Tycoon
 1990|co5v8n|Jones in the Fast Lane
 1990|coa2kt|Solar Jetman: Hunt for the Golden Warpship
@@ -1251,10 +1253,11 @@
 1990|co9dch|Creatures
 1990|co2f79|California Games II
 1990|co2rci|Solstice: The Quest for the Staff of Demnos
-1990|co6os1|A Nightmare on Elm Street
 1990|cocxoy|The Bugs Bunny Birthday Blowout
 1990|co6o2u|Mad Max
+1990|co9rl3|Balloon Kid
 1990|co50d6|SimEarth: The Living Planet
+1990|co5wr2|Wings
 1990|co2eyd|Growl
 1990|co2f73|Disney's DuckTales: The Quest for Gold
 1990|co5xos|Silent Service II
@@ -1262,23 +1265,22 @@
 1990|co89oi|The Amazing Spider-Man
 1990|co2k3x|Super Cars
 1990|co4qlv|Back to the Future Part II
+1990|co61vg|Arrow Flash
 1990|co6oxa|Tecmo World Wrestling
 1990|co7wok|Test Drive III: The Passion
 1990|co5pwu|Burai Fighter
-1990|co9rl3|Balloon Kid
 1990|co85ls|James Pond: Underwater Agent
-1990|co5wr2|Wings
 1990|co6rtt|Devil's Crush
 1990|co2mia|Catrap
 1990|co639i|Mega Twins
 1990|codipc|PGA Tour Golf
 1990|co9i1b|Race Drivin'
 1990|co8rqu|Rod-Land
-1990|co61vg|Arrow Flash
 1990|coc2wz|Code Name: Viper
 1990|co6otr|The Punisher
 1990|co6do2|Gaiares
 1990|co6z0s|Nam-1975
+1990|cod71m|Captain Tsubasa Vol. II: Super Striker
 1990|co96dk|Skate or Die: Bad 'N Rad
 1990|co5k23|Buck Rogers: Countdown to Doomsday
 1990|co8hg9|Shove It! The Warehouse Game
@@ -1297,7 +1299,6 @@
 1990|co3wbs|Rad Racer II
 1990|co6oyn|Swords and Serpents
 1990|co4erk|Werewolf: The Last Warrior
-1990|cod71m|Captain Tsubasa Vol. II: Super Striker
 1990|co8d5v|Dragon Fighter
 1990|co4wno|Commander Keen: Invasion of the Vorticons
 1990|co5xot|Champions of Krynn
@@ -1318,7 +1319,10 @@
 1990|co3tqq|Gate of Doom
 1990|co26ia|Digital Devil Story: Megami Tensei II
 1990|co49ec|Wizards & Warriors X: Fortress of Fear
+1990|co3gv7|Fire Hawk: Thexder - The Second Contact
 1990|co4etr|Pin-Bot
+1990|co4vku|Downtown Nekketsu March Super-Awesome Field Day!
+1990|coawzc|Dragon Ball Z: Kyoushuu! Saiya-jin
 1990|co4qdd|Antheads: It Came from the Desert II
 1990|coc8om|Shanghai II: Dragon's Eye
 1990|co5xp0|Bible Adventures
@@ -1342,9 +1346,6 @@
 1990|co6nu4|Classic Concentration
 1990|co6nue|Dash Galaxy in the Alien Asylum
 1990|co6amc|Tecmo World Cup Soccer
-1990|co3gv7|Fire Hawk: Thexder - The Second Contact
-1990|co4vku|Downtown Nekketsu March Super-Awesome Field Day!
-1990|coawzc|Dragon Ball Z: Kyoushuu! Saiya-jin
 1990|co6zf0|Dick Tracy
 1990|co2s8h|Out Zone
 1990|co6l6c|Batman
@@ -1895,7 +1896,6 @@
 1992|co9tvt|Predator 2
 1992|co9n6s|New Adventure Island
 1992|co2jan|Lethal Weapon
-1992|co3w8b|Family Dog
 1992|co5yv2|Battle Blaze
 1992|co306y|Cacoma Knight in Bizyland
 1992|co2w24|Battle Clash
@@ -1915,6 +1915,7 @@
 1992|co2psi|Cool World
 1992|co7xtk|Looney Tunes
 1992|co685z|Soldier Blade
+1992|co3w8b|Family Dog
 1992|co8kyq|Paladin's Quest
 1992|co3gns|Garry Kitchen's Super Battletank: War in the Gulf
 1992|co6nsy|Bee 52
@@ -2075,11 +2076,11 @@
 1993|co5lfo|General Chaos
 1993|co2hig|Sailor Moon
 1993|co4sld|Splatterhouse 3
+1993|co6vv9|Kid Dracula
 1993|co2cq2|Ultima Underworld II: Labyrinth of Worlds
 1993|co5vh8|SimFarm
 1993|co4wp9|Pirates! Gold
 1993|co2dir|WWF Royal Rumble
-1993|co6vv9|Kid Dracula
 1993|co2zhs|Ranger X
 1993|co2dgq|Teenage Mutant Ninja Turtles: Tournament Fighters
 1993|co2st3|Putt-Putt Goes to the Moon
@@ -2184,7 +2185,6 @@
 1993|co84wr|James Pond 3: Operation Starfish
 1993|co2y3p|Innocent Until Caught
 1993|co2dpk|Tom and Jerry: Frantic Antics!
-1993|co3jht|Oscar
 1993|co5k42|Columns III
 1993|co3g97|MechWarrior
 1993|co6vho|Beethoven: The Ultimate Canine Caper!
@@ -2217,6 +2217,7 @@
 1993|co2doj|The Ren & Stimpy Show: Veediots!
 1993|co2dph|Tiny Toon Adventures 2: Montana's Movie Madness
 1993|co2e9v|Star Wars Chess
+1993|co3jht|Oscar
 1993|co7vxx|Jetpack
 1993|co2dpq|We're Back!: A Dinosaur's Story
 1993|co3ba8|Uncharted Waters: New Horizons
@@ -2749,7 +2750,6 @@
 1995|coboor|Slipstream 5000
 1995|co6fbb|Legend of Illusion Starring Mickey Mouse
 1995|co5ntx|Marsupilami
-1995|co4sok|Baku Baku
 1995|co2dip|Zoop
 1995|co4uz0|Virtual Pool
 1995|co6t9o|Full Tilt! Pinball
@@ -2765,6 +2765,7 @@
 1995|co43ng|Ecco Jr.
 1995|co3wk1|Brain Dead 13
 1995|co2g05|Big Red Racing
+1995|co4sok|Baku Baku
 1995|co3gyx|Bug!
 1995|co8lt4|Majuu-ou: King of Demons
 1995|co2uj7|Super Sidekicks 3: The Next Glory
@@ -3667,7 +3668,6 @@
 1998|co6k74|Tales of Phantasia
 1998|co4eqo|Ninja: Shadow of Darkness
 1998|co39yq|Wipeout 64
-1998|co5cr4|Centipede
 1998|co3pzm|Nam
 1998|co39y7|Rush 2: Extreme Racing USA
 1998|codxxj|Kagero: Deception II
@@ -3687,6 +3687,7 @@
 1998|co2ie2|MechCommander
 1998|mx3ytab9xin2biz8egpi|Viper Racing
 1998|co7ffj|The 4th Coming
+1998|co5cr4|Centipede
 1998|co6f0x|Iggy's Reckin' Balls
 1998|co39yb|Kobe Bryant in NBA Courtside
 1998|co2drw|Fighters Destiny
@@ -3740,6 +3741,7 @@
 1998|co7cqw|Animaniacs: Ten Pin Alley
 1998|co5yx8|Motorhead
 1998|co7ivw|MLB 99
+1998|coa36i|Falcon 4.0
 1998|co391y|Z.A.R.
 1998|co4hh1|Shining Force III: 2nd Scenario
 1998|co985b|Asteroids
@@ -3748,7 +3750,6 @@
 1998|co26ej|Return to Krondor
 1998|co3qrt|Pajama Sam's Lost & Found
 1998|co42zb|Tender Loving Care
-1998|coa36i|Falcon 4.0
 1998|co4gvd|Industry Giant
 1998|co3l64|You Don't Know Jack Vol. 4: The Ride
 1998|co3z1p|FireTeam
@@ -4523,8 +4524,8 @@
 2001|co48s4|Z: Steel Soldiers
 2001|co6pm9|Power Rangers Time Force
 2001|co6hll|Astérix: Mega Madness
-2001|co5x9c|S.W.I.N.E.
 2001|co1nlb|StepMania
+2001|co5x9c|S.W.I.N.E.
 2001|coah6p|Pocket Tanks
 2001|co1tvs|Anarchy Online
 2001|co6ofe|SpongeBob SquarePants: SuperSponge
@@ -4561,7 +4562,6 @@
 2001|co490y|Final Fight One
 2001|co202k|Mega Man Xtreme 2
 2001|co9n75|Aidyn Chronicles: The First Mage
-2001|co1otx|Dave Mirra Freestyle BMX 2
 2001|co4yv7|Legends of Wrestling
 2001|co9das|Beyblade: Let it Rip!
 2001|co8qkg|Twisted Metal: Small Brawl
@@ -4578,6 +4578,7 @@
 2001|co2mkb|Lufia: The Legend Returns
 2001|co54ut|Madden NFL 2002
 2001|co3zxo|Freddi Fish 5: The Case of the Creature of Coral Cove
+2001|co1otx|Dave Mirra Freestyle BMX 2
 2001|co2plm|Bomberman Tournament
 2001|co236t|Three Kingdoms: Fate of the Dragon
 2001|co9rlk|Formula One 2001
@@ -4621,6 +4622,7 @@
 2001|cobutj|Extermination
 2001|co2np5|The Sting!
 2001|co2ni9|Jade Cocoon 2
+2001|co3khd|WWII Online
 2001|co2qap|Hamtaro: Ham-Hams Unite!
 2001|co5p1d|Hot Shots Golf 3
 2001|co1y6k|Dragon Warrior Monsters 2: Cobi's Journey
@@ -4649,7 +4651,6 @@
 2001|coa450|Atlantis III: The New World
 2001|co4bui|Airxonix
 2001|co47v8|Star Wars: Super Bombad Racing
-2001|co3khd|WWII Online
 2001|co2zh3|Carnivores: Ice Age
 2001|co2wir|Growlanser II: The Sense of Justice
 2001|co608s|Monkey Ball
@@ -4863,7 +4864,6 @@
 2002|co2y56|Die Hard: Nakatomi Plaza
 2002|co4es9|LEGO Soccer Mania
 2002|co3d6k|Melty Blood
-2002|co2msy|Sid Meier's SimGolf
 2002|co1ou6|Die Hard: Vendetta
 2002|co4929|Mat Hoffman's Pro BMX 2
 2002|co3gku|Sega Soccer Slam
@@ -4878,6 +4878,7 @@
 2002|co7w00|Polda 4
 2002|co2e97|Star Trek: Bridge Commander
 2002|co30us|Madden NFL 2003
+2002|co2msy|Sid Meier's SimGolf
 2002|co49os|Lufia: The Ruins of Lore
 2002|co3wvp|The Sum of All Fears
 2002|co7mdv|Big Mutha Truckers
@@ -4898,7 +4899,6 @@
 2002|co2q9o|Grand Prix 4
 2002|co1p27|Tales of Destiny 2
 2002|co3c0h|DoDonPachi DaiOuJou
-2002|co7ydr|NASCAR: Dirt to Daytona
 2002|co2dzb|Shrek Super Party
 2002|co6tx8|Largo Winch: Empire Under Threat
 2002|co2gn4|NBA 2K3
@@ -4922,6 +4922,7 @@
 2002|co6a01|RPG Maker 2003
 2002|co6t1w|Wipeout Fusion
 2002|co2qdc|Hot Wheels Velocity X
+2002|co7ydr|NASCAR: Dirt to Daytona
 2002|co1oxa|Minority Report: Everybody Runs
 2002|co1oz5|Robotech: Battlecry
 2002|co1oza|Rocket Power: Beach Bandits
@@ -4946,7 +4947,6 @@
 2002|co5gh1|Bomberman Jetters
 2002|co1oug|Dr. Muto
 2002|co3ga7|Legends of Wrestling II
-2002|codugn|NASCAR Thunder 2003
 2002|co1p1v|Street Hoops
 2002|co8z8d|Delta Force: Urban Warfare
 2002|co2fo3|Super Robot Taisen: Original Generation
@@ -4966,6 +4966,7 @@
 2002|co1pef|Shrek Extra Large
 2002|co8i89|Big Money!
 2002|co1w1m|Disney's PK: Out of the Shadows
+2002|co22p7|Dragon's Lair 3D: Return to the Lair
 2003|co1tmz|Star Wars: Knights of the Old Republic
 2003|co2lcl|Max Payne 2: The Fall of Max Payne
 2003|co2n19|Call of Duty
@@ -5183,15 +5184,15 @@
 2003|co2dyt|Batman: Rise of Sin Tzu
 2003|co1osr|Arc the Lad: Twilight of the Spirits
 2003|co5kka|Yu-Gi-Oh! Reshef of Destruction
-2003|co4hh5|Microsoft Flight Simulator 2004: A Century of Flight
 2003|co30uu|Madden NFL 2004
 2003|co2idh|NASCAR Racing 2003 Season
-2003|co97y4|Tiger Woods PGA Tour 2004
 2003|co9c2m|Ford Racing 2
 2003|co2erx|Magic: The Gathering - Battlegrounds
 2003|co3gbf|Way of the Samurai 2
 2003|co29ng|Nancy Drew: The Haunted Carousel
 2003|co7nkv|Empires: Dawn of the Modern World
+2003|co4hh5|Microsoft Flight Simulator 2004: A Century of Flight
+2003|co97y4|Tiger Woods PGA Tour 2004
 2003|coasjs|OutRun 2
 2003|co1wwi|Amplitude
 2003|co1owo|Looney Tunes: Back in Action
@@ -5504,7 +5505,6 @@
 2004|co9mbd|Michigan: Report from Hell
 2004|co2qsy|Nancy Drew: The Secret of Shadow Ranch
 2004|co4bkj|SuperTux
-2004|co9dga|Capcom Fighting Evolution
 2004|co4byk|Crazyracing Kartrider
 2004|co45jc|Army Men: Sarge's War
 2004|co45jh|Tak 2: The Staff of Dreams
@@ -5522,6 +5522,7 @@
 2004|co8wpo|18 Wheels of Steel: Pedal to the Metal
 2004|co47kd|Yoshi Topsy-Turvy
 2004|co941i|IMVU
+2004|co9dga|Capcom Fighting Evolution
 2004|co2o28|Hamsterball
 2004|co97xr|Tiger Woods PGA Tour 2005
 2004|co49w0|The Adventures of Jimmy Neutron Boy Genius: Attack of the Twonkies
@@ -5829,7 +5830,6 @@
 2005|coa8m9|Shadow Hearts: From the New World
 2005|co25l7|Crime Life: Gang Wars
 2005|co1ou0|Dead to Rights II
-2005|co2hmn|NHL 2K6
 2005|co2hg8|Tony Hawk's American Sk8land
 2005|co3plp|Luxor
 2005|co24mq|Earth 2160
@@ -5841,6 +5841,7 @@
 2005|co1poh|Untold Legends: Brotherhood of the Blade
 2005|co9svk|Narcissu
 2005|co46rx|Death by Degrees
+2005|co2hmn|NHL 2K6
 2005|co1w7o|Red Ninja: End of Honor
 2005|co1vue|SOCOM 3: U.S. Navy SEALs
 2005|co3t02|Tower Bloxx
@@ -6011,10 +6012,10 @@
 2006|co8091|SpongeBob SquarePants: Creature From the Krusty Krab
 2006|co2gnc|NBA Live 07
 2006|co21ti|Mario vs. Donkey Kong 2: March of the Minis
+2006|co4r14|Onimusha: Dawn of Dreams
 2006|coa3hr|Yu-Gi-Oh! GX Tag Force
 2006|co2ivp|Tenchu Z
 2006|co2s7y|Feeding Frenzy 2: Shipwreck Showdown
-2006|co4r14|Onimusha: Dawn of Dreams
 2006|co4o8x|Scratches
 2006|co1pnq|Mega Man Powered Up
 2006|co1ubd|Naruto: Uzumaki Chronicles 2
@@ -6804,8 +6805,8 @@
 2009|co23vr|The Saboteur
 2009|co2lba|Grand Theft Auto: Chinatown Wars
 2009|co1rjd|Risen
-2009|co3j9z|Killzone 2
 2009|co2d9p|The Secret of Monkey Island: Special Edition
+2009|co3j9z|Killzone 2
 2009|co214k|Empire: Total War
 2009|co2sn9|Killing Floor
 2009|co2h9b|Red Faction: Guerrilla
@@ -6939,7 +6940,6 @@
 2009|coafqb|Hatsune Miku: Project Diva
 2009|co2cdw|Shatter
 2009|co222u|Runaway 3: A Twist of Fate
-2009|co1xq5|NHL 10
 2009|co1q67|Majesty 2: The Fantasy Kingdom Sim
 2009|co4a3e|Rabbids Go Home
 2009|co25gw|50 Cent: Blood on the Sand
@@ -6947,6 +6947,7 @@
 2009|co2dzy|Picross 3D
 2009|co2h21|The Maw
 2009|co4yqa|Eat Lead: The Return of Matt Hazard
+2009|co1xq5|NHL 10
 2009|co2p7c|Damnation
 2009|co1xic|Assassin's Creed II: Discovery
 2009|co2b4l|Resistance: Retribution
@@ -7308,7 +7309,6 @@
 2010|co219p|Hoard
 2010|codgor|Toy Soldiers
 2010|co1t2a|Nancy Drew: Shadow at the Water's Edge
-2010|co8cif|Blade Kitten
 2010|co2rxq|Zen Bound 2
 2010|co3gdp|Dragon Ball: Origins 2
 2010|co6xuj|Bejeweled Blitz
@@ -7320,6 +7320,7 @@
 2010|co4x3v|NCAA Football 11
 2010|co1uyg|Rocket Knight
 2010|co2j5f|Ace Combat: Joint Assault
+2010|co8cif|Blade Kitten
 2010|co2c0x|Comic Jumper: The Adventures of Captain Smiley
 2010|co89ov|Real Kanojo
 2010|co2lae|Asphalt 6: Adrenaline
@@ -7337,7 +7338,6 @@
 2010|co2ime|Greed Corp
 2010|co25cc|Chime
 2010|co4vwb|Shiren the Wanderer: The Tower of Fortune and the Dice of Fate
-2010|co6k75|Global Agenda
 2010|co42y1|Tasty Planet: Back for Seconds
 2010|co30ol|One Chance
 2010|cobox7|Bleach: Heat the Soul 7
@@ -7355,6 +7355,7 @@
 2010|co2qt0|Nancy Drew: Warnings at Waverly Academy
 2010|co1tox|Disciples III: Resurrection
 2010|cobeyx|Start the Party!
+2010|co6k75|Global Agenda
 2010|co3gg2|Dragon Quest Monsters: Joker 2
 2010|co407r|Inazuma Eleven 3: Lightning Bolt
 2010|fxhxoyq4dn13arb3wpnt|Bad Ice Cream
@@ -7512,11 +7513,11 @@
 2011|co1u1c|SpaceChem
 2011|coaw9a|Dino D-Day
 2011|co1o0u|Operation Flashpoint: Red River
-2011|co1psh|Disney Universe
 2011|co1n4v|De Blob 2
 2011|cocbuk|Pandora's Tower
 2011|co2628|Puzzle Agent 2
 2011|co3gcw|The Battle Cats
+2011|co1psh|Disney Universe
 2011|co1v09|Capsized
 2011|co2f6g|FlatOut 3: Chaos & Destruction
 2011|co1nzs|Insanely Twisted Shadow Planet
@@ -7597,7 +7598,6 @@
 2011|co1uyi|Revenge of the Titans
 2011|cobqc5|Universe Sandbox Legacy
 2011|cocq5r|Magic: The Gathering - Duels of the Planeswalkers 2012
-2011|co1wqu|Dance Central 2
 2011|co21e9|No Time to Explain
 2011|co2srh|Streets of Rage Remake
 2011|co2qv4|Nuclear Dawn
@@ -7606,6 +7606,7 @@
 2011|co49l3|Bodycount
 2011|co2hdb|Escape Goat
 2011|co4p6q|Dynasty Warriors Next
+2011|co1wqu|Dance Central 2
 2011|co1tsh|Acceleration of Suguri 2
 2011|cocae1|Tiny Tower
 2011|co4291|Heavy Fire: Afghanistan
@@ -7613,7 +7614,6 @@
 2011|co2fgo|Conduit 2
 2011|co2phd|Atelier Meruru: The Apprentice of Arland
 2011|co3llv|Arcania: Fall of Setarrif
-2011|co3zi0|Atom Zombie Smasher
 2011|co22ak|The Adventures of Shuggy
 2011|co3dhp|Cave Story 3D
 2011|co2o58|Treasure Adventure Game
@@ -7624,6 +7624,7 @@
 2011|co70s7|Nintendogs + Cats: Toy Poodle & New Friends
 2011|co4oqr|Steel Diver
 2011|co99jw|SOCOM 4: U.S. Navy SEALs
+2011|co3zi0|Atom Zombie Smasher
 2011|co2flp|Dungeons
 2011|co2zi4|Inazuma Eleven GO: Shadow
 2011|co2j7r|English Country Tune
@@ -7911,7 +7912,6 @@
 2012|co1ryf|Brave
 2012|co2sj0|Dragon City
 2012|co21fz|Pixel Dungeon
-2012|co228v|Dragon Ball Z For Kinect
 2012|co4gjl|NeverDead
 2012|cocvyo|Rainbow Moon
 2012|co2rx9|You Have to Win the Game
@@ -7923,6 +7923,7 @@
 2012|co22hc|Frog Fractions
 2012|co4k5i|Zombie Tsunami
 2012|co9o2e|My Racing Career
+2012|co228v|Dragon Ball Z For Kinect
 2012|co1wsd|Rock Band Blitz
 2012|co2gyf|Lumines Electronic Symphony
 2012|co3z7c|Swordigo
@@ -10821,9 +10822,9 @@
 2022|co4orm|Ravenous Devils
 2022|co46fb|Infernax
 2022|co39t1|Police Simulator: Patrol Officers
+2022|co7ex1|Pac-Man World Re-Pac
 2022|co2wvp|Arcade Paradise
 2022|coce22|Soul Hackers 2
-2022|co7ex1|Pac-Man World Re-Pac
 2022|co6vn1|Anno: Mutationem
 2022|cod5sk|Cultic
 2022|cob12s|Haiku, the Robot
@@ -10988,8 +10989,8 @@
 2023|co57sj|Assassin's Creed Mirage
 2023|cod0ux|Honkai: Star Rail
 2023|cocdlv|Dave the Diver
-2023|co5469|Dead Island 2
 2023|co7ctx|Call of Duty: Modern Warfare III
+2023|co5469|Dead Island 2
 2023|co6219|Hi-Fi Rush
 2023|cod3rt|My Hero Ultra Rumble
 2023|co85h5|Buckshot Roulette
@@ -11315,9 +11316,9 @@
 2024|co9qxt|Until Dawn
 2024|co8x5c|Neva
 2024|co81li|Smuta
+2024|co6yyq|Thank Goodness You're Here!
 2024|co8356|Like a Dragon: Infinite Wealth
 2024|coaazz|Chained Together
-2024|co6yyq|Thank Goodness You're Here!
 2024|coauu2|Animal Company
 2024|co8bp9|Life Is Strange: Double Exposure
 2024|co6mbt|Little Kitty, Big City
@@ -12054,6 +12055,7 @@
 2026|cobf9h|Creature Kitchen
 2026|cobtk2|Rooftop Rascal: The Farmer Cat
 2026|cobwhs|Machine Party
+2026|cocnnk|Endacopia
 2026|co9ko9|Solasta II
 2026|co9i73|Cthulhu: The Cosmic Abyss
 2026|co9fgo|Terra Invicta
@@ -12074,7 +12076,6 @@
 2026|cobxwd|Corsair Cove
 2026|codg3h|Kritsana
 2026|co1xhv|Space Haven
-2026|cocnnk|Endacopia
 2026|co7wey|Sol Cesto
 2026|coc62d|Go-Go Town!
 2026|co6lxk|33 Immortals
