@@ -1,9 +1,9 @@
 {
- "versao": "1.93.1",
+ "versao": "1.93.2",
  "data": "2026-12-31",
- "notas": "- Capas: as deitadas, quadradas ou compridas demais agora aparecem inteiras em todo o app, sem cortar a arte.",
- "arquivo": "players-vault-1.93.1.pv",
- "tamanho": 2768880,
- "sha256": "eaaf349c470a8d28d1ddb1e5e4d09810954c8f663a60c2f76fde62cd6b8b4cac",
+ "notas": "- Capas: imagem deitada ou quadrada só é usada quando não existe uma em pé. As que já estavam assim são procuradas de novo sozinhas.\n- Ano de lançamento: agora é o do lançamento original, e não o da chegada do jogo na Steam.\n- Jogo do ano: as sugestões vêm em dois grupos, os lançados no ano e os de outros anos que você zerou nele.",
+ "arquivo": "players-vault-1.93.2.pv",
+ "tamanho": 2773371,
+ "sha256": "2a43260470250394b1708e104c2ff914da951c5e07d041c9fdc669e3274cbb70",
  "electron": "45.8.2"
 }

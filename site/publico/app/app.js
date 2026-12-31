@@ -131,10 +131,11 @@ const cabe = (r, R) => Math.min(r / R, R / r) >= .8
 document.addEventListener('load', e => {
   const i = e.target; if (!(i instanceof HTMLImageElement) || !i.naturalWidth || !i.closest('.capa,.fI,.cqL')) return
   const t = !cabe(i.naturalWidth / i.naturalHeight, i.clientHeight ? i.clientWidth / i.clientHeight : 2 / 3), c = i.parentElement, v = c.querySelector(':scope>.arteF'); i.classList.toggle('inteira', t)
+  const larga = t && i.naturalWidth > i.naturalHeight * 1.2; nm = c.querySelector(':scope>.arteN'); if (nm) nm.remove(); if (larga && c.dataset.n && c.clientWidth > 80) c.append(el('b', { class: 'arteN', 'aria-hidden': 'true' }, c.dataset.n))
   if (!t || !c.classList.contains('capa')) { if (v) v.remove(); return } const f = v || el('i', { class: 'arteF', 'aria-hidden': 'true' }); f.style.backgroundImage = 'url("' + i.src.replace(/"/g, '%22') + '")'; if (!v) i.before(f)
 }, true)
 function capa(g) {
-  const p = g.fora ? N.fam(g.fora.con) || 'PC' : PLATS.find(p => lv(g).some(l => plats(l).includes(p))), d = el('div', { class: 'capa l' + p, 'data-id': g.id })
+  const p = g.fora ? N.fam(g.fora.con) || 'PC' : PLATS.find(p => lv(g).some(l => plats(l).includes(p))), d = el('div', { class: 'capa l' + p, 'data-id': g.id, 'data-n': g.nome })
   if (CP[g.id]) d.append(el('img', { src: '' + CP[g.id], alt: '', loading: 'lazy', decoding: 'async', draggable: false })); else d.append(el('span', {}, g.nome)); return d
 }
 function alvo(li, g) {

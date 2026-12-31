@@ -466,3 +466,4 @@ body[data-layout] button.pixB,button.pixB{display:inline-flex;align-items:center
 #pixJ{width:min(660px,94vw)}#pixJ .pixQ{margin:14px 0}
 .dSaiu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--acao);background:var(--papel);border-radius:var(--r1)}
 img.inteira{object-fit:contain!important;background:none}.arteF{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(14px) brightness(.55);pointer-events:none}
+.arteN{position:absolute;inset:auto 6px 8px;max-height:28%;overflow:hidden;color:#fff;font:600 14px/1.2 var(--fonte);text-align:center;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
