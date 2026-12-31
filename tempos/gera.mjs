@@ -43,11 +43,16 @@ async function expansoes() {
   fs.writeFileSync('tempos/expansoes.txt', texto); console.log('Expansões:', l.length, 'em', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB')
 }
 // ---------- Ano do primeiro lançamento e capa em pé de cada jogo. As lojas dão a data em que o jogo chegou nelas, não a original. Se falhar, a tabela antiga continua valendo.
+const PLAT = { 6: 'PC', 7: 'PS1', 8: 'PS2', 9: 'PS3', 48: 'PS4', 167: 'PS5', 38: 'PSP', 46: 'PS Vita', 11: 'Xbox original', 12: 'Xbox 360', 49: 'Xbox One', 169: 'Xbox Series', 130: 'Switch', 508: 'Switch 2', 5: 'Wii', 41: 'Wii U', 20: 'DS', 37: '3DS', 24: 'GBA', 33: 'GBC', 22: 'GB', 18: 'NES', 19: 'SNES', 4: 'N64', 21: 'GC', 29: 'MD', 23: 'DC', 32: 'SAT' }
 async function anos() {
-  const l = (await lista('games', 'name,game_type,first_release_date,cover.image_id', ' & first_release_date != null & (total_rating_count > 0 | hypes > 0)')).filter(x => x.name && x.first_release_date * 1000 <= Date.now() && ![1, 5, 12, 13, 14].includes(x.game_type)), S = new Map(), ids = l.map(x => x.id)
+  const l = (await lista('games', 'name,game_type,first_release_date,cover.image_id,platforms,total_rating_count,hypes', ' & first_release_date != null & (total_rating_count > 0 | hypes > 0)')).filter(x => x.name && x.first_release_date * 1000 <= Date.now() && ![1, 5, 12, 13, 14].includes(x.game_type)), S = new Map(), ids = l.map(x => x.id)
   for (let i = 0; i < ids.length; i += 500) { const g = '(' + ids.slice(i, i + 500).join(',') + ')'; for (let o = 0; ; o += 500) { const r = await pede('external_games', `fields game,uid; where game = ${g} & external_game_source = 1; sort id asc; limit 500; offset ${o};`); for (const x of r) if (/^\d+$/.test(x.uid || '')) S.set(x.game, [...new Set([...(S.get(x.game) || []), x.uid])]); if (r.length < 500) break } }
-  const linhas = l.map(x => [chave(x.name), new Date(x.first_release_date * 1000).getUTCFullYear(), (S.get(x.id) || []).sort((a, b) => a - b).join(','), /^[a-z0-9_]{3,40}$/i.test((x.cover || {}).image_id || '') ? x.cover.image_id : '']).filter(x => x[0]).map(x => x.join('|')).sort()
-  if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem\n' + linhas.join('\n') + '\n'
+  const linhas = l.map(x => [chave(x.name), new Date(x.first_release_date * 1000).getUTCFullYear(), (S.get(x.id) || []).sort((a, b) => a - b).join(','), /^[a-z0-9_]{3,40}$/i.test((x.cover || {}).image_id || '') ? x.cover.image_id : '', (x.platforms || []).map(p => PLAT[p]).filter(Boolean).join(',')]).filter(x => x[0]).map(x => x.join('|')).sort()
+  if (linhas.length < 5000) throw Error('só ' + linhas.length + ' jogos com ano'); const texto = '# Ano do primeiro lançamento e capa. Dados: IGDB.com\n# nome|ano|steam|imagem|aparelhos\n' + linhas.join('\n') + '\n'
+  // Os mais conhecidos de cada ano, para sugerir no Jogo do ano. A medida é quantas pessoas avaliaram no IGDB; no ano que corre, também quantas esperavam o jogo.
+  const Y = new Map(); for (const x of l) if ([0, 4, 8].includes(x.game_type || 0) && (x.cover || {}).image_id && /^[a-z0-9_]{3,40}$/i.test(x.cover.image_id)) { const a = new Date(x.first_release_date * 1000).getUTCFullYear(); Y.set(a, [...(Y.get(a) || []), x]) }
+  const forca = x => (x.total_rating_count || 0) + (x.hypes || 0) / 4, pop = [...Y].sort((a, b) => a[0] - b[0]).flatMap(([a, xs]) => xs.sort((p, q) => forca(q) - forca(p) || p.id - q.id).slice(0, 72).map(x => [a, x.cover.image_id, limpo(x.name)].join('|')))
+  if (pop.length > 1000) fs.writeFileSync('tempos/populares.txt', '# Jogos mais conhecidos de cada ano, em ordem. Dados: IGDB.com\n# ano|imagem|nome\n' + pop.join('\n') + '\n')
   fs.writeFileSync('tempos/anos.txt', texto); console.log('Anos:', linhas.length, 'jogos,', Math.round(texto.length / 1024), 'KB; com id da Steam:', S.size)
 }
 const T = new Map(); for (let u = 0; ;) {
