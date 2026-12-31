@@ -1,9 +1,9 @@
 {
- "versao": "1.98.0",
+ "versao": "1.98.1",
  "data": "2026-12-31",
- "notas": "- Rankings: em vez de ordenar por nome ou ano, você escolhe entre \"do último ao 1º\" e \"do 1º ao último\". Quem abre o seu link vê na ordem que você escolheu.\n- Ranking novo começa do último lugar: cada jogo que você põe sobe para 1º, e dá para arrastar.",
- "arquivo": "players-vault-1.98.0.pv",
- "tamanho": 2803463,
- "sha256": "ec1193b8033a3f35bf43d79cca2dda1baddec80ea70feda9cdb5d944a653b384",
+ "notas": "- Tier list, \"Trazer da biblioteca\": as cinco notas aparecem sempre, e dá para trazer os que você jogou de todos os gêneros de uma vez. Nos avaliados e nos gêneros, dá para escolher o ano.",
+ "arquivo": "players-vault-1.98.1.pv",
+ "tamanho": 2803751,
+ "sha256": "05a05a2eb1d6a7cb9c08198741ce83451ecd03835268e6bc34ea5c7d4fb16bab",
  "electron": "45.8.2"
 }
