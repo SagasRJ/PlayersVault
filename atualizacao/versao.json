@@ -1,9 +1,9 @@
 {
- "versao": "1.99.0",
+ "versao": "1.99.1",
  "data": "2027-01-01",
- "notas": "- Listas: ao criar, escolha começar com jogos da sua biblioteca (por ano, nota, gênero, favoritos…) ou com uma lista que você vai colar. Dá para fazer o mesmo depois, dentro da lista.",
- "arquivo": "players-vault-1.99.0.pv",
- "tamanho": 2805083,
- "sha256": "0915d6e8b2d730cc3d7a760f97878d8ef8409fc27aa00e3b228ded3adc45f21e",
+ "notas": "- Listas: \"Em ordem\" agora se chama Ranking, e você escolhe na hora de criar se ele vai do último ao 1º ou do 1º ao último.\n- Trazer da biblioteca: novo \"Os que têm uma palavra no nome\", como Zelda.\n- Listas longas, como a de gêneros: no celular, toque na letra para ir direto até ela. No teclado, aperte a letra.",
+ "arquivo": "players-vault-1.99.1.pv",
+ "tamanho": 2806412,
+ "sha256": "60cb370e936c86dbee1f11632bcbf06f587d70107b834d8fdbf46403637f74df",
  "electron": "45.8.2"
 }
