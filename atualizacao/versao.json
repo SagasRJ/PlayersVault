@@ -1,9 +1,9 @@
 {
- "versao": "1.101.3",
+ "versao": "1.101.4",
  "data": "2027-01-01",
- "notas": "- A barra de rolagem agora começa logo embaixo do X de fechar o programa, sem sobrar espaço.\n- Tier list: em \"Jogos para arrastar\", o novo \"Tirar todos\" limpa de uma vez os que ainda não têm nível. Dá para desfazer.\n- Listas e tier list: \"Trazer de todos os jogos\" procura por uma palavra, como Zelda, e mostra os jogos que existem com ela no nome, mesmo os que você não tem.\n- \"Destacar os que faltam jogar\" agora diz quantos são e marca cada um com uma moldura e \"Falta jogar\".\n- Listas: um botão só, \"Criar lista ou tier list\". O tipo é escolhido na tela seguinte.",
- "arquivo": "players-vault-1.101.3.pv",
- "tamanho": 2825891,
- "sha256": "a6388bd0b3a5d070750374b7239c87f36cc68d1df0928037b70ed7cbd4090af4",
+ "notas": "- Capas: quando a imagem de um jogo sai do ar, o app procura outra sozinho e guarda a troca, nas listas e, no site, também na biblioteca. Vale para o que já estava salvo.\n- No site, o botão dos jogos da Amazon leva à página do jogo, e não mais à página de resgate. O mesmo para EA, Battle.net, Rockstar, IndieGala e GamersGate.",
+ "arquivo": "players-vault-1.101.4.pv",
+ "tamanho": 2826920,
+ "sha256": "0c30245cf6d63a8075d5786fcd4ec5c3914274c4db35143979b8f67c1b65fde9",
  "electron": "45.8.2"
 }

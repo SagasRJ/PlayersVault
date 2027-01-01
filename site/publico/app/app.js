@@ -134,6 +134,8 @@ document.addEventListener('load', e => {
   const larga = t && i.naturalWidth > i.naturalHeight * 1.2; nm = c.querySelector(':scope>.arteN'); if (nm) nm.remove(); if (larga && c.dataset.n && c.clientWidth > 80) c.append(el('b', { class: 'arteN', 'aria-hidden': 'true' }, c.dataset.n))
   if (!t || !c.classList.contains('capa')) { if (v) v.remove(); return } const f = v || el('i', { class: 'arteF', 'aria-hidden': 'true' }); f.style.backgroundImage = 'url("' + i.src.replace(/"/g, '%22') + '")'; if (!v) i.before(f)
 }, true)
+// Capa que não abriu: volta o nome e pede outra. No Windows as capas ficam no PC; no site elas vêm das lojas e podem sair do ar.
+document.addEventListener('error', e => { const i = e.target, c = i instanceof HTMLImageElement && !i.classList.contains('arteF') && i.parentElement; if (!c || !c.matches('.capa[data-id]') || !c.dataset.id) return; const g = achaJ(c.dataset.id); i.remove(); if (g && !c.querySelector('span')) c.append(el('span', {}, g.nome)); window.estante.capas('falhou', c.dataset.id) }, true)
 function capa(g) {
   const p = g.fora ? N.fam(g.fora.con) || 'PC' : PLATS.find(p => lv(g).some(l => plats(l).includes(p))), d = el('div', { class: 'capa l' + p, 'data-id': g.id, 'data-n': g.nome })
   if (CP[g.id]) d.append(el('img', { src: '' + CP[g.id], alt: '', loading: 'lazy', decoding: 'async', draggable: false })); else d.append(el('span', {}, g.nome)); return d
@@ -150,8 +152,8 @@ const lojaInst = g => ((D[g.id] || {}).alvos || g.l.map(l => ({ f: l.f }))).filt
 const grupo = (nome, cls, ...x) => el('div', { class: 'gp' + (cls ? ' ' + cls : ''), role: 'group', 'aria-label': nome || null }, nome && el('span', { class: 'rot' }, nome), ...x)
 // O botão principal: o que está instalado, depois o que dá para instalar e, sem o número do jogo, a loja. Nunca fica sem botão.
 const principal = al => al.find(a => a.id && a.inst) || al.find(a => a.id) || al[0]
-async function abrirNa(g, a) { const ok = await window.estante.abrir({ f: a.f, id: a.id, inst: a.inst, nome: g.nome }); avisar(ok === 'site' ? 'O programa da ' + a.f + ' não está neste PC; abri o site dela' : ok ? 'Abrindo ' + (a.id ? g.nome + ' em ' : '') + a.f : 'Não consigo abrir ' + a.f + ' daqui; abra o aplicativo da loja') }
-const nomeAcao = a => true ? 'Ver na loja (' + a.f + ')' : a.f === 'Microsoft' && a.id ? 'Abrir no app Xbox' : a.f === 'Xbox' ? 'Ver na loja do Xbox' : a.f === 'PlayStation' || a.f === 'Nintendo' ? 'Ver na loja da ' + a.f : !a.id ? 'Abrir a loja ' + a.f : a.inst && a.f !== 'GOG' ? 'Jogar (' + a.f + ')' : a.f === 'GOG' ? 'Abrir no GOG Galaxy' : 'Instalar (' + a.f + ')'
+async function abrirNa(g, a) { const ok = await window.estante.abrir({ f: a.f, id: a.id, inst: a.inst, nome: g.nome, gid: g.id }); avisar(ok === 'pagina' ? 'Abrindo a página de ' + g.nome : ok === 'site' ? 'O programa da ' + a.f + ' não está neste PC; abri o site dela' : ok ? 'Abrindo ' + (a.id ? g.nome + ' em ' : '') + a.f : 'Não consigo abrir ' + a.f + ' daqui; abra o aplicativo da loja') }
+const nomeAcao = a => true ? SEMPAG.has(a.f) ? 'Ver a página do jogo' : 'Ver na loja (' + a.f + ')' : a.f === 'Microsoft' && a.id ? 'Abrir no app Xbox' : a.f === 'Xbox' ? 'Ver na loja do Xbox' : a.f === 'PlayStation' || a.f === 'Nintendo' ? 'Ver na loja da ' + a.f : !a.id ? 'Abrir a loja ' + a.f : a.inst && a.f !== 'GOG' ? 'Jogar (' + a.f + ')' : a.f === 'GOG' ? 'Abrir no GOG Galaxy' : 'Instalar (' + a.f + ')'
 // Sua resposta vale sobre o que o app achar. Voltar para Conferir também fica, até o app ter uma prova ou você decidir.
 // A mesma loja com nomes diferentes no mesmo jogo (dois idiomas, ou dois jogos que a pessoa juntou) é uma linha só, e a resposta vale para todas.
 const irmasL = (g, l) => g.l.filter(q => q.f === l.f && q.lic === l.lic && [...q.c].sort().join() === [...l.c].sort().join())

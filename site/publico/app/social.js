@@ -19,7 +19,20 @@ const doItem = i => { const g = i.i && achaJ(i.i) || porNome(i.n); return g && !
 // Jogo da pessoa ainda sem capa neste aparelho: pede, e a figura troca sozinha quando chega (`aoCapa`).
 let pedeC = new Set(), pedeT = 0
 const pedeCapa = id => { pedeC.add(id); clearTimeout(pedeT); pedeT = setTimeout(() => { const l = [...pedeC].filter(x => !CP[x]).slice(0, 200); pedeC = new Set(); if (l.length) window.estante.capas('primeiro', l) }, 120) }
-const capaI = i => { const g = i.i !== '' && doItem(i); if (g && (CP[g.id] || !(i.c || i.u))) { const c = capa(g); c.classList.add('lgC'); if (!CP[g.id]) pedeCapa(g.id); return c } const c = el('div', { class: 'capa lgC lPC', 'data-n': i.n }, el('span', {}, i.n)); if (i.c || i.u) { const m = el('img', { alt: '', loading: 'lazy', draggable: false, onerror: () => m.remove() }); m.src = urlFoto(i.c || i.u); c.append(m) } return c }
+// Foto de um jogo que não está na biblioteca. Se o endereço parou de funcionar, tenta as outras fontes, e a que abrir fica guardada na lista no lugar da quebrada.
+const outrasF = new Map(); let filaF = Promise.resolve(), salvaF = 0
+const outrasFotos = (n, a) => { const k = N.chave(n) + '|' + (a || ''); if (!outrasF.has(k)) outrasF.set(k, filaF = filaF.then(async () => { const [r, rt] = await Promise.all([window.estante.fora('todos', n), window.estante.fora('retro', { q: n, ger: [0, 1, 2, 3, 4, 5, 6, 7] })]).catch(() => [{}, {}]), G = uneT((r.ok || {}).l || [], (rt.ok || {}).l || []), I = [...G.bons, ...G.resto].filter(g => igualI(g, n, a)); return I.flatMap(g => g.us) }).catch(() => [])); return outrasF.get(k) }
+function trocaFoto(i, de, para) {
+  let mudou = false; for (const l of Object.values(LS())) { let m = false; for (const y of [...(l.itens || []), ...Object.values(l.pr || {})]) if (y && y.u === de && N.chave(y.n) === N.chave(i.n)) { y.u = para; m = true } if (m) { mudou = true; l.em = Date.now(); if (l.lk) pendeAv(l.lk, l.id) } }
+  i.u = para
+  if (mudou) { clearTimeout(salvaF); salvaF = setTimeout(() => { window.estante.salvar(B); mexeuPub() }, 1500) }
+}
+function poeFoto(c, i, us = []) {
+  const F = [...new Set([i.c || i.u, ...us].filter(Boolean))], jaFoi = new Set(); let pediu = false
+  const vai = async () => { let u = F.find(x => !jaFoi.has(x)); if (!u && !pediu) { pediu = true; F.push(...await outrasFotos(i.n, i.a)); u = F.find(x => !jaFoi.has(x)) } if (!u) return; jaFoi.add(u); const m = el('img', { alt: '', loading: 'lazy', draggable: false, onerror: () => { m.remove(); vai() }, onload: () => { if (!i.c && u !== i.u) trocaFoto(i, i.u, u) } }); m.src = urlFoto(u); c.append(m) }
+  vai()
+}
+const capaI = (i, us) => { const g = i.i !== '' && doItem(i); if (g && (CP[g.id] || !(i.c || i.u))) { const c = capa(g); c.classList.add('lgC'); if (!CP[g.id]) pedeCapa(g.id); return c } const c = el('div', { class: 'capa lgC lPC', 'data-n': i.n }, el('span', {}, i.n)); if (i.c || i.u) poeFoto(c, i, us); return c }
 const progL = itens => { const t = itens.length, a = itens.filter(tenhoI).length, z = itens.filter(zereiI).length, b = el('i', {}); b.style.setProperty('--n', (t ? z / t * 100 : 0) + '%'); return el('div', { class: 'liP' }, el('span', { class: 'liB', 'aria-hidden': 'true' }, b), el('span', {}, 'Você tem ', el('b', {}, a + ' de ' + t), ' e zerou ', el('b', {}, String(z)))) }
 const cartaoL = (l, vai, extra) => el('li', {}, el('button', { class: 'liC', onclick: vai }, el('span', { class: 'liF' }, ...l.itens.slice(0, 5).map(capaI)), el('strong', {}, l.nome), el('small', {}, [rotL(l), txt(l.itens.length, 'jogo', 'jogos'), extra].filter(Boolean).join(' · '))))
 // O cartão de um ano: o vencedor grande e os outros cinco prêmios ao lado, cada um com o seu ícone.

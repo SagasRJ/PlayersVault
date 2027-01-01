@@ -8,7 +8,13 @@ const Loja = (() => {
   return { le: k => faz('readonly', s => s.get(k)), poe: (k, v) => faz('readwrite', s => s.put(v, k)), tira: k => faz('readwrite', s => s.delete(k)), limpa: () => faz('readwrite', s => s.clear()) }
 })()
 const VAZIA = { versao: 5, ignorados: [], ultima: {}, jogos: [], fora: [], cfg: {} }
-const W = { web: null, imgs: {}, urls: {}, ouve: {}, base: null }
+// Lojas sem página pública de cada jogo: a Amazon, por exemplo, só tem a de resgate. Aqui o botão leva à página do jogo na Steam ou, sem ela, à busca pelo nome.
+const SEMPAG = new Set(['Amazon', 'EA', 'Battle.net', 'Rockstar', 'IndieGala', 'GamersGate'])
+async function abrePagina(nome, gid) {
+  const vai = s => s ? 'https://store.steampowered.com/app/' + s : 'https://www.google.com/search?q=' + encodeURIComponent('"' + N.limpa(nome) + '" jogo'), sid = W.web?.d?.[gid]?.sid; if (sid) { abreUrl(vai(sid)); return 'pagina' }
+  const w = window.open('about:blank', '_blank'); if (w) w.opener = null; let s = ''; try { s = (await (await fetch('/api/jogo?v=4&n=' + encodeURIComponent(nome), { signal: AbortSignal.timeout(6000) })).json()).id } catch {} if (w) w.location.replace(vai(s)); else abreUrl(vai(s)); return 'pagina'
+}
+const W = { troca: {}, web: null, imgs: {}, urls: {}, ouve: {}, base: null }
 const emite = (q, ...x) => (W.ouve[q] || []).forEach(f => f(...x)), ouvir = q => f => { (W.ouve[q] ||= []).push(f) }
 const bom = async f => { try { return { ok: await f() } } catch (e) { return { erro: e.message || String(e) } } }, naoDa = async () => ({ erro: SO_PC })
 const blobUrl = (nome, b64) => { const t = /\.(png|webp|gif|avif)$/.exec(nome)?.[1] || 'jpeg', b = Uint8Array.from(atob(b64), c => c.charCodeAt(0)); return URL.createObjectURL(new Blob([b], { type: 'image/' + t })) }
@@ -24,8 +30,8 @@ async function reduz(f, quadrada, max, tipo) {
 // Endereço de cada capa: a que a pessoa escolheu, a da loja que o programa já conhecia, ou a da Steam pelo número.
 const steamCapa = id => 'https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/' + id + '/library_600x900.jpg'
 function capasDe(b) {
-  const r = {}, w = W.web || {}; for (const g of [...b.jogos, ...(b.fora || [])]) { const u = w.capas?.[g.id] || (w.d?.[g.id]?.sid && steamCapa(w.d[g.id].sid)); if (u) r[g.id] = u }
-  for (const [k, u] of Object.entries(w.capas || {})) if (k.includes('~')) r[k] = u
+  const r = {}, w = W.web || {}; for (const g of [...b.jogos, ...(b.fora || [])]) { const u = w.capas?.[g.id] || (w.d?.[g.id]?.sid && steamCapa(w.d[g.id].sid)); if (u) r[g.id] = W.troca[u] || u }
+  for (const [k, u] of Object.entries(w.capas || {})) if (k.includes('~')) r[k] = W.troca[u] || u
   for (const [k, x] of Object.entries(W.imgs)) if (k.startsWith('c:')) r[k.slice(2)] = W.urls[k] ||= blobUrl(x.n, x.b); return r
 }
 const imgDoPerfil = n => { const k = 'p:' + n, x = W.imgs[k]; return x ? W.urls[k] ||= blobUrl(x.n, x.b) : '' }
@@ -62,19 +68,27 @@ async function montaSave() {
 const guardaImg = async (k, n, b) => { W.imgs[k] = { n, b }; if (W.urls[k]) URL.revokeObjectURL(W.urls[k]); delete W.urls[k]; await Loja.poe('imgs', W.imgs) }
 // Capa e número na Steam de um jogo posto na mão: quem pergunta é o nosso site, porque a Steam não responde direto ao navegador.
 const pedidas = new Set(); let fila = Promise.resolve()
+const abreFoto = u => new Promise(ok => { const i = new Image(), t = setTimeout(() => ok(false), 12000); i.onload = () => { clearTimeout(t); ok(i.naturalWidth > 1) }; i.onerror = () => { clearTimeout(t); ok(false) }; i.referrerPolicy = 'no-referrer'; i.src = u })
+// Endereço de capa que saiu do ar: procura outra que abra e guarda a troca, que vale também quando o programa mandar de novo o endereço antigo.
+const ruins = new Set()
+async function capaFalhou(id) {
+  const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id), u = g && !W.imgs['c:' + id] && capasDe({ jogos: [g] })[id]; if (!u || ruins.has(u) || navigator.onLine === false) return; ruins.add(u)
+  try { const r = await fetch('/api/jogo?v=4&x=1&n=' + encodeURIComponent(g.nome)); if (!r.ok) return; const j = await r.json(); for (const n of [...new Set([j.u, ...(j.us || [])])]) if (n && !ruins.has(n) && await abreFoto(n)) { for (const [k, x] of Object.entries(W.troca)) if (x === u) W.troca[k] = n; W.troca[u] = n; await Loja.poe('troca', W.troca); emite('capa', { id, a: n }); return } } catch {}
+}
 // "deitadas": já têm imagem, mas não em pé. A que a pessoa escolheu não muda.
 async function procuraCapas(ids, deitadas) {
-  for (const id of ids) { if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || (deitadas ? W.imgs['c:' + id] : capasDe({ jogos: [g] })[id])) continue
-    try { const r = await fetch('/api/jogo?n=' + encodeURIComponent(g.nome)); if (!r.ok) throw Error(r.status); const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], ...(j.id ? { sid: String(j.id) } : {}), ...(j.ano ? { ano: j.ano } : {}), ...(j.pc ? { pc: j.pc } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { for (const x of ids.slice(ids.indexOf(id))) pedidas.delete(x); return } }
+  const Q = [...ids]; let parou = false; await Promise.all([0, 1, 2, 3].map(async () => { while (Q.length && !parou) { const id = Q.shift(); if (pedidas.has(id)) continue; pedidas.add(id); const g = [...(W.base?.jogos || []), ...(W.base?.fora || [])].find(x => x.id === id); if (!g || (deitadas ? W.imgs['c:' + id] : capasDe({ jogos: [g] })[id])) continue
+    try { const r = await fetch('/api/jogo?v=4&n=' + encodeURIComponent(g.nome)); if (r.status === 429) { pedidas.delete(id); parou = true; return } if (!r.ok) throw Error(r.status); const j = await r.json(); if (!j.u) continue; W.web ||= { v: 1, d: {}, capas: {} }; (W.web.capas ||= {})[id] = j.u; (W.web.d ||= {})[id] = { alvos: [], ...W.web.d[id], ...(j.id ? { sid: String(j.id) } : {}), ...(j.ano ? { ano: j.ano } : {}), ...(j.pc ? { pc: j.pc } : {}) }; await Loja.poe('web', W.web); emite('capa', { id, a: j.u }); emite('dado', { id, d: W.web.d[id] }) } catch { pedidas.delete(id); if (navigator.onLine === false) parou = true } } }))
 }
 const TIPOS_F = ['Steam', 'Epic', 'GOG', 'Ubisoft', 'EA', 'Battle.net', 'Rockstar', 'Amazon', 'Microsoft', 'itch.io', 'PlayStation', 'Xbox', 'Nintendo']
 window.estante = {
-  async carregar() { const [b, imgs, web] = await Promise.all([Loja.le('base'), Loja.le('imgs'), Loja.le('web')]); W.imgs = imgs || {}; W.web = web || null; W.base = b || structuredClone(VAZIA)
+  async carregar() { const [b, imgs, web, troca] = await Promise.all([Loja.le('base'), Loja.le('imgs'), Loja.le('web'), Loja.le('troca').catch(() => null)]); W.troca = troca || {}; W.imgs = imgs || {}; W.web = web || null; W.base = b || structuredClone(VAZIA)
     return { capas: capasDe(W.base), dados: W.web?.d || {}, base: structuredClone(W.base), fontes: Object.fromEntries(TIPOS_F.map(f => [f, { tipo: 'login', dica: '', extra: false, conta: false }])), ubiPlus: [], noPC: [], lojasPC: [] } },
   async salvar(b) { W.base = structuredClone(b); await Loja.poe('base', W.base); emite('salvou'); return true },
   buscar: async () => ({}), cancelar: async () => {},
   async capas(a, x) {
     if (a === 'primeiro') { procuraCapas(x || []); return }
+    if (a === 'falhou') { capaFalhou(x); return }
     if (a === 'deitada') { fila = fila.then(() => procuraCapas([x], true)); return }
     if (a === 'trocar') { const f = await escolhe('image/*'); if (!f) return ''; try { await guardaImg('c:' + x, 'web-' + Date.now().toString(36) + '.jpeg', await reduz(f, false, 600, 'image/jpeg')); emite('capa', { id: x, a: capasDe({ jogos: [] })[x] }); return 'ok' } catch { return 'erro' } }
     if (a === 'tirar' || a === 'denovo') { delete W.imgs['c:' + x]; await Loja.poe('imgs', W.imgs); const u = capasDe({ jogos: [{ id: x }] })[x]; emite('capa', { id: x, a: a === 'tirar' ? '' : u }); return true }
@@ -82,7 +96,7 @@ window.estante = {
     return null
   },
   aoCapa: ouvir('capa'), aoCapas: ouvir('capas'), aoDado: ouvir('dado'), aoDados: ouvir('dados'), aoAssin: ouvir('assin'), aoQuick: ouvir('quick'), aoInstalados: ouvir('inst'), aoGog: ouvir('gog'), aoAtualizar: ouvir('atu'), aoMinhasX: ouvir('mx'), aoConq: ouvir('conq'), aoBuscar: ouvir('busca'), aoSalvar: ouvir('salvou'),
-  abrir: async ({ f, id, nome }) => { const q = encodeURIComponent(N.limpa(nome)), u = { Steam: /^\d+$/.test(id || '') ? 'https://store.steampowered.com/app/' + id : 'https://store.steampowered.com/search/?term=' + q, PlayStation: 'https://store.playstation.com/pt-br/search/' + q, Xbox: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Microsoft: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Nintendo: 'https://www.nintendo.com/pt-br/search/#q=' + q, Epic: 'https://store.epicgames.com/pt-BR/browse?q=' + q, GOG: 'https://www.gog.com/en/games?query=' + q, Ubisoft: 'https://store.ubisoft.com/br/search?q=' + q, EA: 'https://www.ea.com/pt-br/games', 'Battle.net': 'https://shop.battle.net', Rockstar: 'https://store.rockstargames.com', Amazon: 'https://luna.amazon.com', 'itch.io': 'https://itch.io/search?q=' + q, Humble: 'https://www.humblebundle.com/store/search?search=' + q, Fanatical: 'https://www.fanatical.com/pt/search?search=' + q, IndieGala: 'https://www.indiegala.com', GamersGate: 'https://www.gamersgate.com' }[f] || 'https://www.google.com/search?q=' + q + '+' + encodeURIComponent(f); return abreUrl(u) }, atalho: async () => false, local: async () => false, desinstalar: async () => '', playnite: naoDa, gog: naoDa, quickSave: async () => false, pasta: async () => '', sair: async () => true, addons: naoDa,
+  abrir: async ({ f, id, nome, gid }) => { if (SEMPAG.has(f)) return abrePagina(nome, gid); const q = encodeURIComponent(N.limpa(nome)), u = { Steam: /^\d+$/.test(id || '') ? 'https://store.steampowered.com/app/' + id : 'https://store.steampowered.com/search/?term=' + q, PlayStation: 'https://store.playstation.com/pt-br/search/' + q, Xbox: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Microsoft: 'https://www.xbox.com/pt-BR/search/results/games?q=' + q, Nintendo: 'https://www.nintendo.com/pt-br/search/#q=' + q, Epic: 'https://store.epicgames.com/pt-BR/browse?q=' + q, GOG: 'https://www.gog.com/en/games?query=' + q, Ubisoft: 'https://store.ubisoft.com/br/search?q=' + q, 'itch.io': 'https://itch.io/search?q=' + q, Humble: 'https://www.humblebundle.com/store/search?search=' + q, Fanatical: 'https://www.fanatical.com/pt/search?search=' + q }[f] || 'https://www.google.com/search?q=' + q + '+' + encodeURIComponent(f); return abreUrl(u) }, atalho: async () => false, local: async () => false, desinstalar: async () => '', playnite: naoDa, gog: naoDa, quickSave: async () => false, pasta: async () => '', sair: async () => true, addons: naoDa,
   assin: async () => W.web?.ass || { jogos: [], extra: {}, fontes: {}, lendo: false },
   verNaLoja: async u => /^https:/.test(u) && abreUrl(u),
   link: async x => { const u = x && x.u; return typeof u === 'string' && /^https:/.test(u) ? abreUrl(u) : false },
@@ -114,7 +128,7 @@ window.estante = {
   lojas: () => bom(async () => ({})), pagina: (a, x) => bom(async () => a === 'capas' ? capasPub(x) : ({ pronto: false, ligada: false, ops: {} }))
 }
 const capasPub = l => { const c = capasDe(W.base || { jogos: [] }), r = {}; for (const { id } of l) if (/^https:/.test(c[id] || '')) r[id] = c[id]; return r }
-Object.assign(window, { imgDoPerfil, PonteWeb: { Loja, W, emite, abreSave, aplicaSave, confereSave, montaSave, capasDe } })
+Object.assign(window, { SEMPAG, imgDoPerfil, PonteWeb: { Loja, W, emite, abreSave, aplicaSave, confereSave, montaSave, capasDe } })
 })()
 
 const logoUrl = f => 'https://www.google.com/s2/favicons?sz=128&domain=' + ({ Steam: 'store.steampowered.com', Epic: 'store.epicgames.com', GOG: 'www.gog.com', Ubisoft: 'store.ubisoft.com', 'Battle.net': 'shop.battle.net', Microsoft: 'www.microsoft.com', Xbox: 'www.xbox.com', EA: 'www.ea.com', Rockstar: 'www.rockstargames.com', PlayStation: 'store.playstation.com', Nintendo: 'www.nintendo.com', Amazon: 'luna.amazon.com', 'itch.io': 'itch.io', Humble: 'www.humblebundle.com', Fanatical: 'www.fanatical.com', IndieGala: 'www.indiegala.com', GamersGate: 'www.gamersgate.com' }[f] || 'example.invalid')
