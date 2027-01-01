@@ -1,9 +1,9 @@
 {
- "versao": "1.98.1",
+ "versao": "1.98.2",
  "data": "2026-12-31",
- "notas": "- Tier list, \"Trazer da biblioteca\": as cinco notas aparecem sempre, e dá para trazer os que você jogou de todos os gêneros de uma vez. Nos avaliados e nos gêneros, dá para escolher o ano.",
- "arquivo": "players-vault-1.98.1.pv",
- "tamanho": 2803751,
- "sha256": "05a05a2eb1d6a7cb9c08198741ce83451ecd03835268e6bc34ea5c7d4fb16bab",
+ "notas": "- Assinaturas: jogo que acabou de chegar mas já está de saída fica só em \"Saem em breve\". Os do PS Plus Essential com prazo de resgate continuam em \"Chegaram agora\", com um aviso para resgatar a tempo.",
+ "arquivo": "players-vault-1.98.2.pv",
+ "tamanho": 2804125,
+ "sha256": "dbadf2889ffd207335b8e6a66acde1bc266184604c19ee12930fcaa8a5969411",
  "electron": "45.8.2"
 }
