@@ -61,7 +61,7 @@ function telaSorte() {
     d.replaceChildren(el('h2', {}, 'Que tal este?'), g ? el('div', { class: 'sorteado' }, capa(g), el('div', {}, el('h3', {}, g.nome), el('p', {}, [val(g, 'ano'), ([val(g, 'gen') || []].flat()).slice(0, 3).join(', '), val(g, 'min') > 0 && tempo(val(g, 'min')) + ' jogadas', val(g, 'inst') && 'Instalado'].filter(Boolean).join(' · ')), el('p', {}, ...lojasEl(g)), val(g, 'desc') ? el('p', { class: 'sdesc' }, val(g, 'desc')) : '')) : el('p', { class: 'vazioA' }, 'Nenhum jogo atende a essas escolhas. Desmarque alguma.'),
       el('div', { class: 'cons' }, op('nunca', 'Que nunca joguei'), op('inst', 'Já instalado'), op('meu', 'Só os meus')),
       el('p', { class: 'dicaT' }, 'Sorteando entre ' + txt(n, 'jogo', 'jogos') + (filt ? ', com os filtros que estão na tela.' : ' da sua biblioteca.')),
-      el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Fechar'), g ? el('button', { onclick: () => { d.close(); abrirPagina(g.id) } }, 'Abrir página') : '', pr ? el('button', { onclick: () => abrirNa(g, pr) }, nomeAcao(pr)) : '', el('button', { class: 'forte', id: 'bOutro', disabled: n < 2, onclick: () => { tira(); $('#bOutro').focus() } }, 'Sortear outro')))
+      el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Fechar'), g ? el('button', { onclick: () => { d.close(); abrirPagina(g.id) } }, 'Abrir página') : '', pr ? el('button', { onclick: () => abrirNa(g, pr) }, nomeAcao(pr, g)) : '', el('button', { class: 'forte', id: 'bOutro', disabled: n < 2, onclick: () => { tira(); $('#bOutro').focus() } }, 'Sortear outro')))
     limpaTexto(d); if (!d.open) d.showModal()
   }
   tira(); $('#bOutro').focus()

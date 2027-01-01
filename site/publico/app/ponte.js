@@ -11,8 +11,8 @@ const VAZIA = { versao: 5, ignorados: [], ultima: {}, jogos: [], fora: [], cfg: 
 // Lojas sem página pública de cada jogo: a Amazon, por exemplo, só tem a de resgate. Aqui o botão leva à página do jogo na Steam ou, sem ela, à busca pelo nome.
 const SEMPAG = new Set(['Amazon', 'EA', 'Battle.net', 'Rockstar', 'IndieGala', 'GamersGate'])
 async function abrePagina(nome, gid) {
-  const vai = s => s ? 'https://store.steampowered.com/app/' + s : 'https://www.google.com/search?q=' + encodeURIComponent('"' + N.limpa(nome) + '" jogo'), sid = W.web?.d?.[gid]?.sid; if (sid) { abreUrl(vai(sid)); return 'pagina' }
-  const w = window.open('about:blank', '_blank'); if (w) w.opener = null; let s = ''; try { s = (await (await fetch('/api/jogo?v=4&n=' + encodeURIComponent(nome), { signal: AbortSignal.timeout(6000) })).json()).id } catch {} if (w) w.location.replace(vai(s)); else abreUrl(vai(s)); return 'pagina'
+  const vai = s => s ? 'https://store.steampowered.com/app/' + s : 'https://www.google.com/search?q=' + encodeURIComponent('"' + N.limpa(nome) + '" jogo'), sid = W.web?.d?.[gid]?.sid; if (sid) { abreUrl(vai(sid)); return 'steam' }
+  const w = window.open('about:blank', '_blank'); if (w) w.opener = null; let s = ''; try { s = (await (await fetch('/api/jogo?v=4&n=' + encodeURIComponent(nome), { signal: AbortSignal.timeout(6000) })).json()).id } catch {} if (w) w.location.replace(vai(s)); else abreUrl(vai(s)); return s ? 'steam' : 'busca'
 }
 const W = { troca: {}, web: null, imgs: {}, urls: {}, ouve: {}, base: null }
 const emite = (q, ...x) => (W.ouve[q] || []).forEach(f => f(...x)), ouvir = q => f => { (W.ouve[q] ||= []).push(f) }

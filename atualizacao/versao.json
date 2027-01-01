@@ -1,9 +1,9 @@
 {
- "versao": "1.101.4",
+ "versao": "1.101.5",
  "data": "2027-01-01",
- "notas": "- Capas: quando a imagem de um jogo sai do ar, o app procura outra sozinho e guarda a troca, nas listas e, no site, também na biblioteca. Vale para o que já estava salvo.\n- No site, o botão dos jogos da Amazon leva à página do jogo, e não mais à página de resgate. O mesmo para EA, Battle.net, Rockstar, IndieGala e GamersGate.",
- "arquivo": "players-vault-1.101.4.pv",
- "tamanho": 2826920,
- "sha256": "0c30245cf6d63a8075d5786fcd4ec5c3914274c4db35143979b8f67c1b65fde9",
+ "notas": "- Jogos da Amazon e de outras lojas sem página própria para cada jogo: o botão diz \"Ver na Steam\" e um aviso explica para onde você está indo.",
+ "arquivo": "players-vault-1.101.5.pv",
+ "tamanho": 2826943,
+ "sha256": "3f6bfc261f92ba5e2667309aa7847b5569207de955ad3749e870e99b228434fd",
  "electron": "45.8.2"
 }
