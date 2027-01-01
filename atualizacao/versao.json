@@ -1,9 +1,9 @@
 {
- "versao": "1.101.0",
+ "versao": "1.101.1",
  "data": "2027-01-01",
- "notas": "- Conta: está tudo pronto para recuperar o nome e a senha por e-mail, sem perder os jogos. O campo do e-mail aparece na sua conta assim que o envio for ligado. Vai ser opcional.",
- "arquivo": "players-vault-1.101.0.pv",
- "tamanho": 2817847,
- "sha256": "598f27eb15bd305972ad0a98311073c4b7f79b3b51b5ff4ba71d943313fbb03b",
+ "notas": "- No site, o botão de voltar do celular agora fecha o que está aberto e volta para a tela anterior, em vez de sair do site.\n- Se a senha da sua conta mudar em outro aparelho, o aplicativo avisa que parou de sincronizar e ajuda a entrar de novo.\n- No site, a busca da GOG voltou a funcionar, e \"Montar pelas conquistas\" explica o que fazer quando o programa ainda não leu as suas.\n- Jogo sem data de adição não mostra mais \"Invalid Date\", e os selos que faltam ficaram mais fáceis de ler.",
+ "arquivo": "players-vault-1.101.1.pv",
+ "tamanho": 2818366,
+ "sha256": "d90e84d36ecc40c8bd6a64167ec538c0675fcab9c69e18fb56171ca5f947d80a",
  "electron": "45.8.2"
 }

@@ -27,3 +27,17 @@ const ruins = new Set(); addEventListener('error', e => { const i = e.target; if
 { const c = el('div', { class: 'chavePQ', role: 'navigation', 'aria-label': 'Trocar de aplicativo' }, el('span', { 'aria-current': 'page' }, document.querySelector('.logo>svg').cloneNode(true), "Player's Vault"), el('a', { href: 'https://quick-save.pages.dev/', title: 'Ir para o Quick Save' }, el('img', { src: '/app/arte/quicksave.png', alt: '' }), 'Quick Save')); document.querySelector('header').prepend(c) }
 // Celular: "Trazer jogos" e "Adicionar jogo" são da biblioteca. Ficam no começo dela e rolam junto; a engrenagem sobe para o lado do perfil.
 { const m = matchMedia('(max-width:700px)'), ac = el('div', { class: 'linha acoesB' }), li = document.querySelector('header .linha'), b = [$('#bBusca'), $('#bNovo')], poe = () => { if (m.matches) { ac.append(...b); $('#bPerfil').before($('#bMais')) } else li.append(...b, $('#bMais')) }; document.querySelector('header').after(ac); m.addEventListener('change', poe); poe() }
+
+// As conquistas são lidas só pelo programa. Sem nenhuma leitura guardada, diz isso em vez de não fazer nada.
+{ const antes = telaCq; telaCq = async ja => { const i = ((await window.estante.conq('info')).ok || {}).info || {}; if (Object.values(i).some(x => x.quando)) { await antes(ja); const b = $('#cqLer'); if (b) b.hidden = true; return }
+  const d = $('#conq'); d.replaceChildren(el('h2', {}, 'Montar o backlog pelas conquistas'), el('p', {}, 'As conquistas são lidas pelo programa, no computador. Lá, abra o Backlog, toque em "Montar pelas conquistas" e entre com esta mesma conta: o resultado aparece aqui sozinho.'), el('p', { class: 'dicaT' }, 'Sem o programa, use "Colar, copiar ou importar lista" ou adicione um jogo por vez.'), el('div', { class: 'pe' }, el('button', { onclick: () => d.close() }, 'Fechar'), el('a', { class: 'botA', href: BAIXAR }, 'Baixar o programa'))); if (!d.open) d.showModal() } }
+// Pede ao navegador para não apagar a lista sozinho quando faltar espaço. O Firefox mostraria uma pergunta, então lá não pede.
+if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) setTimeout(() => { if (B && B.jogos.length) navigator.storage.persist().catch(() => {}) }, 5000)
+// O botão (ou gesto) de voltar do celular fecha o que está aberto e anda para trás dentro do aplicativo, em vez de sair do site.
+// Um passo guardado no navegador segura a saída; ele só existe quando há para onde voltar.
+{ let guarda = !!(history.state && history.state.pv)
+  const sobra = () => { const d = [...document.querySelectorAll('dialog[open]')].pop(); if (d) return d.id === 'folha' ? () => d.close() : d.id === 'tem' && !botaoSair(d) ? null : () => fechaJanela(d); if (!$('#menu').hidden) return () => fechaMenu(); if (painelCel && !$('#painel').hidden) return () => { painelCel = false; painel() }
+    if (ladoId && !lado.hidden && !emD()) return () => fechaLado(true); if (aba === 'lis' && !v.pag && (lgS.l || lgS.pl)) return () => { lgS.l = lgS.pl = ''; pintaLog(); scrollTo(0, 0) }; if (hi > 0) return () => irH(-1); if (v.pag) return () => fecharPagina(); return null }
+  const arma = () => { if (!guarda && sobra()) { history.pushState({ pv: 1 }, ''); guarda = true } }
+  addEventListener('click', () => setTimeout(arma, 80), true)
+  addEventListener('popstate', () => { guarda = false; const f = sobra(); if (!f) return history.back(); f(); setTimeout(arma, 80) }) }

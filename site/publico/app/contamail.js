@@ -24,8 +24,16 @@ function telaNova(e, c, L) {
   const q = L.length > 1 ? el('select', { id: 'cmQ' }, ...L.map(x => el('option', { value: x.u }, x.u))) : null, [s, l] = campoC('Nova senha', { id: 'cmS', type: 'password', autocomplete: 'new-password' }), [s2, l2] = campoC('Repita a senha', { id: 'cmS2', type: 'password', autocomplete: 'new-password' })
   passoC('Crie outra senha', [q ? el('label', {}, 'Qual conta?', q) : el('p', {}, 'O nome da sua conta é ', el('b', {}, L[0].u), '. Anote.'), l, l2, el('p', { class: 'dicaT' }, 'Ela vale no Player\'s Vault e no Quick Save. Nos outros aparelhos, entre de novo com a senha nova.')], 'Salvar e entrar', 'Salvando…', async () => { if (s.value !== s2.value) throw Error('As duas senhas não são iguais.'); const x = L.find(y => y.u === (q ? q.value : L[0].u)); entrou(await Conta.mail.troca(e, c, x, s.value)) })
 }
+// Avisos da conta: um cartão no pé da tela, que não trava nada.
+const cartaoC = (forte, txt, nao, rot, faz) => { if ($('#avMail')) return; const c = el('div', { id: 'avMail', role: 'region', 'aria-label': forte }, el('p', {}, el('b', {}, forte + ' '), txt), el('div', { class: 'junto2' }, el('button', { id: 'avMn', onclick: () => { c.remove(); nao() } }, 'Agora não'), el('button', { class: 'forte', id: 'avMs', onclick: () => { c.remove(); faz() } }, rot))); document.body.append(c) }
 // Quem já tinha conta antes do e-mail fica sabendo ao abrir o aplicativo. "Agora não" vale por 30 dias, em todos os aparelhos da conta.
 async function avisaMail() {
-  if (!Conta.quem() || !B || $('#avMail') || Date.now() - (B.cfg.mailDepois || 0) < 30 * 864e5) return; const e = await Conta.mail.ve().catch(() => null); if (e !== '' || $('#avMail')) return
-  const c = el('div', { id: 'avMail', role: 'region', 'aria-label': 'Proteja a sua conta' }, el('p', {}, el('b', {}, 'Proteja a sua conta. '), 'Adicione um e-mail para recuperar a senha se você esquecer.'), el('div', { class: 'junto2' }, el('button', { id: 'avMn', onclick: () => { c.remove(); B.cfg.mailDepois = Date.now(); window.estante.salvar(B) } }, 'Agora não'), el('button', { class: 'forte', id: 'avMs', onclick: () => { c.remove(); pedeMail() } }, 'Adicionar e-mail'))); document.body.append(c)
+  if (!Conta.quem() || !B || Date.now() - (B.cfg.mailDepois || 0) < 30 * 864e5) return; const e = await Conta.mail.ve().catch(() => null); if (e !== '') return
+  cartaoC('Proteja a sua conta.', 'Adicione um e-mail para recuperar a senha se você esquecer.', () => { B.cfg.mailDepois = Date.now(); window.estante.salvar(B) }, 'Adicionar e-mail', () => pedeMail())
+}
+// A senha mudou em outro aparelho: sem aviso, a pessoa continuaria mudando a lista aqui e nada chegaria aos outros.
+let avisouFora = false
+function avisaFora() {
+  if (avisouFora || !Conta.quem()) return; avisouFora = true
+  cartaoC('Este aparelho parou de sincronizar.', 'A senha da sua conta mudou. Entre de novo para a lista voltar a ser a mesma em todos. Nada daqui se perde.', () => {}, 'Entrar de novo', async () => { const u = Conta.quem(); await Conta.sai(); avisouFora = false; telaConta(); const n = $('#ctN'); if (n && u) { n.value = u; $('#ctS').focus() } })
 }

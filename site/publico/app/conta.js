@@ -51,7 +51,7 @@ const Conta = (() => {
       // As informações que só o programa sabe (horas, conquistas, capas) vão uma vez por dia, ou quando a pessoa pede. O site só recebe.
       const w = await window.estante.conta('web'); if (w.ok && (forca || Date.now() - (E.qw || 0) > 72e6)) { E.rw = await sobe('w', -1, w.ok); E.qw = Date.now() } else if (!w.ok) { const r = await desce('w', E.rw); if (r.o) { E.rw = r.rev; await window.estante.conta('recebe', r.o) } }
       await guarda(); olhou = Date.now(); conta({ indo: false, erro: '', em: Date.now() })
-    } catch (e) { conta({ indo: false, erro: e.s === 401 ? 'A senha desta conta mudou, ou a conta foi apagada. Saia e entre de novo.' : e.message }) }
+    } catch (e) { if (e.s === 401) avisaFora(); conta({ indo: false, erro: e.s === 401 ? 'A senha desta conta mudou, ou a conta foi apagada. Saia e entre de novo.' : e.message }) }
   }
   const roda = forca => fila = fila.then(() => vai(forca)).catch(() => {})
   async function liga() { const r = await window.estante.conta('le'); E = r.ok || null; if (E && !E.v) await devolve(); if (E) { roda(true); setTimeout(() => avisaMail(), 4000) } conta({}) }

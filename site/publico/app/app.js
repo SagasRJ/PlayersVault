@@ -373,7 +373,7 @@ function escolhe(id) {
   v.sel = id; for (const l of document.querySelectorAll('#lista>li')) l.setAttribute('aria-current', String(l.dataset.j === id)); detalhe(); $('#detalhe').scrollTop = 0
 }
 let tInfo
-const tamTxt = b => b >= GB ? (b / GB).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB', dataTxt = d => new Date(d).toLocaleDateString('pt-BR')
+const tamTxt = b => b >= GB ? (b / GB).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB', dataTxt = d => { const x = new Date(d); return d && !isNaN(x) ? x.toLocaleDateString('pt-BR') : '' }
 function detalhe() {
   if (detalheX()) return; const pg = v.pag && B.jogos.find(x => x.id === v.pag); if (v.pag && !pg) fecharPagina(true)
   const d = $('#detalhe'); d.hidden = !pg && (modo() !== 'det' || ehCel() || !vis.length); if (d.hidden) return
