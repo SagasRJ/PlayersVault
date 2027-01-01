@@ -14,7 +14,7 @@ function puxavel(d) {
   const solta = () => { if (!pega) return; const { foi, b } = pega; pega = null; if (!foi) return; try { const t = JSON.parse(localStorage.getItem(chJan(d)) || '{}') || {}; if (/[we]/.test(b)) t.w = parseInt(d.style.width); if (/[ns]/.test(b)) t.h = parseInt(d.style.height); localStorage.setItem(chJan(d), JSON.stringify(t)) } catch {} const engole = e => e.stopPropagation(); addEventListener('click', engole, { capture: true, once: true }); setTimeout(() => removeEventListener('click', engole, true), 60); setTimeout(() => { d.style.cursor = '' }, 0) }
   d.addEventListener('pointerup', solta); d.addEventListener('pointercancel', solta); d.addEventListener('dblclick', e => { if (e.target === d && borda(e)) { try { localStorage.removeItem(chJan(d)) } catch {} tamJan(d) } })
 }
-for (const d of document.querySelectorAll('dialog')) {
+for (const d of document.querySelectorAll('dialog:not(#folha)')) {
   const poeX = () => { const x = d.querySelector(':scope>.dX'), obriga = d.id === 'tem' && !botaoSair(d); if (obriga || !d.childElementCount) { if (x) x.remove(); return } if (x) { if (d.firstElementChild !== x) d.prepend(x); return }
     d.prepend(el('div', { class: 'dX' }, el('button', { type: 'button', class: 'dXb', tabIndex: -1, 'aria-label': 'Fechar', title: 'Fechar (Esc)', onclick: () => fechaJanela(d) }, '✕'))) }
   puxavel(d); new MutationObserver(() => { poeX(); if (d.open && !d.dataset.vista) { d.dataset.vista = '1'; tamJan(d) } else if (!d.open) delete d.dataset.vista }).observe(d, { childList: true, attributes: true, attributeFilter: ['open'] }); poeX()

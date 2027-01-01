@@ -12,9 +12,11 @@ function passaAss(j, f, pal, dono) {
     (!f.multi || (new Set(ent.map(x => servDe(x.s))).size > 1) === (f.multi === 'mais')) && (!f.est || (f.est === 'tem' ? !!(d && d.seu) : f.est === 'sem' ? !(d && d.seu) : !!d && !d.seu))
 }
 let baseA = [], donoA = null
+// Os filtros do painel; o serviço, as novidades e "Que eu não tenho" já estão à vista.
+const nFilA = () => va.plat.length + !!va.multi + (va.est && va.est !== 'sem' ? 1 : 0)
 function painelAss() {
-  const p = $('#painel'), b = $('#bFiltrosA'), n = nAss(), aberto = !!B.cfg.painelAss && !!AS; p.hidden = !aberto; document.body.classList.toggle('comPainel', aberto)
-  if (b) { b.textContent = n ? 'Filtros (' + n + ')' : 'Filtros'; b.setAttribute('aria-expanded', String(aberto)) } if (!aberto) return
+  const p = $('#painel'), b = $('#bFiltrosA'), n = nAss(), aberto = painelOn('painelAss') && !!AS, fecha = () => { poePainel('painelAss', false); painelAss(); $('#bFiltrosA').focus({ preventScroll: true }) }; p.hidden = !aberto; document.body.classList.toggle('comPainel', aberto)
+  if (b) { rotFil(b, nFilA()); b.setAttribute('aria-expanded', String(aberto)) } if (!aberto) return
   const foco = p.contains(document.activeElement) && document.activeElement.dataset.t, y = p.scrollTop, pal = palavras(v.q)
   const caixa = (campo, k, t) => {
     const lista = Array.isArray(va[campo]), pai = campo === 'p' && ['ps', 'gp'].includes(servDe(k)) ? servDe(k) : '', filhos = pai ? A.PLANOS.map(x => x[0]).filter(x => servDe(x) === pai && AS.jogos.some(j => j.p.some(y => y.s === x))) : [], on = lista ? va[campo].includes(k) || (!cruza() && !!pai && va[campo].includes(pai)) : va[campo] === k, com = { ...va, [campo]: lista ? cruza() ? [...new Set([...va[campo], k])] : [k] : k }, q = baseA.filter(j => passaAss(j, com, pal, donoA)).length
@@ -22,12 +24,12 @@ function painelAss() {
   }
   const grupo = (t, ...f) => el('div', { class: 'grupo', role: 'group', 'aria-label': t }, el('span', { class: 'rot' }, t), ...f.filter(Boolean)), tem = f => AS.jogos.some(j => j.p.some(f)), ex = Object.entries(AS.extra)
   const ORD = ['PC', 'PS5', 'PS4', 'Xbox'], plats = [...new Set([...AS.jogos.flatMap(j => j.p.flatMap(x => x.c)), ...va.plat])].sort((a, b) => (ORD.indexOf(a) + 1 || 9) - (ORD.indexOf(b) + 1 || 9) || a.localeCompare(b))
-  p.replaceChildren(el('div', { class: 'ptopo' }, el('h2', {}, 'Filtros'), el('span', { class: 'junto2' }, el('button', { disabled: !n, onclick: () => { limpaAss(); pintaAss(true) } }, 'Limpar'), el('button', { id: 'bRecolheA', title: 'Recolher os filtros', onclick: () => { B.cfg.painelAss = false; window.estante.salvar(B); painelAss(); $('#bFiltrosA').focus() } }, 'Recolher'))),
+  p.replaceChildren(el('div', { class: 'ptopo' }, el('h2', {}, 'Filtrar'), el('span', { class: 'junto2' }, el('button', { class: 'elo', disabled: !n, onclick: () => { limpaAss(); pintaAss(true) } }, 'Limpar'), el('button', { class: 'elo', id: 'bRecolheA', title: 'Recolher os filtros', onclick: fecha }, ehCel() ? 'Fechar' : 'Recolher'))),
     ...chaveModo(() => { pintaAss(true); $('#painel .chave')?.focus({ preventScroll: true }) }, true),
     grupo('Na sua biblioteca', caixa('est', 'sem', 'Que eu não tenho'), caixa('est', 'tem', 'Que eu já tenho'), caixa('est', 'serv', 'Só tenho por serviço')),
     grupo('Serviço', ...[['PS Plus', 'ps'], ['Game Pass', 'gp']].filter(([, k]) => AS.fontes[k]).flatMap(([t, k]) => [caixa('p', k, t), el('div', { class: 'filhos', role: 'group', 'aria-label': 'Planos do ' + t }, ...A.PLANOS.filter(x => x[1] === t).map(x => caixa('p', x[0], x[2])))]), ...ex.map(([k, t]) => caixa('p', k, t)), el('hr', {}), caixa('multi', 'mais', 'Em mais de um serviço'), caixa('multi', 'um', 'Em um serviço só')),
     plats.length > 0 && grupo('Plataforma', ...plats.map(c => caixa('plat', c, c))),
-    tem(x => x.novo || x.sai || x.vem) && grupo('Novidades dos catálogos', ...[['novo', 'Chegaram agora'], ['sai', 'Saem em breve'], ['vem', 'Vão chegar']].map(([k, t]) => caixa('sit', k, t))))
+    tem(x => x.novo || x.sai || x.vem) && grupo('Novidades dos catálogos', ...[['novo', 'Chegaram agora'], ['sai', 'Saem em breve'], ['vem', 'Vão chegar']].map(([k, t]) => caixa('sit', k, t))), peF(visA.length, fecha))
   for (const x of [...p.childNodes]) if (x.nodeType === 3) x.remove()
   p.scrollTop = y; if (foco) p.querySelector('[data-t="' + CSS.escape(foco) + '"]')?.focus({ preventScroll: true })
 }
@@ -57,8 +59,9 @@ function posse(j) { ixB = ixB || indiceB(); const r = A.procura(ixB, [j.n, j.en]
 
 // Cada aba começa com a busca vazia. mantem = quem chamou quer levar o nome digitado junto.
 function mudaAba(x, mantem) {
+  painelCel = false
   if (x === aba && !v.pag) return; if (x !== aba && !mantem) { clearTimeout(tq); $('#q').value = v.q = '' } if (x !== 'log') fechaLado(true); const era = indo; indo = true; if (v.pag) fecharPagina(true); aba = x; for (const [b, k] of [['#aBib', 'bib'], ['#aLog', 'log'], ['#aLis', 'lis'], ['#aAss', 'ass'], ['#aEst', 'est']]) { $(b).setAttribute('aria-selected', String(k === x)); $(b).tabIndex = k === x || (x === 'perfil' && k === 'bib') ? 0 : -1 } $('#bPerfil').setAttribute('aria-pressed', String(x === 'perfil')); $('#perfil').hidden = x !== 'perfil'
-  const as = x === 'ass', fora = x !== 'bib'; $('#ass').hidden = !as; $('#est').hidden = x !== 'est'; $('#log').hidden = !noLog(); $('#bib').hidden = fora; $('.filtros').hidden = fora; $('#plat').hidden = fora; $('#frente').hidden = $('#bBusca').hidden = $('#bNovo').hidden = fora; document.body.classList.toggle('naAss', fora); fechaTipo()
+  const as = x === 'ass', fora = x !== 'bib'; $('#ass').hidden = !as; $('#est').hidden = x !== 'est'; $('#log').hidden = !noLog(); $('#bib').hidden = fora; $('.filtros').hidden = fora; $('#plat').hidden = fora; $('#frente').hidden = $('#bBusca').hidden = $('#bNovo').hidden = fora; document.body.classList.toggle('naAss', fora);
   $('#q').placeholder = as ? 'Pensando em comprar? Digite o nome' : x === 'est' ? 'Ver as estatísticas de quais jogos? Digite o nome' : x === 'log' ? 'Buscar no seu backlog' : x === 'lis' ? 'Buscar nas suas listas' : 'Já tenho este jogo? Digite o nome'
   if (as) { painelAss(); window.estante.assin().then(chegouAss); pintaAss(true) } else if (fora) { painel(true); if (x === 'log' && !AS) window.estante.assin().then(chegouAss); x === 'est' ? pintaEst() : noLog() ? pintaLog() : pintaPerfil() } else topo(); medir(); scrollTo(0, 0); indo = era; marcaH(); pintaFaixa()
 }
@@ -67,7 +70,7 @@ $('#abas').addEventListener('keydown', e => { if (e.altKey || e.shiftKey) return
 
 // Do filtro Tipo para o catálogo do serviço (ligando o add-on, se for o caso).
 async function verCatalogo(t) {
-  const [plano, liga] = CATALOGO[t]; fechaTipo()
+  const [plano, liga] = CATALOGO[t]
   try { if (plano.startsWith('add-')) { if (!AS || !AS.extra[plano]) FT = (await chamar('ligar', { id: liga, sim: true })).fontes } else if ((B.cfg.servFora || []).includes(liga)) { B.cfg.servFora = B.cfg.servFora.filter(x => x !== liga); await window.estante.salvar(B) } } catch (e) { return avisar(e.message) }
   $('#q').value = v.q = ''; limpaAss(plano); mudaAba('ass')
 }
@@ -128,7 +131,7 @@ function pintaAss(doTopo) {
   const serv = (t, k) => { const on = va.p.some(x => servDe(x) === k), b = btS('serv-' + k, t, doServ(k), on, () => { va.p = on ? [] : [k] }, k); if (k === 'ps' || k === 'gp') { b.setAttribute('aria-expanded', String(on)) } return b }
   const abasS = el('div', { class: 'platB platS', role: 'group', 'aria-label': 'Serviço' }, btS('serv-todos', 'Todos', AS.jogos.filter(j => j.p.some(x => !x.vem)).length, !va.p.length, () => { va.p = [] }, 'Tudo'), ...servs.map(([t, k]) => serv(t, k)), ...ex.map(([k, t]) => serv(t, k)))
   const bAtual = el('button', { 'data-k': 'atual', class: 'bAtual' + (AS.lendo ? ' lendo' : ''), 'aria-label': AS.lendo ? 'Atualizando as listas' : 'Atualizar as listas', title: AS.lendo ? 'Atualizando…' : 'Atualizar as listas', 'aria-disabled': String(!!AS.lendo), onclick: () => { if (AS.lendo) return; AS.lendo = true; pintaAss(); window.estante.assin(true).then(chegouAss) } }, icone('atual'))
-  const planosS = abertos.map(([t, k]) => el('div', { class: 'gplano g' + k.toUpperCase(), role: 'group', 'aria-label': 'Planos ' + NSERV[k] }, abertos.length > 1 && el('b', {}, t), ...A.PLANOS.filter(p => p[1] === t).map(([p, , n]) => bt(p, n, conta(p), va.p.includes(p), () => { va.p = va.p.includes(p) ? [k] : [p] }))))
+  const planosS = abertos.map(([t, k]) => el('div', { class: 'gplano g' + k.toUpperCase(), role: 'group', 'aria-label': 'Planos ' + NSERV[k] }, abertos.length > 1 && el('b', {}, t), segT('Planos ' + NSERV[k], ...A.PLANOS.filter(p => p[1] === t).map(([p, , n]) => bt(p, n, conta(p), va.p.includes(p), () => { va.p = va.p.includes(p) ? [k] : [p] })))))
   const donos = new Map(); donoA = j => { if (!donos.has(j)) donos.set(j, posse(j)); return donos.get(j) }; const oc = j => { const f = foraDe(j); return !!(f && X(f).oculto) }, fv = j => { const g = regAss(j, donoA(j)); return !!(g && X(g).fav) }, temOc = (B.fora || []).some(f => X(f).oculto) && AS.jogos.some(oc), temFv = [...B.jogos, ...(B.fora || [])].some(g => X(g).fav) && AS.jogos.some(fv); if ((va.m === 'oculto' && !temOc) || (va.m === 'fav' && !temFv)) va.m = ''
   baseA = (pal.length ? AS.jogos.filter(j => acha(pal, j.n, j.en)) : AS.jogos).filter(j => va.m === 'oculto' ? oc(j) : (pal.length || !oc(j)) && (va.m !== 'fav' || fv(j)))
   visA = baseA.filter(j => passaAss(j, va, pal, donoA))
@@ -138,7 +141,9 @@ function pintaAss(doTopo) {
   // Resposta direta quando há uma busca: a sua biblioteca primeiro.
   const meus = pal.length ? meusJogos().filter(g => acha(pal, g.nome, ...g.l.map(l => l.t))) : []
   const ja = visA.filter(soHoje), resp = pal.length ? el('div', { class: 'resposta', role: 'status' }, el('p', {}, el('b', {}, 'Na sua biblioteca: '), meus.length ? meus.length === 1 ? 'você já tem' : meus.length + ' jogos com esse nome' : 'nenhum jogo com esse nome'), meus.length ? el('ul', {}, ...meus.slice(0, 6).map(g => el('li', {}, el('b', {}, g.nome), ' ', lojasTxt(g)))) : '', meus.length > 6 ? el('p', {}, 'e mais ' + (meus.length - 6)) : '', el('p', {}, el('b', {}, 'Nas assinaturas: '), ja.length ? ja.length + (ja.length === 1 ? ' jogo' : ' jogos') + (nAss() ? ' com estes filtros' : '') : 'nenhum' + (nAss() ? ' com estes filtros' : Object.values(AS.fontes).some(f => !f.n) ? ' nas listas que consegui ler' : ' agora'))) : ''
-  s.replaceChildren(el('div', { class: 'planos filaUm' }, abasS, bAtual), planosS.length > 0 && el('div', { class: 'planosS' }, ...planosS), el('div', { class: 'filtrosA filaDois' }, grupo('Mostrar', '', bt('todos', 'Todos', null, !nAss(), () => limpaAss()), bt('sem', 'Que eu não tenho', null, va.est === 'sem', () => { va.est = va.est === 'sem' ? '' : 'sem' }), ...[['novo', 'Chegaram agora'], ['sai', 'Saem em breve'], ['vem', 'Vão chegar']].filter(([k]) => AS.jogos.some(j => j.p.some(x => marcaS(j, x, k)))).map(([k, t]) => bt(k, t, null, va.sit === k, () => { va.sit = va.sit === k ? '' : k })), temFv && bt('mfav', 'Favoritos', null, va.m === 'fav', () => { va.m = va.m === 'fav' ? '' : 'fav' }), temOc && bt('moc', 'Ocultos', null, va.m === 'oculto', () => { va.m = va.m === 'oculto' ? '' : 'oculto' })), grupo('Filtrar', 'fim', el('button', { id: 'bFiltrosA', 'data-k': 'filtros', 'aria-controls': 'painel', onclick: () => { B.cfg.painelAss = !B.cfg.painelAss; window.estante.salvar(B); painelAss() } }, 'Filtros'), el('span', { class: 'dir contaA' }, visA.length.toLocaleString('pt-BR') + (visA.length === 1 ? ' jogo' : ' jogos')))),
+  s.replaceChildren(el('div', { class: 'planos filaUm' }, abasS, bAtual), planosS.length > 0 && el('div', { class: 'planosS' }, ...planosS), abasT('O que ver', bt('todos', 'Todos', null, !va.sit && !va.m, () => { va.sit = va.m = '' }), ...[['novo', 'Chegaram agora'], ['sai', 'Saem em breve'], ['vem', 'Vão chegar']].filter(([k]) => AS.jogos.some(j => j.p.some(x => marcaS(j, x, k)))).map(([k, t]) => bt(k, t, null, va.sit === k, () => { va.sit = va.sit === k ? '' : k; va.m = '' })), temFv && bt('mfav', 'Favoritos', null, va.m === 'fav', () => { va.m = va.m === 'fav' ? '' : 'fav'; va.sit = '' }), temOc && bt('moc', 'Ocultos', null, va.m === 'oculto', () => { va.m = va.m === 'oculto' ? '' : 'oculto'; va.sit = '' })),
+    barA(el('button', { id: 'bFiltrosA', 'data-k': 'filtros', 'aria-controls': 'painel', onclick: () => { poePainel('painelAss', !painelOn('painelAss')); painelAss() } }, 'Filtrar'), el('label', { class: 'marca' }, el('input', { type: 'checkbox', 'data-k': 'sem', checked: va.est === 'sem', onchange: liga(() => { va.est = va.est === 'sem' ? '' : 'sem' }) }), el('span', {}, 'Que eu não tenho'))),
+    el('div', { class: 'contaL' }, el('span', { class: 'contaA' }, txt(visA.length, 'jogo', 'jogos')), nFilA() ? el('button', { class: 'lpF', 'data-k': 'limpa', onclick: liga(() => { va.plat = []; va.multi = ''; if (va.est !== 'sem') va.est = '' }) }, 'Limpar filtros') : ''),
     resp, nota && el('p', { class: 'notaA' }, nota), notaDatas() && el('p', { class: 'notaA' }, notaDatas()), el('ul', { id: 'listaA' }), !visA.length && !pal.length ? el('p', { class: 'vazioA' }, AS.lendo && (!AS.jogos.length || (unico && !baseA.some(j => j.p.some(x => x.s === unico || servDe(x.s) === unico)))) ? 'Lendo as listas dos serviços. Na primeira vez leva alguns segundos.' : !AS.jogos.length ? 'As listas do PS Plus, do Game Pass e das outras assinaturas vêm do programa para Windows. Entre com a mesma conta nos dois, e elas aparecem aqui.' : 'Nenhum jogo aqui.') : '', el('div', { class: 'peA' }, el('small', {}, st.join(' · '))))
   for (const n of [...s.childNodes]) if (n.nodeType === 3) n.remove()
   painelAss()

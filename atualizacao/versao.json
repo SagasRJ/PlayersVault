@@ -1,9 +1,9 @@
 {
- "versao": "1.99.1",
+ "versao": "1.100.0",
  "data": "2027-01-01",
- "notas": "- Listas: \"Em ordem\" agora se chama Ranking, e você escolhe na hora de criar se ele vai do último ao 1º ou do 1º ao último.\n- Trazer da biblioteca: novo \"Os que têm uma palavra no nome\", como Zelda.\n- Listas longas, como a de gêneros: no celular, toque na letra para ir direto até ela. No teclado, aperte a letra.",
- "arquivo": "players-vault-1.99.1.pv",
- "tamanho": 2806412,
- "sha256": "60cb370e936c86dbee1f11632bcbf06f587d70107b834d8fdbf46403637f74df",
+ "notas": "- Telas mais limpas: o que você está vendo são nomes com um traço embaixo, e só o que faz alguma coisa tem cara de botão.\n- Biblioteca: Tipo, loja e estado ficam todos em \"Filtrar\", que mostra quantos filtros estão ligados. Ordenar e agrupar ficam num menu só.\n- Capas, Lista e Detalhes viraram ícones pequenos no celular.\n- Backlog no celular: os três botões do alto agora são um só, \"Adicionar\".\n- O mesmo desenho vale em Assinaturas, Backlog, Listas, Calendário e Estatísticas.",
+ "arquivo": "players-vault-1.100.0.pv",
+ "tamanho": 2812988,
+ "sha256": "4cdf7b6046795bc0cd6e82a54cc717c8a21f1eb87ae0f2353456cb62e0e8f5d8",
  "electron": "45.8.2"
 }
