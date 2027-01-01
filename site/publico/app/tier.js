@@ -55,7 +55,7 @@ function telaNivel(l, x0, muda) {
 }
 // Trazer da biblioteca: um grupo de uma vez.
 // Tem no nome todas as palavras escritas, cada uma a partir do começo de uma palavra do título ("zelda", "dark so").
-const comPalavra = (q, g) => { const P = palavras(q).flatMap(p => p.split(/[^\p{L}\p{N}]+/u)).filter(Boolean); return !!P.length && [g.nome, ...g.l.map(x => x.t)].some(t => { const W = semAcento(t || '').split(/[^\p{L}\p{N}]+/u); return P.every(p => W.some(w => w.startsWith(p))) }) }
+const comPalavra = (q, g) => { const corta = t => t.split(/[^\p{L}\p{N}]+/u).filter(Boolean), P = [corta(semAcento(q)), corta(semTraco(semAcento(q)))]; return !!P[0].length && [g.nome, ...g.l.map(x => x.t)].some(t => { const s = semAcento(t || ''), W = [...corta(s), ...corta(semTraco(s))]; return P.some(l => l.every(p => W.some(w => w.startsWith(p)))) }) }
 // Lista longa em ordem alfabética: no celular, uma fileira com as letras; tocar numa abre a lista já nela. No teclado, a letra funciona sozinha.
 function poeLetras(cx, s) {
   const O = [...s.options].filter(o => o.value), L = O.map(o => semAcento(o.textContent)[0]), U = [...new Set(L)]; cx.replaceChildren(); cx.hidden = O.length < 12 || L.some((x, i) => i && x < L[i - 1]); if (cx.hidden) return

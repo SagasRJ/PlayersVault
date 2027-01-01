@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers'
 import Fora from './app/fora.cjs'
 import { slug, slugBom, pagina, perfil, avulsa, CHAVEL, IMGS, daLista } from './regras.js'
 import { html, simples, privacidade, baixar } from './tela.js'
-import { ligado, email, meio, limpaC, sorteia, lacra, deslacra, manda } from './recupera.js'
+import { ligado, email, meio, limpaC, sorteia, lacra, deslacra, manda, acorda } from './recupera.js'
 const MAX = 1_900_000, PED = 1_500_000, MAXC = 12_000_000, DIA = 864e5
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')
 const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))
@@ -193,6 +193,7 @@ async function jogo(url, ip, db) {
 }
 
 export default {
+  async scheduled(ev, env) { await acorda(env).catch(() => 0) },
   async fetch(req, env, ctx) {
     const u = new URL(req.url), p = u.pathname.replace(/\/+$/, '') || '/', db = env.BANCO.get(env.BANCO.idFromName('unico')), nonce = crypto.randomUUID().replace(/-/g, '')
     const ip = (await sha(new Date().toISOString().slice(0, 10) + '|' + (req.headers.get('cf-connecting-ip') || ''))).slice(0, 24)

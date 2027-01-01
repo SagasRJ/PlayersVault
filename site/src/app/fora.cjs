@@ -34,7 +34,7 @@ function abreSigla(q, l) {
 }
 // "dragonball", "bio shock": as mesmas letras com o espaço em outro lugar, na grafia mais comum entre os resultados (a mesma regra do Quick Save).
 function espaco(q, l) {
-  const K = plano(q), t = K.replace(/ /g, ''), V = new Map(); if (t.length < 5) return ''
+  const K = plano(q), t = K.replace(/ /g, ''), V = new Map(); if (t.length < 4) return ''
   for (const n of new Set(l.map(x => plano(x.n || '')))) { const w = n.split(' '); for (let i = 0; i < w.length; i++) { let s = '', j = i; while (j < w.length && s.length < t.length) s += w[j++]; const f = w.slice(i, j).join(' '); if (s === t && f !== K) V.set(f, (V.get(f) || 0) + 1) } }
   return ([...V].sort((a, b) => b[1] - a[1])[0] || [''])[0]
 }
@@ -56,7 +56,7 @@ function junta(q, listas, outro = '') {
 const lojas = async t => { const r = await Promise.allSettled(Object.values(FONTES).map(f => f(t))), bons = r.filter(x => x.status === 'fulfilled').map(x => x.value); return { bons, falhou: r.length - bons.length } }
 async function procura(q) {
   q = N.limpa(String(q || '')).slice(0, 80); if (q.length < 2) return { l: [], falhou: 0 }
-  const ap = A.apelido(q), [r, ex] = await Promise.all([lojas(ap || q), ap || extenso(q).catch(() => '')]), achados = r.bons.flat(), outro = ex || abreSigla(q, achados) || espaco(q, achados)
+  const ap = A.apelido(q), [r, ex] = await Promise.all([lojas(ap || q), ap || extenso(q).catch(() => '')]), achados = r.bons.flat(), outro = ex || abreSigla(q, achados) || espaco(q, achados) || q.replace(/(?<=[\p{L}\p{N}])[-‐‑·](?=[\p{L}\p{N}])/gu, '')
   const mais = !ap && outro && plano(outro) !== plano(q) ? await lojas(outro) : { bons: [] }; return { l: junta(q, [...mais.bons, ...r.bons], outro), falhou: r.falhou }
 }
 module.exports = { procura, chave: N.chave, _junta: junta, _FONTES: FONTES, _abreSigla: abreSigla, _extenso: extenso, _espaco: espaco }

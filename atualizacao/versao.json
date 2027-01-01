@@ -1,9 +1,9 @@
 {
- "versao": "1.101.1",
+ "versao": "1.101.2",
  "data": "2027-01-01",
- "notas": "- No site, o botão de voltar do celular agora fecha o que está aberto e volta para a tela anterior, em vez de sair do site.\n- Se a senha da sua conta mudar em outro aparelho, o aplicativo avisa que parou de sincronizar e ajuda a entrar de novo.\n- No site, a busca da GOG voltou a funcionar, e \"Montar pelas conquistas\" explica o que fazer quando o programa ainda não leu as suas.\n- Jogo sem data de adição não mostra mais \"Invalid Date\", e os selos que faltam ficaram mais fáceis de ler.",
- "arquivo": "players-vault-1.101.1.pv",
- "tamanho": 2818366,
- "sha256": "d90e84d36ecc40c8bd6a64167ec538c0675fcab9c69e18fb56171ca5f947d80a",
+ "notas": "- Conta: agora dá para cadastrar um e-mail e recuperar o nome e a senha por ele, sem perder os jogos. É opcional. Veja em Configurações, \"Sua conta\".\n- O botão de atualizar, no alto do programa, voltou a ser redondo e simples em todos os visuais.\n- Busca: tanto faz escrever junto, separado ou com hífen. \"xcom\", \"x-com\" e \"x com\" acham os mesmos jogos, assim como \"spiderman\" e \"spider-man\".\n- A barra de rolagem não passa mais atrás do X de fechar o programa.\n- Ubisoft: o programa abre bem menos páginas da loja, e, se ela bloquear o acesso por um tempo, ele explica e para de tentar.",
+ "arquivo": "players-vault-1.101.2.pv",
+ "tamanho": 2821052,
+ "sha256": "bd5fbef35678c6b52444e7ffdfe4c1e0fd3f363f4e5e27b61277d8f8acd9e08c",
  "electron": "45.8.2"
 }
