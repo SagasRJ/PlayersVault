@@ -55,3 +55,5 @@ html,body{overflow-x:clip}
 @media(max-width:700px){.web dialog:has(>.dX){padding-inline:18px!important}.web .dX button.dXb{right:-8px;top:-10px}.web dialog>.dX+*{padding-right:40px}.web dialog>.dX+.cfTopo{margin-inline:-18px;padding-inline:18px 52px}}
 @media(max-width:480px){.web dialog:not(#reg) .duas{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:385px){.web .acoesB button{font-size:12.5px;letter-spacing:0;padding-inline:4px!important}}
+
+@media(max-width:700px){.web #avMail{right:12px;left:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}}

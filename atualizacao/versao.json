@@ -1,9 +1,9 @@
 {
- "versao": "1.100.1",
+ "versao": "1.101.0",
  "data": "2027-01-01",
- "notas": "- No celular, no jeito de ver \"Detalhes\", tocar num jogo abre as informações dele na tela inteira. Antes a ficha saía da tela no Diário e ficava lá em cima na Biblioteca.\n- Backlog no celular: o botão do alto agora se chama \"Adicionar ao backlog\".\n- Jogo do ano: \"Melhor ação e aventura\" agora se chama \"Melhor jogo de aventura\", para não repetir \"ação\". O que você já escolheu continua lá.",
- "arquivo": "players-vault-1.100.1.pv",
- "tamanho": 2812985,
- "sha256": "4d475ca18869a0150d9390961cb72f698c0c4a0aeaec3d23ffc23f9fccb501f1",
+ "notas": "- Conta: está tudo pronto para recuperar o nome e a senha por e-mail, sem perder os jogos. O campo do e-mail aparece na sua conta assim que o envio for ligado. Vai ser opcional.",
+ "arquivo": "players-vault-1.101.0.pv",
+ "tamanho": 2817847,
+ "sha256": "598f27eb15bd305972ad0a98311073c4b7f79b3b51b5ff4ba71d943313fbb03b",
  "electron": "45.8.2"
 }

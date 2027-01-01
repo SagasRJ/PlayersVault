@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers'
 import Fora from './app/fora.cjs'
 import { slug, slugBom, pagina, perfil, avulsa, CHAVEL, IMGS, daLista } from './regras.js'
 import { html, simples, privacidade, baixar } from './tela.js'
+import { ligado, email, meio, limpaC, sorteia, lacra, deslacra, manda } from './recupera.js'
 const MAX = 1_900_000, PED = 1_500_000, MAXC = 12_000_000, DIA = 864e5
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')
 const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))
@@ -25,6 +26,9 @@ export class Banco extends DurableObject {
     this.q('CREATE INDEX IF NOT EXISTS ativ_u ON ativ (u, id)')
     this.q('CREATE TABLE IF NOT EXISTS avulsa (k TEXT PRIMARY KEY, u TEXT NOT NULL, dados TEXT NOT NULL, em INTEGER NOT NULL)')
     this.q('CREATE INDEX IF NOT EXISTS avulsa_u ON avulsa (u)')
+    this.q('CREATE TABLE IF NOT EXISTS recup (u TEXT PRIMARY KEY, e TEXT NOT NULL, mostra TEXT NOT NULL, dk TEXT NOT NULL, em INTEGER NOT NULL)')
+    this.q('CREATE INDEX IF NOT EXISTS recup_e ON recup (e)')
+    this.q('CREATE TABLE IF NOT EXISTS codigo (k TEXT PRIMARY KEY, c TEXT NOT NULL, x TEXT NOT NULL, n INTEGER NOT NULL, ate INTEGER NOT NULL)')
     this.q('CREATE TABLE IF NOT EXISTS pedaco (u TEXT NOT NULL, p TEXT NOT NULL, i INTEGER NOT NULL, b BLOB NOT NULL, PRIMARY KEY (u, p, i))')
   }
   // Freio por endereço: guarda só um resumo dele, que vale um dia e some.
@@ -56,8 +60,24 @@ export class Banco extends DurableObject {
   cPoe(u, a, p, rev, b, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; if (!this.cabe('g' + u, 3000)) return { erro: 'limite' }; const x = this.q('SELECT rev FROM parte WHERE u = ? AND p = ?', u, p)[0], at = x ? x.rev : 0; if (rev !== -1 && rev !== at) return { erro: 'mudou' }
     this.ctx.storage.transactionSync(() => { this.q('DELETE FROM pedaco WHERE u = ? AND p = ?', u, p); for (let i = 0, k = 0; i < b.byteLength; i += PED) this.q('INSERT INTO pedaco VALUES (?, ?, ?, ?)', u, p, k++, b.slice(i, i + PED)); this.q('INSERT OR REPLACE INTO parte VALUES (?, ?, ?, ?)', u, p, at + 1, b.byteLength) }); return { rev: at + 1 } }
   cSenha(u, a, na, kw, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; this.q('UPDATE conta SET a = ?, kw = ? WHERE u = ?', na, kw, u); return { ok: true } }
+  // ---------- Recuperar por e-mail. O endereço não fica escrito: só um resumo dele, para achar a conta, e o começo, para a pessoa reconhecer.
+  cofre() { const r = this.q("SELECT v FROM meta WHERE k = 'cofre'")[0]; if (r) return r.v; const v = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))); this.q("INSERT INTO meta VALUES ('cofre', ?)", v); return v }
+  resumo(t) { return sha(this.cofre() + '|' + t) }
+  async poeCodigo(k, x) { const c = sorteia(), h = await this.resumo(k + '|' + c); this.q('DELETE FROM codigo WHERE ate < ?', Date.now()); this.q('INSERT OR REPLACE INTO codigo VALUES (?, ?, ?, 0, ?)', k, h, x, Date.now() + 9e5); return c }
+  // Cinco tentativas por código; cada uma conta antes de conferir.
+  async vale(k, c) { const h = await this.resumo(k + '|' + c), r = this.q('UPDATE codigo SET n = n + 1 WHERE k = ? AND ate > ? RETURNING c, x, n', k, Date.now())[0]; return r && r.n <= 5 && r.c === h ? r : null }
+  podeMandar(ip, h) { return this.cabe('m' + ip, 20) && this.cabe('n' + h, 8) && this.cabe('mail', 280) }
+  eVe(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; const x = this.q('SELECT mostra FROM recup WHERE u = ?', u)[0]; return { e: x ? x.mostra : '' } }
+  async ePede(u, a, e, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; const h = await this.resumo(e); if (!this.podeMandar(ip, h)) return { erro: 'limite' }; return { c: await this.poeCodigo('c/' + u, h + '|' + meio(e)) } }
+  async eConfirma(u, a, c, dk, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; const x = await this.vale('c/' + u, c); if (!x) return { erro: 'codigo' }; const d = await lacra(this.cofre(), u, dk), [h, m] = x.x.split('|'); if (!this.cQuem(u, a)) return { erro: 'senha' }
+    if (this.q('SELECT COUNT(*) n FROM recup WHERE e = ? AND u <> ?', h, u)[0].n >= 5) return { erro: 'muitas' }; this.q('DELETE FROM codigo WHERE k = ?', 'c/' + u); this.q('INSERT OR REPLACE INTO recup VALUES (?, ?, ?, ?, ?)', u, h, m, d, Date.now()); return { e: m } }
+  eTira(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; this.q('DELETE FROM recup WHERE u = ?', u); return { ok: true } }
+  // Não diz se o e-mail tem conta: quem pergunta pode não ser o dono dele.
+  async rPede(e, ip) { const h = await this.resumo(e); if (!this.cabe('m' + ip, 20)) return { erro: 'limite' }; const l = this.q('SELECT u FROM recup WHERE e = ? ORDER BY em', h).map(x => x.u); if (!l.length || !this.cabe('n' + h, 8) || !this.cabe('mail', 280)) return {}; return { c: await this.poeCodigo('r/' + h, ''), l } }
+  async rVe(e, c, ip) { if (!this.cabe('t' + ip, 60)) return { erro: 'limite' }; const h = await this.resumo(e); if (!await this.vale('r/' + h, c)) return { erro: 'codigo' }; const l = []; for (const x of this.q('SELECT u, dk FROM recup WHERE e = ? ORDER BY em', h)) l.push({ u: x.u, dk: await deslacra(this.cofre(), x.u, x.dk) }); return { l } }
+  async rTroca(e, c, u, a, kw, ip) { if (!this.cabe('t' + ip, 60)) return { erro: 'limite' }; const h = await this.resumo(e); if (!await this.vale('r/' + h, c)) return { erro: 'codigo' }; if (!this.q('SELECT 1 FROM recup WHERE e = ? AND u = ?', h, u)[0]) return { erro: 'codigo' }; this.q('DELETE FROM codigo WHERE k = ?', 'r/' + h); this.q('UPDATE conta SET a = ?, kw = ? WHERE u = ?', a, kw, u); this.q('DELETE FROM uso WHERE k = ?', 'v' + u); return { ok: true } }
   cTira(u, a, p, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const t of ['pedaco', 'parte']) this.q('DELETE FROM ' + t + ' WHERE u = ? AND p = ?', u, p); return { ok: true } }
-  cApaga(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const y of this.q('SELECT k FROM avulsa WHERE u = ?', u)) this.q('DELETE FROM den WHERE slug = ?', 'l/' + y.k); for (const t of ['pedaco', 'parte', 'conta', 'perfil', 'ativ', 'bloq', 'avulsa']) this.q('DELETE FROM ' + t + ' WHERE u = ?', u); this.q('DELETE FROM bloq WHERE quem = ?', u); this.q('DELETE FROM segue WHERE de = ? OR para = ?', u, u); this.q('DELETE FROM den WHERE slug = ?', 'u/' + u); return { ok: true } }
+  cApaga(u, a, ip) { const r = this.cEntra(u, a, ip); if (r.erro) return r; for (const y of this.q('SELECT k FROM avulsa WHERE u = ?', u)) this.q('DELETE FROM den WHERE slug = ?', 'l/' + y.k); for (const t of ['pedaco', 'parte', 'conta', 'perfil', 'ativ', 'bloq', 'avulsa', 'recup']) this.q('DELETE FROM ' + t + ' WHERE u = ?', u); this.q('DELETE FROM bloq WHERE quem = ?', u); this.q('DELETE FROM codigo WHERE k = ?', 'c/' + u); this.q('DELETE FROM segue WHERE de = ? OR para = ?', u, u); this.q('DELETE FROM den WHERE slug = ?', 'u/' + u); return { ok: true } }
   // ---------- Pessoas: seguir, listas públicas e novidades. Só existe para quem liga o perfil público, e só com o que ela marcou.
   cartao(u) { const r = this.q('SELECT nome, foto, cor FROM perfil WHERE u = ?', u)[0]; return r ? { u, nome: r.nome, foto: r.foto, cor: r.cor } : { u, sem: 1 } }
   bloqueados(a, b) { return !!this.q('SELECT 1 FROM bloq WHERE (u = ? AND quem = ?) OR (u = ? AND quem = ?)', a, b, b, a)[0] }
@@ -112,13 +132,23 @@ const RC = r => J(r, r.erro === 'existe' ? 400 : r.erro ? Math.floor(ST[r.erro] 
 // A mesma conta vale no Quick Save, que mora em outro endereço. Pode ser aberto a qualquer origem: não há cookie, e sem o nome e a prova da senha nada responde.
 const deFora = r => { r = new Response(r.body, r); for (const [k, v] of [['access-control-allow-origin', '*'], ['access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS'], ['access-control-allow-headers', 'authorization, content-type, x-rev'], ['access-control-expose-headers', 'x-rev'], ['access-control-max-age', '86400']]) r.headers.set(k, v); return r }
 // Partes: b e w são do Player's Vault; q é do Quick Save. Um nunca mexe na parte do outro.
-async function conta(req, p, url, ip, db) {
+async function conta(req, p, url, ip, db, env, ctx) {
+  if (p === '/api/conta/recupera' && req.method === 'GET') return J({ liga: ligado(env) })
+  if (/^\/api\/conta\/(recupera|email)(\/|$)/.test(p) && ['POST', 'PUT'].includes(req.method) && !ligado(env)) return J({ erro: 'envio' }, 503)
+  if (/^\/api\/conta\/recupera(\/(ve|troca))?$/.test(p)) { if (req.method !== 'POST') return J({ erro: 'nao' }, 405); const b = await corpo(req, 2000), e = email(b && b.e), c = limpaC(b && b.c); if (!e) return J({ erro: 'email' }, 400)
+    if (p.endsWith('/recupera')) { const r = await db.rPede(e, ip); if (r.erro) return RC(r); if (r.c) ctx.waitUntil(manda(env, e, r.c, r.l).catch(() => {})); return J({ ok: true }) }
+    if (c.length !== 8) return J({ erro: 'codigo' }, 400); if (p.endsWith('/ve')) return RC(await db.rVe(e, c, ip))
+    return slugBom(slug(b.u)) && slug(b.u) === b.u && HEX.test(b.a) && typeof b.kw === 'string' && b.kw.length <= 200 ? RC(await db.rTroca(e, c, b.u, await sha(b.a), b.kw, ip)) : J({ erro: 'dados' }, 400) }
   if (p === '/api/conta/cria' || p === '/api/conta/entra') { if (req.method !== 'POST') return J({ erro: 'nao' }, 405); const b = await corpo(req, 2000), nome = b && slug(b.u); if (!b || !slugBom(nome) || nome !== b.u) return J({ erro: 'nome' }, 400); if (!HEX.test(b.a)) return J({ erro: 'senha' }, 400); const a = await sha(b.a); if (p.endsWith('entra')) return RC(await db.cEntra(nome, a, ip)); if (typeof b.kw !== 'string' || b.kw.length > 200) return J({ erro: 'dados' }, 400); return RC(await db.cCria(nome, a, b.kw, ip)) }
   const k = /^Perfil ([a-z0-9-]{3,30}):([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'senha' }, 401); const nome = k[1], a = await sha(k[2]), d = /^\/api\/conta\/dados\/([bwq])$/.exec(p)
   if (d && req.method === 'GET') { const r = await db.cLe(nome, a, d[1], +url.searchParams.get('rev') || 0, ip); return r.b ? new Response(new Blob(r.b), { headers: { 'content-type': 'application/octet-stream', 'x-rev': String(r.rev), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } }) : RC(r) }
   if (d && req.method === 'PUT') { if (+req.headers.get('content-length') > MAXC) return J({ erro: 'grande' }, 413); const b = await req.arrayBuffer(); if (!b.byteLength) return J({ erro: 'dados' }, 400); if (b.byteLength > MAXC) return J({ erro: 'grande' }, 413); return RC(await db.cPoe(nome, a, d[1], Number(req.headers.get('x-rev')) || 0, b, ip)) }
   if (d && req.method === 'DELETE') return RC(await db.cTira(nome, a, d[1], ip))
   if (p === '/api/conta/senha' && req.method === 'POST') { const b = await corpo(req, 2000); return b && HEX.test(b.a) && typeof b.kw === 'string' && b.kw.length <= 200 ? RC(await db.cSenha(nome, a, await sha(b.a), b.kw, ip)) : J({ erro: 'dados' }, 400) }
+  if (p === '/api/conta/email' && req.method === 'GET') return RC(await db.eVe(nome, a, ip))
+  if (p === '/api/conta/email' && req.method === 'DELETE') return RC(await db.eTira(nome, a, ip))
+  if (p === '/api/conta/email' && req.method === 'POST') { const b = await corpo(req, 2000), e = email(b && b.e); if (!e) return J({ erro: 'email' }, 400); const r = await db.ePede(nome, a, e, ip); if (r.erro) return RC(r); return await manda(env, e, r.c).catch(() => false) ? J({ ok: true }) : J({ erro: 'envio' }, 503) }
+  if (p === '/api/conta/email/ok' && req.method === 'POST') { const b = await corpo(req, 2000), c = limpaC(b && b.c); return c.length !== 8 ? J({ erro: 'codigo' }, 400) : /^[A-Za-z0-9+/]{43}=$/.test(b.dk) ? RC(await db.eConfirma(nome, a, c, b.dk, ip)) : J({ erro: 'dados' }, 400) }
   if (p === '/api/conta' && req.method === 'DELETE') return RC(await db.cApaga(nome, a, ip)); return J({ erro: 'nao' }, 404)
 }
 // Página comum ("ana") ou perfil de conta ("u/ana").
@@ -163,7 +193,7 @@ async function jogo(url, ip, db) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url), p = u.pathname.replace(/\/+$/, '') || '/', db = env.BANCO.get(env.BANCO.idFromName('unico')), nonce = crypto.randomUUID().replace(/-/g, '')
     const ip = (await sha(new Date().toISOString().slice(0, 10) + '|' + (req.headers.get('cf-connecting-ip') || ''))).slice(0, 24)
     try {
@@ -172,7 +202,7 @@ export default {
         if (p === '/api/jogo' && req.method === 'GET') return await jogo(u, ip, db)
         if (p === '/api/ano' && req.method === 'GET') return await doAno(u)
         if (p === '/api/busca' && req.method === 'GET') return await procura(u, ip, db)
-        if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db))
+        if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db, env, ctx))
         if (p.startsWith('/api/social/')) return await social(req, p.slice(12), u, ip, db)
         // O resto é só do programa: a chave secreta fica no PC da pessoa e aqui só existe o resumo dela.
         const k = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization') || ''); if (!k) return J({ erro: 'chave' }, 401); const dono = await sha(k[1])

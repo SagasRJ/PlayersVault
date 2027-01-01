@@ -27,7 +27,7 @@
 .prS{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}#liD .prS button{display:block;min-height:0;padding:0;background:none;border:0;border-radius:6px;box-shadow:none;clip-path:none;transform:none}#liD .prS button::before,#liD .prS button::after{display:none}.prS .capa{width:100%;height:auto;aspect-ratio:2/3;font-size:11px;cursor:inherit}#liD .prS button:hover{filter:brightness(1.12)}#liD .prS [aria-pressed=true]{outline:3px solid var(--acao);outline-offset:2px}#prQ{width:100%;margin-bottom:8px}#liD .fR .liM{width:44px;height:58px}
 @media(max-width:560px){.liTp{grid-template-columns:minmax(0,1fr);gap:6px}#log .liY{grid-template-columns:78px minmax(0,1fr)}#log .pr1 .prC{grid-template-columns:86px minmax(0,1fr);gap:14px;padding:12px}.pr1 .prT strong{font-size:22px}#liD .liTp button{min-height:58px;padding:8px 12px}#log .liI{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px}.soVi{display:flex;overflow-x:auto}}
 .topoE .junto2[hidden]{display:none}
-#contaD details{margin:14px 0}#contaD summary{cursor:pointer;font-weight:600;min-height:32px}
+#contaD details{margin:14px 0}#contaD label{margin-top:12px}#contaD label+.dicaT{margin-top:8px}#ctEsq{margin-top:12px}#contaD summary{cursor:pointer;font-weight:600;min-height:32px}
 /* Ver a lista: capas ou linhas, ordenar, destacar os que faltam e a nota de cada jogo */
 
 .liI>li>.capa{grid-area:1/1}#log .liTx{margin:2px 0 0;padding-left:8px;border-left:3px solid var(--acao);font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -59,3 +59,5 @@
 .tiX{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--risco)}
 @media(max-width:560px),(hover:none){#log .liI.ord:not(.lin) .liNo{top:auto;bottom:6px;left:6px}}
 .letr{display:none}@media(pointer:coarse){.letr{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}}.letr button{min-width:34px;height:38px;min-height:0;padding:0 6px;background:color-mix(in srgb,var(--tinta) 8%,transparent);color:inherit;border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}.cxQ{margin:0 0 12px}.cxQ>label{display:block;margin:0 0 4px}.cxQ select{width:100%}
+
+#avMail{position:fixed;z-index:39;right:18px;bottom:18px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;background:var(--papel);color:var(--tinta);border:1px solid var(--risco);border-top:3px solid var(--acao);border-radius:var(--r2);padding:16px 18px;box-shadow:0 14px 40px #0009}#avMail p{margin:0 0 12px;line-height:1.45}#avMail .junto2{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.temFaixa #avMail{bottom:54px}
