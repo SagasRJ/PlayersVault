@@ -57,3 +57,6 @@ html,body{overflow-x:clip}
 @media(max-width:385px){.web .acoesB button{font-size:12.5px;letter-spacing:0;padding-inline:4px!important}}
 
 @media(max-width:700px){.web #avMail{right:12px;left:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* No navegador não há botões da janela em cima da barra de rolagem. */
+:is(html,body.web)::-webkit-scrollbar-track{margin-top:0!important}

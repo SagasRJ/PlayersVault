@@ -1,9 +1,9 @@
 {
- "versao": "1.101.2",
+ "versao": "1.101.3",
  "data": "2027-01-01",
- "notas": "- Conta: agora dá para cadastrar um e-mail e recuperar o nome e a senha por ele, sem perder os jogos. É opcional. Veja em Configurações, \"Sua conta\".\n- O botão de atualizar, no alto do programa, voltou a ser redondo e simples em todos os visuais.\n- Busca: tanto faz escrever junto, separado ou com hífen. \"xcom\", \"x-com\" e \"x com\" acham os mesmos jogos, assim como \"spiderman\" e \"spider-man\".\n- A barra de rolagem não passa mais atrás do X de fechar o programa.\n- Ubisoft: o programa abre bem menos páginas da loja, e, se ela bloquear o acesso por um tempo, ele explica e para de tentar.",
- "arquivo": "players-vault-1.101.2.pv",
- "tamanho": 2821052,
- "sha256": "bd5fbef35678c6b52444e7ffdfe4c1e0fd3f363f4e5e27b61277d8f8acd9e08c",
+ "notas": "- A barra de rolagem agora começa logo embaixo do X de fechar o programa, sem sobrar espaço.\n- Tier list: em \"Jogos para arrastar\", o novo \"Tirar todos\" limpa de uma vez os que ainda não têm nível. Dá para desfazer.\n- Listas e tier list: \"Trazer de todos os jogos\" procura por uma palavra, como Zelda, e mostra os jogos que existem com ela no nome, mesmo os que você não tem.\n- \"Destacar os que faltam jogar\" agora diz quantos são e marca cada um com uma moldura e \"Falta jogar\".\n- Listas: um botão só, \"Criar lista ou tier list\". O tipo é escolhido na tela seguinte.",
+ "arquivo": "players-vault-1.101.3.pv",
+ "tamanho": 2825891,
+ "sha256": "a6388bd0b3a5d070750374b7239c87f36cc68d1df0928037b70ed7cbd4090af4",
  "electron": "45.8.2"
 }
