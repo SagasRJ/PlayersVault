@@ -329,7 +329,7 @@ function pintar() {
   pintaFaixa()
   if (aba === 'est') return pintaEst(); if (noLog()) return pintaLog(); if (aba === 'perfil') return pintaPerfil(); if (aba !== 'bib') return
   if (v.p !== 'Tudo' && !temPlat(v.p)) v.p = 'Tudo'
-  fechaMenu(); filtrar(); montaFila(); $('#lista').className = { capas: 'grade', lista: '', det: 'lado' }[modo()]; document.body.classList.toggle('comDet', modo() === 'det'); $('#vista').hidden = v.s === 'conferir'; for (const b of document.querySelectorAll('#vista button')) b.setAttribute('aria-pressed', b.dataset.v === (B.cfg.vista || 'capas'))
+  fechaMenu(); filtrar(); montaFila(); $('#lista').className = { capas: 'grade', lista: '', det: 'lado' }[modo()]; document.body.classList.toggle('comDet', modo() === 'det' && !ehCel()); $('#vista').hidden = v.s === 'conferir'; for (const b of document.querySelectorAll('#vista button')) b.setAttribute('aria-pressed', b.dataset.v === (B.cfg.vista || 'capas'))
   const y = scrollY, tinha = ate; ate = 0; $('#lista').replaceChildren(); do mais(); while (ate < Math.min(tinha, fila.length)); scrollTo(0, y)
   const n = p => B.jogos.filter(g => !(g.x && g.x.oculto) && lv(g).some(l => p === 'Tudo' || plats(l).includes(p))).length
   if (!arrasta) $('#plat').replaceChildren(...['Tudo', ...ordemPlat().filter(temPlat)].map(p => el('button', { 'data-p': p, 'aria-pressed': v.p === p, title: p === 'Tudo' ? '' : 'Arraste para mudar de lugar', onclick: () => { v.p = p; v.loja = ''; topo() } }, icPlat(p), el('span', { class: 'np', 'data-m': curtoPlat(p) }, nomePlat(p)), el('small', {}, n(p).toLocaleString('pt-BR')))))
@@ -359,13 +359,16 @@ function loteConf() {
 function item(g) {
   const ps = PLATS.filter(p => lv(g).some(l => plats(l).includes(p)))
   const li = el('li', { title: g.nome + '\n' + lojasTxt(g), 'aria-current': String(v.sel === g.id) }, capa(g), el('span', { class: 'lomb' }, ...ps.map(p => el('i', { class: 'l' + p }))), el('span', { class: 'tx' }, el('strong', {}, g.nome), el('small', {}, ...lojasEl(g), info(g) && (B.cfg.lojaTexto ? ' · ' : ' ') + info(g))), mostraNota(g), g.x && g.x.fav && el('span', { class: 'fav' }, icone('estrela')))
-  if (estrelasDe(g) != null) li.classList.add('cNota'); alvo(li, g); li.addEventListener('click', () => escolhe(g.id)); li.addEventListener('contextmenu', () => escolhe(g.id))
+  if (estrelasDe(g) != null) li.classList.add('cNota'); alvo(li, g); li.addEventListener('click', e => { if (!ehCel() || !e.target.closest('button,select,input,a')) escolhe(g.id) }); li.addEventListener('contextmenu', () => { if (!ehCel()) escolhe(g.id) })
   setasDet(li); return li
 }
 function setasDet(li) {
-  li.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); if (d > 0 && !li.nextElementSibling && ate < fila.length) mais(); let o = li; do o = d > 0 ? o.nextElementSibling : o.previousElementSibling; while (o && !o.dataset.j); if (o) { escolhe(o.dataset.j); o.focus({ preventScroll: true }); const r = o.getBoundingClientRect(), t = $('header').offsetHeight + 8; if (r.top < t) scrollBy(0, r.top - t); else if (r.bottom > innerHeight - 8) scrollBy(0, r.bottom - innerHeight + 8) } })
+  li.addEventListener('keydown', e => { if (e.target === li && e.key === 'Enter' && ehCel()) { e.preventDefault(); escolhe(li.dataset.j) } })
+  li.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); if (d > 0 && !li.nextElementSibling && ate < fila.length) mais(); let o = li; do o = d > 0 ? o.nextElementSibling : o.previousElementSibling; while (o && !o.dataset.j); if (o) { if (!ehCel()) escolhe(o.dataset.j); o.focus({ preventScroll: true }); const r = o.getBoundingClientRect(), t = $('header').offsetHeight + 8; if (r.top < t) scrollBy(0, r.top - t); else if (r.bottom > innerHeight - 8) scrollBy(0, r.bottom - innerHeight + 8) } })
 }
+// No celular não cabem a lista e o jogo lado a lado: o toque abre a página dele na tela inteira.
 function escolhe(id) {
+  if (ehCel()) return abrirPagina(id)
   if (v.sel === id && $('#detalhe').dataset.de === id) return
   v.sel = id; for (const l of document.querySelectorAll('#lista>li')) l.setAttribute('aria-current', String(l.dataset.j === id)); detalhe(); $('#detalhe').scrollTop = 0
 }
@@ -373,7 +376,7 @@ let tInfo
 const tamTxt = b => b >= GB ? (b / GB).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB', dataTxt = d => new Date(d).toLocaleDateString('pt-BR')
 function detalhe() {
   if (detalheX()) return; const pg = v.pag && B.jogos.find(x => x.id === v.pag); if (v.pag && !pg) fecharPagina(true)
-  const d = $('#detalhe'); d.hidden = !pg && (modo() !== 'det' || !vis.length); if (d.hidden) return
+  const d = $('#detalhe'); d.hidden = !pg && (modo() !== 'det' || ehCel() || !vis.length); if (d.hidden) return
   if (!pg && !vis.some(g => g.id === v.sel)) { v.sel = vis[0].id; const p = $('#lista>li[data-j="' + CSS.escape(v.sel) + '"]'); if (p) p.setAttribute('aria-current', 'true') }
   const g = pg || vis.find(x => x.id === v.sel), foco = d.contains(document.activeElement) && document.activeElement.id; d.dataset.de = g.id
   const V = k => val(g, k), al = lojaInst(g).filter(a => !CONSOLE.includes(a.f)), pr = principal(al)
@@ -567,7 +570,7 @@ $('#busca').addEventListener('cancel', e => { if (buscando) e.preventDefault() }
 let tq; $('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { v.q = e.target.value.trim(); aba === 'ass' ? pintaAss(true) : aba === 'est' || noLog() ? (lg.ate = 300, pintar()) : aba !== 'bib' ? mudaAba('bib', true) : topo() }, 90) })
 $('#loja').addEventListener('change', e => { v.loja = e.target.value; topo() }); $('#ordem').addEventListener('change', e => { v.ordem = e.target.value; topo() })
 $('#bBusca').addEventListener('click', telaBusca); $('#bNovo').addEventListener('click', () => ficha()); $('#bMais').addEventListener('click', () => telaConf('geral'))
-let altoM = ''; const medir = () => { const a = (document.body.dataset.layout === 'lateral' ? 38 : document.querySelector('header').offsetHeight) + 'px'; if (a !== altoM) document.documentElement.style.setProperty('--alto', altoM = a) }; new ResizeObserver(medir).observe(document.querySelector('header')) // muda com a largura, com a letra que termina de carregar e com o layout
+let altoM = ''; const medir = () => { const c = document.querySelector('header'), a = (document.body.dataset.layout === 'lateral' && c.offsetWidth < innerWidth * .6 ? 38 : c.offsetHeight) + 'px'; if (a !== altoM) document.documentElement.style.setProperty('--alto', altoM = a) }; new ResizeObserver(medir).observe(document.querySelector('header')) // muda com a largura, com a letra que termina de carregar e com o layout
 addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'f') { e.preventDefault(); $('#q').focus(); $('#q').select() } })
 new IntersectionObserver(x => { if (x[0].isIntersecting && B && aba === 'bib' && ate < fila.length) mais() }, { rootMargin: '600px' }).observe($('#fim'))
 for (const b of document.querySelectorAll('#vista button')) b.addEventListener('click', () => { B.cfg.vista = b.dataset.v; window.estante.salvar(B); topo() })

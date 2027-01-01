@@ -130,7 +130,7 @@ function itemX(w) {
 function detalheX() {
   const d = $('#detalhe'), naLista = () => fila.some(q => q.dono && q.id === v.sel); let w = null
   if (v.pag) { if (!ehX(v.pag)) return false; w = regX(v.pag); if (!w) { fecharPagina(true); return false } }
-  else { if (modo() !== 'det') return false; if (!vis.length && !naLista()) { const p = fila.find(q => q.dono); if (!p) return false; v.sel = p.id; const li = $('#lista>li[data-j="' + CSS.escape(p.id) + '"]'); if (li) li.setAttribute('aria-current', 'true') } if (!ehX(v.sel) || !naLista()) return false; w = regX(v.sel); if (!w) return false }
+  else { if (modo() !== 'det' || ehCel()) return false; if (!vis.length && !naLista()) { const p = fila.find(q => q.dono); if (!p) return false; v.sel = p.id; const li = $('#lista>li[data-j="' + CSS.escape(p.id) + '"]'); if (li) li.setAttribute('aria-current', 'true') } if (!ehX(v.sel) || !naLista()) return false; w = regX(v.sel); if (!w) return false }
   if (escreve(d) && d.dataset.de === w.id) return true; const g = w.dono, foco = d.contains(document.activeElement) && document.activeElement.id, P = partesX(w, 'd'), pagina = !!v.pag; d.hidden = false; d.dataset.de = w.id; clearTimeout(tInfo)
   const vaiJogo = () => { if (v.pag || !vis.some(q => q.id === g.id)) abrirPagina(g.id); else escolhe(g.id) }
   d.replaceChildren(...[pagina ? el('button', { id: 'dVolta', onclick: voltar }, '← Voltar') : '', fundoPag(g), el('div', { class: 'dtopo' }, capaX(w), el('div', { class: 'dtit pagX' }, el('h2', {}, w.nome), el('p', {}, 'Expansão de ', el('button', { class: 'elo', id: 'dXD', title: 'Ver a página do jogo', onclick: vaiJogo }, g.nome)), P.st, P.tiraN, P.est, linhaPosse(w, 'd'), P.data, P.rev,

@@ -6,13 +6,14 @@ function abreLado(id) { if (lado.contains(document.activeElement)) document.acti
 function fechaLado(sim) { if (sim !== true && emD()) return; if (!ladoId && lado.hidden) return; if (lado.contains(document.activeElement)) document.activeElement.blur(); ladoId = ''; lado.hidden = true; lado.replaceChildren(); document.body.classList.remove('comLado', 'lgDet'); marcaLado() }
 // Detalhes: a lista à esquerda e o jogo escolhido grande à direita, como na biblioteca. O painel é o mesmo do registro, posto em cima da coluna da direita.
 const emD = () => aba === 'log' && !!$('#lgDetD')
-function emDet(l, partes, fim = '') { return l && l.length ? [el('div', { class: 'lgDet2' }, el('div', { class: 'lgDetL' }, ...partes, fim), el('div', { id: 'lgDetD' }))] : [...partes, fim] }
+function emDet(l, partes, fim = '') { return l && l.length && !ehCel() ? [el('div', { class: 'lgDet2' }, el('div', { class: 'lgDetL' }, ...partes, fim), el('div', { id: 'lgDetD' }))] : [...partes, fim] }
 function poeDet() {
   const d = emD(); if (!d) { if (document.body.classList.contains('lgDet')) fechaLado(true); return }
   const ids = [...document.querySelectorAll('#log .lgDl li')].map(e => e.dataset.id || e.dataset.w); if (!ids.includes(ladoId)) { ladoId = ids[0]; lado.scrollTop = 0; lado.dataset.novo = 1 } document.body.classList.add('lgDet'); document.body.classList.remove('comLado'); medeDet()
 }
 function medeDet() { const c = $('#lgDetD'); if (!c || aba !== 'log') return; const r = c.getBoundingClientRect(), h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--alto')) || 130, t = Math.max(h + 14, r.top), s = lado.style; s.setProperty('--dt', Math.round(t) + 'px'); s.setProperty('--dl', Math.round(r.left) + 'px'); s.setProperty('--dw', Math.round(r.width) + 'px') }
 let tMede = 0; const medeJa = () => { if (!tMede) tMede = requestAnimationFrame(() => { tMede = 0; medeDet() }) }; addEventListener('scroll', medeJa, { passive: true }); addEventListener('resize', medeJa)
+matchMedia('(max-width:700px)').addEventListener('change', () => { if (aba === 'log') { fechaLado(true); pintaLog() } else if (aba === 'bib' && B) pintar() })
 // Setas para cima e para baixo trocam de jogo.
 $('#log').addEventListener('keydown', e => { const li = e.target.closest('.lgDl li'), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!li || !d || e.ctrlKey || e.shiftKey || e.altKey) return; const l = [...document.querySelectorAll('#log .lgDl li')], n = l[l.indexOf(li) + d]; if (!n) return; e.preventDefault(); abriuEm = 0; const b = n.querySelector('.lgN'); b.click(); b.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }) })
 // O segundo clique no mesmo jogo fecha. Um duplo clique apressado conta como um só.

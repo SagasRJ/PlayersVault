@@ -1,9 +1,9 @@
 {
- "versao": "1.100.0",
+ "versao": "1.100.1",
  "data": "2027-01-01",
- "notas": "- Telas mais limpas: o que você está vendo são nomes com um traço embaixo, e só o que faz alguma coisa tem cara de botão.\n- Biblioteca: Tipo, loja e estado ficam todos em \"Filtrar\", que mostra quantos filtros estão ligados. Ordenar e agrupar ficam num menu só.\n- Capas, Lista e Detalhes viraram ícones pequenos no celular.\n- Backlog no celular: os três botões do alto agora são um só, \"Adicionar\".\n- O mesmo desenho vale em Assinaturas, Backlog, Listas, Calendário e Estatísticas.",
- "arquivo": "players-vault-1.100.0.pv",
- "tamanho": 2812988,
- "sha256": "4cdf7b6046795bc0cd6e82a54cc717c8a21f1eb87ae0f2353456cb62e0e8f5d8",
+ "notas": "- No celular, no jeito de ver \"Detalhes\", tocar num jogo abre as informações dele na tela inteira. Antes a ficha saía da tela no Diário e ficava lá em cima na Biblioteca.\n- Backlog no celular: o botão do alto agora se chama \"Adicionar ao backlog\".\n- Jogo do ano: \"Melhor ação e aventura\" agora se chama \"Melhor jogo de aventura\", para não repetir \"ação\". O que você já escolheu continua lá.",
+ "arquivo": "players-vault-1.100.1.pv",
+ "tamanho": 2812985,
+ "sha256": "4d475ca18869a0150d9390961cb72f698c0c4a0aeaec3d23ffc23f9fccb501f1",
  "electron": "45.8.2"
 }
