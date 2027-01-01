@@ -1,9 +1,9 @@
 {
- "versao": "1.98.2",
- "data": "2026-12-31",
- "notas": "- Assinaturas: jogo que acabou de chegar mas já está de saída fica só em \"Saem em breve\". Os do PS Plus Essential com prazo de resgate continuam em \"Chegaram agora\", com um aviso para resgatar a tempo.",
- "arquivo": "players-vault-1.98.2.pv",
- "tamanho": 2804125,
- "sha256": "dbadf2889ffd207335b8e6a66acde1bc266184604c19ee12930fcaa8a5969411",
+ "versao": "1.99.0",
+ "data": "2027-01-01",
+ "notas": "- Listas: ao criar, escolha começar com jogos da sua biblioteca (por ano, nota, gênero, favoritos…) ou com uma lista que você vai colar. Dá para fazer o mesmo depois, dentro da lista.",
+ "arquivo": "players-vault-1.99.0.pv",
+ "tamanho": 2805083,
+ "sha256": "0915d6e8b2d730cc3d7a760f97878d8ef8409fc27aa00e3b228ded3adc45f21e",
  "electron": "45.8.2"
 }
