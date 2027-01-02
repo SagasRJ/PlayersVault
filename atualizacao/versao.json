@@ -1,9 +1,9 @@
 {
- "versao": "1.109.0",
+ "versao": "1.110.0",
  "data": "2027-01-02",
- "notas": "- Quick Save: agora ele pode abrir a página de um jogo seu direto aqui, no programa e no site. O botão aparece quando o Quick Save for atualizado.\n- Site: quem já tem listas, diário ou backlog entra direto, sem a janela \"Trazer meus jogos\" na frente.",
- "arquivo": "players-vault-1.109.0.pv",
- "tamanho": 2871595,
- "sha256": "32a59f353e7a4595ba0987db530593cd1d342d4b98ac5d6609d8b41b1846a2e2",
+ "notas": "- Quick Save: agora ele recebe, pela sua conta, a data em que os jogos saem da PS Plus e do Game Pass. Ela aparece ao lado do preço quando o Quick Save for atualizado.",
+ "arquivo": "players-vault-1.110.0.pv",
+ "tamanho": 2872719,
+ "sha256": "717fc52374153179c2d1c22cf47455046cb8cc7835c3251fd0817b722ef3a059",
  "electron": "45.8.2"
 }

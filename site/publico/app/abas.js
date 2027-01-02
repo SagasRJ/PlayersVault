@@ -35,7 +35,7 @@ function painelAss() {
 }
 const chamar = async (a, x) => { const r = await window.estante.addons(a, x); if (r.erro) throw Error(r.erro); return r.ok }
 let asS = ''
-function chegouAss(d) { const s = JSON.stringify(d); if (AS && s === asS) return; asS = s; AS = d; ixA = A.indiceAss(d.jogos); ligaDes(); if (!B) return; aba === 'ass' ? pintaAss() : noLog() ? pintaLog() : (naBusca(), detalhe()) }
+function chegouAss(d) { const s = JSON.stringify(d); if (AS && s === asS) return; asS = s; AS = d; ixA = A.indiceAss(d.jogos); ligaDes(); if (!B) return; guardaSai(); aba === 'ass' ? pintaAss() : noLog() ? pintaLog() : (naBusca(), detalhe()) }
 window.estante.aoAssin(chegouAss)
 // Jogos da lista de desejos do Quick Save que estão em algum serviço agora: para a pessoa não comprar o que já pode jogar.
 let desJ = new Set()
