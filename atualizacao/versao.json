@@ -1,9 +1,9 @@
 {
- "versao": "1.104.0",
+ "versao": "1.105.0",
  "data": "2027-01-02",
- "notas": "- Conquistas da Steam: a Steam esconde as conquistas de quem nunca mexeu na privacidade, e o app dizia \"0 jogos\" sem explicar. Agora ele lê as que o programa da Steam guarda no seu PC e, se ainda faltar, mostra como liberar o resto.\n- Conquistas da Epic: se a Epic responder vazio, o app confere jogo por jogo antes de dizer que não há nenhuma.\n- Quando uma loja não deixa ler as conquistas, o app avisa, em vez de dizer que você não tem nenhuma.\n- Listas: se a plataforma de um jogo vier errada ou não for encontrada, clique na capa e escolha a certa.\n- Ubisoft: o app encontra o Ubisoft Connect mesmo instalado em outra pasta ou em outro disco, e explica quando este PC não guarda conquistas.\n- PlayStation, Xbox, EA e GOG: falha na leitura ou no login aparece com o que fazer, e a loja ocupada não desconecta mais a sua conta.",
- "arquivo": "players-vault-1.104.0.pv",
- "tamanho": 2846067,
- "sha256": "4c449e651e33d7a600ce0a1e568dbf548178a25a4475d0e29b22776bc77f13b1",
+ "notas": "- Assinaturas: aba \"Meus desejos\", com os jogos da sua lista de desejos do Quick Save que estão em algum serviço agora. Precisa da mesma conta nos dois aplicativos.\n- Página do jogo: botão \"Ver preços no Quick Save\". Abre o programa, se ele estiver neste PC, ou o site, já com o jogo buscado.\n- Assinaturas: \"Procurar o menor preço\" agora funciona sem instalar nada, pelo navegador. Quem quiser pode instalar o Quick Save pela mesma lista.\n- Site: \"Procurar o menor preço\" não fazia nada. Corrigido.",
+ "arquivo": "players-vault-1.105.0.pv",
+ "tamanho": 2851281,
+ "sha256": "c54be0bbf44d421cbf67276b37bbe5c163a90466ffe5ba91379a54b68bf21f98",
  "electron": "45.8.2"
 }

@@ -50,9 +50,16 @@ const Conta = (() => {
       ultB = J(paraMandar(B)); await window.estante.conta('ult', ult)
       // As informações que só o programa sabe (horas, conquistas, capas) vão uma vez por dia, ou quando a pessoa pede. O site só recebe.
       const w = await window.estante.conta('web'); if (w.ok && (forca || Date.now() - (E.qw || 0) > 72e6)) { E.rw = await sobe('w', -1, w.ok); E.qw = Date.now() } else if (!w.ok) { const r = await desce('w', E.rw); if (r.o) { E.rw = r.rev; await window.estante.conta('recebe', r.o) } }
-      await guarda(); olhou = Date.now(); conta({ indo: false, erro: '', em: Date.now() })
+      await guarda(); olhou = Date.now(); conta({ indo: false, erro: '', em: Date.now() }); desejos(forca)
     } catch (e) { if (e.s === 401) avisaFora(); conta({ indo: false, erro: e.s === 401 ? 'A senha desta conta mudou, ou a conta foi apagada. Saia e entre de novo.' : e.message }) }
   }
+  // A lista de desejos do Quick Save (parte q da mesma conta): só leitura, fica só na memória e some ao sair. Comprado e bundle não entram.
+  let dz = { u: '', rev: 0, em: 0, l: [] }
+  async function desejos(ja) {
+    if (!E) { dz = { u: '', rev: 0, em: 0, l: [] }; return [] } const eu = E; if (dz.u !== eu.u) dz = { u: eu.u, rev: 0, em: 0, l: [] }; if (Date.now() - dz.em < (ja ? 3e4 : 6e5)) return dz.l; dz.em = Date.now()
+    try { const r = await desce('q', dz.rev); if (E !== eu || dz.u !== eu.u) return []; if (r.o || !r.rev) { const l = (r.o && Array.isArray(r.o.des) ? r.o.des : []).filter(w => w && typeof w.name === 'string' && !w.tenho && !w.bun).slice(0, 1000).map(w => ({ n: w.name, al: (Array.isArray(w.nomes) ? w.nomes : []).filter(x => typeof x === 'string').slice(0, 8) })), mudou = J(l) !== J(dz.l); dz.l = l; dz.rev = r.rev || 0; if (mudou) ouveD.forEach(f => f()) } } catch {} return dz.l
+  }
+  const ouveD = []
   const roda = forca => fila = fila.then(() => vai(forca)).catch(() => {})
   async function liga() { const r = await window.estante.conta('le'); E = r.ok || null; if (E && !E.v) await devolve(); if (E) { roda(true); setTimeout(() => avisaMail(), 4000) } conta({}) }
   // Até a 1.89.1, entrar com uma conta criada no site trocava o perfil e o visual do computador. Pergunta uma vez se a pessoa quer os de antes.
@@ -72,8 +79,8 @@ const Conta = (() => {
   const mail = { liga: liga2, ve: async () => E && await liga2() ? (await pede('/api/conta/email', { h: auth() })).j.e : null, pede: e => pede('/api/conta/email', { m: 'POST', h: auth(), j: { e } }), ok: async c => (await pede('/api/conta/email/ok', { m: 'POST', h: auth(), j: { c: soN(c), dk: E.dk } })).j.e, tira: () => pede('/api/conta/email', { m: 'DELETE', h: auth() }),
     esqueci: e => pede('/api/conta/recupera', { m: 'POST', j: { e } }), abre: async (e, c) => { const l = (await pede('/api/conta/recupera/ve', { m: 'POST', j: { e, c: soN(c) } })).j.l; if (!l.length) throw Error(DIZ.codigo); return l },
     troca: async (e, c, x, s) => { if (s.length < 8) throw Error('Use pelo menos 8 letras ou números na senha.'); const k = await chaves(x.u, s); await pede('/api/conta/recupera/troca', { m: 'POST', j: { e, c: soN(c), u: x.u, a: k.prova, kw: b64c(await fecha(k.cad, deB64(x.dk))) } }); return entra(x.u, s) } }
-  const sai = async () => { E = null; ult = null; await window.estante.conta('esquece'); conta({ erro: '', em: 0 }) }, apaga = async () => { await pede('/api/conta', { m: 'DELETE', h: auth() }); await sai() }
-  return { pede: async (rota, o = {}) => { if (!E) throw Error('Entre na sua conta.'); return (await pede(rota, { ...o, h: auth() })).j }, liga, cria, entra, sai, apaga, novaSenha, mail, roda, mescla, sumiu, quem: () => E && E.u, st: () => st, aoMudar: f => { ouve.push(f) }, _nome: nomeC, _chaves: chaves }
+  const sai = async () => { E = null; ult = null; desejos(); ouveD.forEach(f => f()); await window.estante.conta('esquece'); conta({ erro: '', em: 0 }) }, apaga = async () => { await pede('/api/conta', { m: 'DELETE', h: auth() }); await sai() }
+  return { pede: async (rota, o = {}) => { if (!E) throw Error('Entre na sua conta.'); return (await pede(rota, { ...o, h: auth() })).j }, liga, cria, entra, sai, apaga, novaSenha, mail, roda, mescla, sumiu, quem: () => E && E.u, desejos, meusDesejos: () => E && dz.u === E.u ? dz.l : [], aoDesejar: f => { ouveD.push(f) }, _desejos: l => { dz = { u: E ? E.u : '', rev: 0, em: Date.now(), l } }, st: () => st, aoMudar: f => { ouve.push(f) }, _nome: nomeC, _chaves: chaves }
 })()
 const haConta = () => typeof window.estante.conta === 'function'
 // Botão que leva à conta: quem já entrou não lê "Entrar".
