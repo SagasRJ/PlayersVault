@@ -1,9 +1,9 @@
 {
- "versao": "1.106.1",
+ "versao": "1.106.2",
  "data": "2027-01-02",
- "notas": "- Conquistas da Steam: o app confere também o que a biblioteca da Steam mostra em cada jogo, e não trata mais como \"sem conquista\" um jogo que a Steam ainda não baixou para o PC.\n- Se a Steam esconder alguma coisa, o app diz quantos jogos faltam e como liberar.",
- "arquivo": "players-vault-1.106.1.pv",
- "tamanho": 2855980,
- "sha256": "c1727972c6b87a9c1dc29431a0a52ada0628092fa034573ca71530e3d83df993",
+ "notas": "- Conquistas da Epic: o app agora procura por dois caminhos, e acha o que um deles deixa de mostrar.\n- Quando não houver nenhuma, ele explica: quais jogos você jogou, quais têm conquistas na Epic e se pode ser outra conta.",
+ "arquivo": "players-vault-1.106.2.pv",
+ "tamanho": 2857617,
+ "sha256": "211c06238dd290f985d4c22cc987210b742c00be7e096e3da0d4ef0ffe23fce9",
  "electron": "45.8.2"
 }
