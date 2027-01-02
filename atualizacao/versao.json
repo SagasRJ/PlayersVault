@@ -1,9 +1,9 @@
 {
- "versao": "1.106.2",
+ "versao": "1.106.3",
  "data": "2027-01-02",
- "notas": "- Conquistas da Epic: o app agora procura por dois caminhos, e acha o que um deles deixa de mostrar.\n- Quando não houver nenhuma, ele explica: quais jogos você jogou, quais têm conquistas na Epic e se pode ser outra conta.",
- "arquivo": "players-vault-1.106.2.pv",
- "tamanho": 2857617,
- "sha256": "211c06238dd290f985d4c22cc987210b742c00be7e096e3da0d4ef0ffe23fce9",
+ "notas": "- Conquistas de todas as lojas: quando a loja diz que há conquista e não entrega, o app tenta de novo e avisa, em vez de mostrar zero.\n- Conquista que o app já conhece não some mais se a loja deixar de mostrar.\n- GOG: se o seu perfil vier vazio ou pela metade, o app confere os jogos da biblioteca um por um.",
+ "arquivo": "players-vault-1.106.3.pv",
+ "tamanho": 2859748,
+ "sha256": "642433539fce8a1981180a0075096abea458bb19533d33835839f13d2b0816f8",
  "electron": "45.8.2"
 }
