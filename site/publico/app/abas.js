@@ -94,9 +94,18 @@ function opsQuick(n, temQ, op) {
   const nav = op('Ver no navegador', 'Sem instalar nada', () => abreQuick(n, 'site')), ap = d => op('Ver no aplicativo', d, () => abreQuick(n, 'app')), ins = op('Instalar o aplicativo', 'Grátis. Avisa quando o preço cai', () => abreQuick(n, 'instala'))
   return soSite() ? [nav] : window.PonteWeb ? [nav, ap('Se ele já está neste PC'), ins] : temQ ? [ap('Está instalado neste PC'), nav] : [nav, ins]
 }
-const btQuick = g => el('button', { id: 'dQuick', title: 'Compara o preço deste jogo nas lojas, no Quick Save', ...(soSite() ? {} : { 'aria-haspopup': 'menu' }), onclick: async e => {
-  if (soSite()) return abreQuick(g.nome, 'site'); const temQ = await window.estante.quickSave().catch(() => false), b = e.target.isConnected ? e.target.closest('button') : $('#dQuick'); if (b) menuDe(b, op => [el('b', {}, 'Preços no Quick Save'), ...opsQuick(g.nome, temQ, op)], true)
-} }, el('img', { class: 'qsI', src: 'arte/quicksave.png', alt: '' }), 'Ver preços no Quick Save')
+// Botão de preço. rot: o que está escrito; sem ele, só o ícone. Dentro de um cartão que abre o jogo, o clique não passa para o cartão.
+const btPreco = (n, a, rot) => el('button', { title: 'Ver o preço de ' + n + ' no Quick Save', ...(rot ? {} : { 'aria-label': 'Ver o preço de ' + n + ' no Quick Save' }), ...a, ...(soSite() ? {} : { 'aria-haspopup': 'menu' }), onclick: async e => {
+  e.stopPropagation(); if (soSite()) return abreQuick(n, 'site'); const b0 = e.currentTarget, temQ = await window.estante.quickSave().catch(() => false), b = b0.isConnected ? b0 : a.id && document.getElementById(a.id); if (b) menuDe(b, op => [el('b', {}, 'Preços no Quick Save'), ...opsQuick(n, temQ, op)], true)
+} }, el('img', { class: 'qsI', src: 'arte/quicksave.png', alt: '' }), rot || '')
+const btQuick = g => vendeJ(g) ? btPreco(g.nome, { id: 'dQuick' }, 'Ver preços no Quick Save') : null
+// Só em aparelho antigo: as lojas que o Quick Save compara não vendem mais.
+const VELHOS = new Set(['PS2', 'PlayStation 1', 'PSP', 'Xbox original', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'Super Nintendo', 'Nintendinho', 'Nintendo 3DS', 'Nintendo DS', 'Game Boy Advance', 'Game Boy Color', 'Game Boy', 'Virtual Boy', 'Mega Drive', 'Master System', 'Sega CD', 'Sega 32X', 'Saturn', 'Dreamcast', 'Game Gear', 'PC Engine', 'Neo Geo CD', 'Neo Geo Pocket', '3DO', 'Atari 2600', 'Atari 5200', 'Atari 7800', 'Atari Jaguar', 'Atari Lynx', 'Odyssey', 'ColecoVision', 'Intellivision', 'WonderSwan', 'MSX', 'Commodore 64', 'Amiga', 'Fliperama'])
+const vendeJ = g => { const c = g.fora ? [g.fora.con].filter(Boolean) : g.l.flatMap(l => l.c); return !c.length || c.some(x => !VELHOS.has(x)) }
+// O menu do botão direito abre na hora: se o programa está neste PC é perguntado antes, ao abrir o app e ao voltar para ele.
+let temQk = false; const veQk = () => { if (!soSite()) window.estante.quickSave().then(r => { temQk = !!r }).catch(() => {}) }; setTimeout(veQk, 3000); addEventListener('focus', veQk)
+// Vai sair da assinatura e ainda não foi zerado: a data e, ao lado, o preço. Quem comprou o jogo não vê.
+const avisoSai = g => { const s = saiEm(g), e = estado(g); return !s || FIM.includes(e) || e === 'largado' ? '' : el('p', { class: 'dSaiu', role: 'note' }, el('span', {}, el('b', {}, s), ', e você ainda não zerou.'), vendeJ(g) ? btPreco(g.nome, { id: 'dSaiQ' }, 'Ver o menor preço') : '') }
 async function menuLojas(j, p, lojas, b) {
   const temQ = await window.estante.quickSave().catch(() => false); if (!b.isConnected) return
   menuDe(b, op => [lojas.length ? el('b', {}, 'Ver ' + j.n + ' em') : null, ...lojas.map(l => op(l.t, l.c.join(', '), () => window.estante.verNaLoja(l.url))), lojas.length ? el('hr', {}) : null, el('b', {}, 'Menor preço no Quick Save'), ...opsQuick(p ? p.g.nome : j.en || j.n, temQ, op)].filter(Boolean))

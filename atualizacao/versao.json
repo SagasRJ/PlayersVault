@@ -1,9 +1,9 @@
 {
- "versao": "1.105.1",
+ "versao": "1.106.0",
  "data": "2027-01-02",
- "notas": "- Quick Save: ao pedir os preços de um jogo, na biblioteca ou nas assinaturas, você escolhe entre ver no aplicativo e ver no navegador. Sem o aplicativo, aparece a opção de instalar.",
- "arquivo": "players-vault-1.105.1.pv",
- "tamanho": 2851739,
- "sha256": "b9da0cb845a3f1c14fb1899777c45855f3bcbd963ad7b7e40146afc8b1a74a1f",
+ "notas": "- Biblioteca, Backlog e Listas: o botão direito em um jogo agora tem \"Ver preços no Quick Save\".\n- Expansões: nas que você não tem, dá para ver o preço no Quick Save.\n- Jogo que vai sair da assinatura e você ainda não zerou: a página do jogo e o Backlog mostram a data e, ao lado, \"Ver o menor preço\".",
+ "arquivo": "players-vault-1.106.0.pv",
+ "tamanho": 2853901,
+ "sha256": "02cfc153ec19ae9b1dea566cc303bdf33609da89e7171ee62e53710aea68ecdc",
  "electron": "45.8.2"
 }
