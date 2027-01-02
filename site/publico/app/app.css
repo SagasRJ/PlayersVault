@@ -386,6 +386,8 @@ body:is([data-layout=locadora],[data-layout=fliperama]) .ctabs button{border-wid
 body:is([data-layout=locadora],[data-layout=fliperama]) .ctabs button[aria-selected=true]{background:var(--acao);color:var(--acaot);border-color:var(--acao)}
 /* Loja com dois botões de entrar: eles descem, e o texto usa a linha toda. */
 .lj:has(#lsChave){grid-template-columns:34px minmax(0,1fr) auto}.lj:has(#lsChave) .ljB{grid-column:2/-1;grid-row:2;justify-self:start}.lj:has(#lsChave) .ljS{grid-column:3;grid-row:1}
+/* Janela estreita: o texto usa a linha toda e o botão desce. */
+@media(max-width:760px){body .lj:has(#lsChave){grid-template-columns:34px minmax(0,1fr)}body .lj:has(#lsChave) :is(.ljB,.ljS){grid-column:2;grid-row:auto}.ljTopo,.ljAuto{flex-wrap:wrap;gap:10px 14px}.ljTopo>p,.ljAuto>span{flex:1 1 100%}}
 #expD .rEst{display:grid;gap:4px;align-content:start}#expD .rEst>span{white-space:nowrap;color:var(--fraca);font-size:14px}
 /* Revisão da biblioteca, das assinaturas e das estatísticas: o que está escolhido usa a cor do layout, não preto ou branco. */
 body[data-layout] :is(.filtrosA button)[aria-pressed=true]{background:var(--acao);color:var(--acaot);border-color:var(--acao)}
