@@ -40,7 +40,7 @@ window.estante.aoAssin(chegouAss)
 // Jogos da lista de desejos do Quick Save que estão em algum serviço agora: para a pessoa não comprar o que já pode jogar.
 let desJ = new Set()
 const ligaDes = () => { desJ = new Set(AS && ixA && haConta() ? Conta.meusDesejos().map(w => A.naAss(ixA, [w.n, ...w.al])).filter(j => j && soHoje(j)) : []) }
-if (haConta()) Conta.aoDesejar(() => { ligaDes(); if (aba === 'ass' && !document.querySelector('dialog[open]') && $('#menu').hidden) pintaAss() })
+if (haConta()) Conta.aoDesejar(() => { ligaDes(); if (aba === 'ass' && !document.querySelector('dialog[open]') && $('#menu').hidden) pintaAss(); else if (B && v.pag && !document.querySelector('dialog[open]') && $('#menu').hidden) detalhe() })
 const soHoje = j => j.p.some(x => !x.vem)
 const planosDe = j => A.resumo(j.p, AS.extra), ddmm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '', NSERV = { ps: 'da PS Plus', gp: 'do Game Pass' }
 // O jogo do mês do Essential não sai da conta de quem resgatou: o que acaba é o prazo para resgatar.
@@ -95,20 +95,26 @@ function opsQuick(n, temQ, op) {
   return soSite() ? [nav] : window.PonteWeb ? [nav, ap('Se ele já está neste PC'), ins] : temQ ? [ap('Está instalado neste PC'), nav] : [nav, ins]
 }
 // Botão de preço. rot: o que está escrito; sem ele, só o ícone. Dentro de um cartão que abre o jogo, o clique não passa para o cartão.
-const btPreco = (n, a, rot) => el('button', { title: 'Ver o preço de ' + n + ' no Quick Save', ...(rot ? {} : { 'aria-label': 'Ver o preço de ' + n + ' no Quick Save' }), ...a, ...(soSite() ? {} : { 'aria-haspopup': 'menu' }), onclick: async e => {
-  e.stopPropagation(); if (soSite()) return abreQuick(n, 'site'); const b0 = e.currentTarget, temQ = await window.estante.quickSave().catch(() => false), b = b0.isConnected ? b0 : a.id && document.getElementById(a.id); if (b) menuDe(b, op => [el('b', {}, 'Preços no Quick Save'), ...opsQuick(n, temQ, op)], true)
+const btPreco = (n, { des, ...a }, rot) => el('button', { title: 'Ver o preço de ' + n + ' no Quick Save', ...(rot ? {} : { 'aria-label': 'Ver o preço de ' + n + ' no Quick Save' }), ...a, ...(soSite() && !des ? {} : { 'aria-haspopup': 'menu' }), onclick: async e => {
+  e.stopPropagation(); const ds = des && !nosDesejos([n]) ? n : ''; if (soSite() && !ds) return abreQuick(n, 'site'); const b0 = e.currentTarget, temQ = await window.estante.quickSave().catch(() => false), b = b0.isConnected ? b0 : a.id && document.getElementById(a.id); if (b) menuDe(b, op => [el('b', {}, 'Preços no Quick Save'), ...opsQuick(n, temQ, op), ...opDesejo(ds, op)], true)
 } }, el('img', { class: 'qsI', src: 'arte/quicksave.png', alt: '' }), rot || '')
 const btQuick = g => vendeJ(g) ? btPreco(g.nome, { id: 'dQuick' }, 'Ver preços no Quick Save') : null
 // Só em aparelho antigo: as lojas que o Quick Save compara não vendem mais.
 const VELHOS = new Set(['PS2', 'PlayStation 1', 'PSP', 'Xbox original', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'Super Nintendo', 'Nintendinho', 'Nintendo 3DS', 'Nintendo DS', 'Game Boy Advance', 'Game Boy Color', 'Game Boy', 'Virtual Boy', 'Mega Drive', 'Master System', 'Sega CD', 'Sega 32X', 'Saturn', 'Dreamcast', 'Game Gear', 'PC Engine', 'Neo Geo CD', 'Neo Geo Pocket', '3DO', 'Atari 2600', 'Atari 5200', 'Atari 7800', 'Atari Jaguar', 'Atari Lynx', 'Odyssey', 'ColecoVision', 'Intellivision', 'WonderSwan', 'MSX', 'Commodore 64', 'Amiga', 'Fliperama'])
 const vendeJ = g => { const c = g.fora ? [g.fora.con].filter(Boolean) : g.l.flatMap(l => l.c); return !c.length || c.some(x => !VELHOS.has(x)) }
+// Pôr na lista de desejos do Quick Save: só para o que a pessoa não comprou e que ainda não está lá. Quem põe na lista é ela, na pergunta que o Quick Save faz.
+const nosDesejos = ns => { const l = haConta() ? Conta.meusDesejos() : []; if (!l.length) return false; const k = new Set(ns.filter(Boolean).map(n => N.chave(A.limpo(n)))); return l.some(w => [w.n, ...w.al].some(n => k.has(N.chave(A.limpo(n))))) }
+const POR_DES = 'Pôr na lista de desejos', desG = g => { g = achaJ(g.id) || g; const ass = g.fora ? /^(PS Plus|Game Pass|EA Play|Ubisoft\+|Nintendo Switch Online|Outra assinatura)/.test(g.fora.como || '') : g.l.length > 0 && g.l.every(l => !['meu', 'gratis', 'conferir'].includes(l.lic)); return ass && vendeJ(g) && !nosDesejos([g.nome, ...g.l.map(l => l.t)]) ? g.nome : '' }
+async function abreDesejo(n) { const r = await window.estante.quickSave(n, 'desejo').catch(() => 'erro'); avisar(r === 'erro' ? 'Não consegui abrir o Quick Save' : 'Abri o Quick Save. Confirme lá para pôr “' + n + '” na sua lista') }
+const btDesejo = (n, a) => n ? el('button', { title: 'Abre o Quick Save, e você confirma lá', ...a, onclick: e => { e.stopPropagation(); abreDesejo(n) } }, icone('desejo'), POR_DES) : null
+const opDesejo = (n, op) => n ? [el('hr', {}), op(POR_DES, 'Você confirma no Quick Save', () => abreDesejo(n))] : []
 // O menu do botão direito abre na hora: se o programa está neste PC é perguntado antes, ao abrir o app e ao voltar para ele.
 let temQk = false; const veQk = () => { if (!soSite()) window.estante.quickSave().then(r => { temQk = !!r }).catch(() => {}) }; setTimeout(veQk, 3000); addEventListener('focus', veQk)
 // Vai sair da assinatura e ainda não foi zerado: a data e, ao lado, o preço. Quem comprou o jogo não vê.
-const avisoSai = g => { const s = saiEm(g), e = estado(g); return !s || FIM.includes(e) || e === 'largado' ? '' : el('p', { class: 'dSaiu', role: 'note' }, el('span', {}, el('b', {}, s), ', e você ainda não zerou.'), vendeJ(g) ? btPreco(g.nome, { id: 'dSaiQ' }, 'Ver o menor preço') : '') }
+const avisoSai = g => { const s = saiEm(g), e = estado(g); return !s || FIM.includes(e) || e === 'largado' ? '' : el('p', { class: 'dSaiu', role: 'note' }, el('span', {}, el('b', {}, s), ', e você ainda não zerou.'), vendeJ(g) ? btPreco(g.nome, { id: 'dSaiQ' }, 'Ver o menor preço') : '', btDesejo(desG(g), { id: 'dDes' })) }
 async function menuLojas(j, p, lojas, b) {
   const temQ = await window.estante.quickSave().catch(() => false); if (!b.isConnected) return
-  menuDe(b, op => [lojas.length ? el('b', {}, 'Ver ' + j.n + ' em') : null, ...lojas.map(l => op(l.t, l.c.join(', '), () => window.estante.verNaLoja(l.url))), lojas.length ? el('hr', {}) : null, el('b', {}, 'Menor preço no Quick Save'), ...opsQuick(p ? p.g.nome : j.en || j.n, temQ, op)].filter(Boolean))
+  menuDe(b, op => [lojas.length ? el('b', {}, 'Ver ' + j.n + ' em') : null, ...lojas.map(l => op(l.t, l.c.join(', '), () => window.estante.verNaLoja(l.url))), lojas.length ? el('hr', {}) : null, el('b', {}, 'Menor preço no Quick Save'), ...opsQuick(p ? p.g.nome : j.en || j.n, temQ, op), ...opDesejo(p ? desG(p.g) : desJ.has(j) || nosDesejos([j.n, j.en]) ? '' : j.en || j.n, op)].filter(Boolean))
 }
 // Menu com explicação embaixo de cada linha, ao lado do botão ou, se pedir, embaixo dele.
 function menuDe(b, filhos, baixo) {
@@ -126,7 +132,7 @@ const regAss = (j, p) => p ? p.g : foraDe(j)
 function menuAss(j, x, y, volta) {
   const p = posse(j), ls = lojasAss(j), b = volta; if (p) return menu(p.g, x, y, volta)
   const s = j.p.map(q => servDe(q.s)), f = foraDe(j), g = f || novoFora({ n: A.limpo(j.n), c: [...new Set(j.p.flatMap(q => q.c))].map(c => c === 'PC' || CONS.includes(c) ? c : platDe(c) === 'Xbox' ? 'Xbox' : c), img: j.img, como: s.includes('ps') ? 'PS Plus' : s.includes('gp') ? 'Game Pass' : Object.values(AS.extra || {}).find(t => COMOS.includes(t)) || 'Outra assinatura' })
-  menu(g, x, y, volta, false, op => [ls.length ? op('Ver na loja ou menor preço…', () => menuLojas(j, null, ls, b), 'baixa') : null, ls.length ? el('hr', {}) : null].filter(Boolean))
+  menu(g, x, y, volta, false, op => [ls.length ? op('Ver na loja ou menor preço…', () => menuLojas(j, null, ls, b), 'baixa') : null, ...(desJ.has(j) || nosDesejos([j.n, j.en]) ? [] : [op(POR_DES, () => abreDesejo(j.en || j.n), 'desejo')]), ls.length ? el('hr', {}) : null].filter(Boolean))
 }
 function cartaoAss(j) {
   const p = posse(j), ov = !p && versaoDe(j), t = aviso(j), vai = () => { indo = true; mudaAba('bib'); indo = false; abrirPagina(p.g.id) }, d = el('div', { class: 'capa' }, el('span', {}, j.n)); if (j.img) { const i = el('img', { alt: '', loading: 'lazy', decoding: 'async', draggable: false, onerror: () => i.remove() }); i.src = '' + String(j.img); d.append(i) }

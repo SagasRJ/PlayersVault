@@ -1,9 +1,9 @@
 {
- "versao": "1.110.0",
+ "versao": "1.111.0",
  "data": "2027-01-02",
- "notas": "- Quick Save: agora ele recebe, pela sua conta, a data em que os jogos saem da PS Plus e do Game Pass. Ela aparece ao lado do preço quando o Quick Save for atualizado.",
- "arquivo": "players-vault-1.110.0.pv",
- "tamanho": 2872719,
- "sha256": "717fc52374153179c2d1c22cf47455046cb8cc7835c3251fd0817b722ef3a059",
+ "notas": "- Lista de desejos: nos jogos que você só tem pela assinatura e nas expansões que não comprou, há um botão para pôr na lista do Quick Save. Ele abre, e você confirma lá.",
+ "arquivo": "players-vault-1.111.0.pv",
+ "tamanho": 2874466,
+ "sha256": "3fb899b543574e8876a716bcfd3cd2daa92c751dee1161baa00ea43c487a5603",
  "electron": "45.8.2"
 }
