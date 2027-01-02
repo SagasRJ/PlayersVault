@@ -1,9 +1,9 @@
 {
- "versao": "1.107.0",
+ "versao": "1.107.1",
  "data": "2027-01-02",
- "notas": "- Diário: nova aba \"Comecei\", com os jogos que você começou e ainda não terminou, pelo mês em que começou.\n- \"Zerado\" agora inclui os jogos com 100%. A aba \"100% completo\" continua mostrando só os que você completou.",
- "arquivo": "players-vault-1.107.0.pv",
- "tamanho": 2861014,
- "sha256": "c3816739156f424950bf47884e47658588a1b5939c6f478a4b8b7faf223c9da4",
+ "notas": "- Conquistas da Ubisoft: o app reconhece os jogos da Ubisoft comprados na Steam.\n- Conquistas da EA: o mesmo jogo em várias edições conta uma vez só.",
+ "arquivo": "players-vault-1.107.1.pv",
+ "tamanho": 2862576,
+ "sha256": "a2e2af5cc17822132f80dd7e0df053bb0a9bf49304d5156752911cc123bcbff4",
  "electron": "45.8.2"
 }
