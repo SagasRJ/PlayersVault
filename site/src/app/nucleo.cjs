@@ -6,6 +6,8 @@
     .replace(/&/g, ' and ').replace(/’/g, "'").replace(/sid meier's |tom clancy's /g, '').replace(/['.]/g, '')
     .replace(/[^\p{L}\p{N}_+?]+/gu, ' ').trim().replace(/^(the|a) /, '').replace(/ /g, '')
   const limpa = t => String(t).replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim()
+  // Endereço que abre a página de um jogo, vindo do Quick Save: #jogo=NOME no site, playersvault://abrir?jogo=NOME no programa. Só sai um texto curto.
+  const pedido = u => { const m = /^(?:playersvault:\/\/abrir\/?\?|#)jogo=([^&#]{1,1500})(?:&.*)?$/i.exec(String(u || '')); if (!m) return ''; try { return limpa(decodeURIComponent(m[1].replace(/\+/g, ' ')).replace(/\p{C}/gu, ' ')).slice(0, 120).trim() } catch { return '' } }
   const FORA = /\b(playtest|demo|beta|dlc|soundtrack|trilha sonora|assembly kit|test branch|public test(ing)?( server)?|ptr|season pass)\b/i
   // Demo, versão de teste e "experimentação" não são o jogo. "Avatar" e "tema" só contam como item de perfil no fim do nome: Avatar: Frontiers of Pandora e Theme Hospital são jogos.
   const DEMO = /\bdemo\b|\bdemonstra[cç][aã]o\b|vers[aã]o (?:de |para )?(?:teste|avalia[cç][aã]o)|\b(?:game|free|timed|\d+[- ]?h(?:ours?|oras?)?) trial\b|\btrial (?:version|edition)\b|[(\[–:-] ?trial[)\]]?$|experimenta[cç][aã]o do jogo|\bteste gratuito\b/i
@@ -184,6 +186,6 @@
   function acertarConsole(base, fonte, achados) { const m = new Map(achados.filter(a => a.console).map(a => [chave(a.t), a.c])); let n = 0; for (const g of base.jogos) if (!g.mod) for (const l of g.l) { const c = l.f === fonte && m.get(chave(l.t)); if (c && c.join() !== l.c.join()) { l.c = [...c]; n++ } } return n }
   // Testes da PS Plus que uma versão antiga pôs na biblioteca como se fossem da assinatura. O que a pessoa respondeu não muda.
   function tiraTestes(base, fonte, nomes) { const ks = new Set(nomes.map(chave)), r = []; for (const g of [...base.jogos]) for (const l of [...g.l]) if (l.f === fonte && l.lic !== 'meu' && l.lic !== 'gratis' && !l.fixo && ks.has(chave(l.t))) { g.l.splice(g.l.indexOf(l), 1); r.push(g.nome); if (!g.l.length) { guardaFora(base, g, l); base.jogos.splice(base.jogos.indexOf(g), 1) } } return r }
-  const api = { semDobra, eDemo, ePerfil, tiraTestes, fam, temLog, guardaFora, juntaFora, passarXbox, acertarConsole, ausentes, sairam, rebaixar, instalados, promover, somar, chave, limpa, juntar, lerUbisoft, nomesUbisoft, dlcsEpic, dlcsUbisoft, lerEpic, filtrarChaves }
+  const api = { semDobra, eDemo, ePerfil, tiraTestes, fam, temLog, guardaFora, juntaFora, passarXbox, acertarConsole, ausentes, sairam, rebaixar, instalados, promover, somar, chave, limpa, pedido, juntar, lerUbisoft, nomesUbisoft, dlcsEpic, dlcsUbisoft, lerEpic, filtrarChaves }
   if (typeof module !== 'undefined') module.exports = api; else raiz.Nucleo = api
 })(this)

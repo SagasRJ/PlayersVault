@@ -1,9 +1,9 @@
 {
- "versao": "1.108.1",
+ "versao": "1.109.0",
  "data": "2027-01-02",
- "notas": "- Tier list em imagem: a capa deitada ou quadrada agora aparece inteira, como na tela, em vez de sair cortada.\n- Tier list em imagem no site: quando uma capa não vem por um caminho, o app tenta outro antes de desistir.",
- "arquivo": "players-vault-1.108.1.pv",
- "tamanho": 2869461,
- "sha256": "04f95b961aa08d1e881119105d748dfa2926fb9e953d23f1a63103883da9a79a",
+ "notas": "- Quick Save: agora ele pode abrir a página de um jogo seu direto aqui, no programa e no site. O botão aparece quando o Quick Save for atualizado.\n- Site: quem já tem listas, diário ou backlog entra direto, sem a janela \"Trazer meus jogos\" na frente.",
+ "arquivo": "players-vault-1.109.0.pv",
+ "tamanho": 2871595,
+ "sha256": "32a59f353e7a4595ba0987db530593cd1d342d4b98ac5d6609d8b41b1846a2e2",
  "electron": "45.8.2"
 }

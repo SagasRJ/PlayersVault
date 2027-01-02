@@ -84,6 +84,8 @@ const TIPOS_F = ['Steam', 'Epic', 'GOG', 'Ubisoft', 'EA', 'Battle.net', 'Rocksta
 window.estante = {
   async carregar() { const [b, imgs, web, troca] = await Promise.all([Loja.le('base'), Loja.le('imgs'), Loja.le('web'), Loja.le('troca').catch(() => null)]); W.troca = troca || {}; W.imgs = imgs || {}; W.web = web || null; W.base = b || structuredClone(VAZIA)
     return { capas: capasDe(W.base), dados: W.web?.d || {}, base: structuredClone(W.base), fontes: Object.fromEntries(TIPOS_F.map(f => [f, { tipo: 'login', dica: '', extra: false, conta: false }])), ubiPlus: [], noPC: [], lojasPC: [] } },
+  // Jogo pedido pelo Quick Save no endereço (#jogo=NOME). Lido uma vez; o endereço volta a ficar limpo.
+  async pedido() { const n = N.pedido(location.hash); if (n) history.replaceState(history.state, '', location.pathname + location.search); return n }, aoPedido: f => addEventListener('hashchange', () => { if (N.pedido(location.hash)) f() }),
   async salvar(b) { W.base = structuredClone(b); await Loja.poe('base', W.base); emite('salvou'); return true },
   buscar: async () => ({}), cancelar: async () => {},
   async capas(a, x) {

@@ -40,4 +40,4 @@ if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.
     if (ladoId && !lado.hidden && !emD()) return () => fechaLado(true); if (aba === 'lis' && !v.pag && (lgS.l || lgS.pl)) return () => { lgS.l = lgS.pl = ''; pintaLog(); scrollTo(0, 0) }; if (hi > 0) return () => irH(-1); if (v.pag) return () => fecharPagina(); return null }
   const arma = () => { if (!guarda && sobra()) { history.pushState({ pv: 1 }, ''); guarda = true } }
   addEventListener('click', () => setTimeout(arma, 80), true)
-  addEventListener('popstate', () => { guarda = false; const f = sobra(); if (!f) return history.back(); f(); setTimeout(arma, 80) }) }
+  addEventListener('popstate', () => { if (N.pedido(location.hash)) return; guarda = false; const f = sobra(); if (!f) return history.back(); f(); setTimeout(arma, 80) }) }
