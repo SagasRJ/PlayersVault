@@ -1,9 +1,9 @@
 {
- "versao": "1.105.0",
+ "versao": "1.105.1",
  "data": "2027-01-02",
- "notas": "- Assinaturas: aba \"Meus desejos\", com os jogos da sua lista de desejos do Quick Save que estão em algum serviço agora. Precisa da mesma conta nos dois aplicativos.\n- Página do jogo: botão \"Ver preços no Quick Save\". Abre o programa, se ele estiver neste PC, ou o site, já com o jogo buscado.\n- Assinaturas: \"Procurar o menor preço\" agora funciona sem instalar nada, pelo navegador. Quem quiser pode instalar o Quick Save pela mesma lista.\n- Site: \"Procurar o menor preço\" não fazia nada. Corrigido.",
- "arquivo": "players-vault-1.105.0.pv",
- "tamanho": 2851281,
- "sha256": "c54be0bbf44d421cbf67276b37bbe5c163a90466ffe5ba91379a54b68bf21f98",
+ "notas": "- Quick Save: ao pedir os preços de um jogo, na biblioteca ou nas assinaturas, você escolhe entre ver no aplicativo e ver no navegador. Sem o aplicativo, aparece a opção de instalar.",
+ "arquivo": "players-vault-1.105.1.pv",
+ "tamanho": 2851739,
+ "sha256": "b9da0cb845a3f1c14fb1899777c45855f3bcbd963ad7b7e40146afc8b1a74a1f",
  "electron": "45.8.2"
 }

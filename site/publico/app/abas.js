@@ -86,16 +86,26 @@ function lojasAss(j) {
   return [...m.values()].map(l => ({ ...l, c: [...new Set(l.c)] }))
 }
 window.estante.aoQuick(x => { if (x.e === 'baixa' && x.p % 5 === 0) avisar('Baixando o Quick Save: ' + x.p + '%'); if (x.e === 'instala') avisar('Siga o instalador do Quick Save. Depois, o jogo abre nele sozinho') })
-// Manda o jogo para o Quick Save: o programa, se estiver neste PC; senão, o site, já com a busca feita.
-async function abreQuick(n, instala) { const r = await window.estante.quickSave(n, instala).catch(() => 'erro'); if (r === 'erro') avisar('Não consegui abrir o Quick Save'); if (r === 'ocupado') avisar('O Quick Save já está sendo baixado'); if (r === 'site' && !window.PonteWeb) avisar('O Quick Save abriu no navegador'); return r }
-const btQuick = g => el('button', { id: 'dQuick', title: 'Compara o preço deste jogo nas lojas, no Quick Save', onclick: () => abreQuick(g.nome) }, el('img', { class: 'qsI', src: 'arte/quicksave.png', alt: '' }), 'Ver preços no Quick Save')
+// Manda o jogo para o Quick Save. A pessoa escolhe: no aplicativo, no navegador ou, se ele não está neste PC, instalar.
+async function abreQuick(n, como) { const r = await window.estante.quickSave(n, como).catch(() => 'erro'); if (r === 'erro') avisar('Não consegui abrir o Quick Save'); if (r === 'ocupado') avisar('O Quick Save já está sendo baixado'); if (r === 'site' && !window.PonteWeb) avisar(como === 'site' ? 'O Quick Save abriu no navegador' : 'O aplicativo não abriu. Abri o Quick Save no navegador'); return r }
+// O navegador não conta se o programa está instalado. No celular só existe o site, então não há o que escolher.
+const soSite = () => !!window.PonteWeb && !/Windows NT/.test(navigator.userAgent)
+function opsQuick(n, temQ, op) {
+  const nav = op('Ver no navegador', 'Sem instalar nada', () => abreQuick(n, 'site')), ap = d => op('Ver no aplicativo', d, () => abreQuick(n, 'app')), ins = op('Instalar o aplicativo', 'Grátis. Avisa quando o preço cai', () => abreQuick(n, 'instala'))
+  return soSite() ? [nav] : window.PonteWeb ? [nav, ap('Se ele já está neste PC'), ins] : temQ ? [ap('Está instalado neste PC'), nav] : [nav, ins]
+}
+const btQuick = g => el('button', { id: 'dQuick', title: 'Compara o preço deste jogo nas lojas, no Quick Save', ...(soSite() ? {} : { 'aria-haspopup': 'menu' }), onclick: async e => {
+  if (soSite()) return abreQuick(g.nome, 'site'); const temQ = await window.estante.quickSave().catch(() => false), b = e.target.isConnected ? e.target.closest('button') : $('#dQuick'); if (b) menuDe(b, op => [el('b', {}, 'Preços no Quick Save'), ...opsQuick(g.nome, temQ, op)], true)
+} }, el('img', { class: 'qsI', src: 'arte/quicksave.png', alt: '' }), 'Ver preços no Quick Save')
 async function menuLojas(j, p, lojas, b) {
   const temQ = await window.estante.quickSave().catch(() => false); if (!b.isConnected) return
-  const nq = p ? p.g.nome : j.en || j.n, m = $('#menu'), fecha = () => { fechaMenu(); if (b.isConnected) b.focus({ preventScroll: true }) }, op = (t, det, f) => el('button', { role: 'menuitem', onclick: () => { fecha(); f() } }, el('span', {}, t, det && el('small', {}, det)))
-  m.replaceChildren(el('b', {}, 'Ver ' + j.n + ' em'), ...lojas.map(l => op(l.t, l.c.join(', '), () => window.estante.verNaLoja(l.url))), el('hr', {}),
-    op('Procurar o menor preço', temQ ? 'Abre no Quick Save' : 'Abre o Quick Save no navegador', () => abreQuick(nq)), ...(temQ || window.PonteWeb ? [] : [op('Instalar o Quick Save', 'Grátis. Avisa quando o preço cai', () => abreQuick(nq, true))]))
-  for (const x of m.querySelectorAll('button,span')) limpaTexto(x); limpaTexto(m); m.className = 'lojasM'; m.hidden = false
-  const r = b.getBoundingClientRect(), t = m.getBoundingClientRect(), dir = r.right + 8 + t.width <= innerWidth - 6; m.style.left = Math.max(6, dir ? r.right + 8 : r.left - 8 - t.width) + 'px'; m.style.top = Math.max(6, Math.min(r.bottom - t.height, innerHeight - t.height - 6)) + 'px'
+  menuDe(b, op => [lojas.length ? el('b', {}, 'Ver ' + j.n + ' em') : null, ...lojas.map(l => op(l.t, l.c.join(', '), () => window.estante.verNaLoja(l.url))), lojas.length ? el('hr', {}) : null, el('b', {}, 'Menor preço no Quick Save'), ...opsQuick(p ? p.g.nome : j.en || j.n, temQ, op)].filter(Boolean))
+}
+// Menu com explicação embaixo de cada linha, ao lado do botão ou, se pedir, embaixo dele.
+function menuDe(b, filhos, baixo) {
+  const m = $('#menu'), id = b.id, fecha = () => { fechaMenu(); const q = b.isConnected ? b : id && document.getElementById(id); if (q) q.focus({ preventScroll: true }) }, op = (t, det, f) => el('button', { role: 'menuitem', onclick: () => { fecha(); f() } }, el('span', {}, t, det && el('small', {}, det)))
+  m.replaceChildren(...filhos(op)); for (const x of m.querySelectorAll('button,span')) limpaTexto(x); limpaTexto(m); m.className = 'lojasM'; m.hidden = false
+  const r = b.getBoundingClientRect(), t = m.getBoundingClientRect(), dir = r.right + 8 + t.width <= innerWidth - 6; m.style.left = Math.max(6, baixo ? Math.min(r.left, innerWidth - t.width - 6) : dir ? r.right + 8 : r.left - 8 - t.width) + 'px'; m.style.top = Math.max(6, Math.min(baixo ? r.bottom + 6 : r.bottom - t.height, innerHeight - t.height - 6)) + 'px'
   const L = [...m.querySelectorAll('button')]; L[0].focus({ preventScroll: true })
   m.onkeydown = e => { const i = L.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: L.length - 1 }[e.key]; if (d) { e.preventDefault(); L[(i + d) % L.length].focus({ preventScroll: true }) } else if (['Escape', 'Tab', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); fecha() } }
 }
