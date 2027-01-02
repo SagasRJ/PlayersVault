@@ -1,9 +1,9 @@
 {
- "versao": "1.108.0",
+ "versao": "1.108.1",
  "data": "2027-01-02",
- "notas": "- Tier list como imagem: em Compartilhar, clique em \"Salvar como imagem\" para guardar, copiar ou mandar.\n- Diário: agora dá para ver tudo numa lista só, sem separar por mês nem por ano.\n- Calendário no celular: as opções do \"Comecei\" ficaram alinhadas.",
- "arquivo": "players-vault-1.108.0.pv",
- "tamanho": 2868818,
- "sha256": "fccd2a2a1a6bc27a5f71df53553662f5ab309148a51b86ef682e1702f522be55",
+ "notas": "- Tier list em imagem: a capa deitada ou quadrada agora aparece inteira, como na tela, em vez de sair cortada.\n- Tier list em imagem no site: quando uma capa não vem por um caminho, o app tenta outro antes de desistir.",
+ "arquivo": "players-vault-1.108.1.pv",
+ "tamanho": 2869461,
+ "sha256": "04f95b961aa08d1e881119105d748dfa2926fb9e953d23f1a63103883da9a79a",
  "electron": "45.8.2"
 }

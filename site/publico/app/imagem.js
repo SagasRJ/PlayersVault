@@ -1,6 +1,9 @@
 // Tier list como imagem, para mandar ou postar. O desenho é feito aqui mesmo, com as cores e as letras do visual em uso.
 // Cada capa é pega de novo de um jeito que deixa salvar o desenho; a que não vier vira um quadro com o nome do jogo.
-const pegaImg = (src, ms = 15000) => new Promise(ok => { if (!src) return ok(null); const m = new Image(), t = setTimeout(() => ok(null), ms); m.crossOrigin = 'anonymous'; m.onload = () => { clearTimeout(t); ok(m.naturalWidth ? m : null) }; m.onerror = () => { clearTimeout(t); ok(null) }; m.src = /^https:/.test(src) ? '/api/img?u=' + encodeURIComponent(src) : src })
+// No site há dois caminhos: pelo nosso servidor e direto da loja (algumas deixam). Uma loja que recusa um costuma aceitar o outro.
+const umaImg = (src, ms = 12000) => new Promise(ok => { const m = new Image(), t = setTimeout(() => ok(null), ms); m.crossOrigin = 'anonymous'; m.onload = () => { clearTimeout(t); ok(m.naturalWidth ? m : null) }; m.onerror = () => { clearTimeout(t); ok(null) }; m.src = src })
+const caminhosImg = src => { if (!/^https:/.test(src)) return src ? [src] : []; const s = '/api/img?u=' + encodeURIComponent(src); return [s, src, s + '&d=1'] }
+async function pegaImg(src) { for (const c of caminhosImg(src)) { const m = await umaImg(c); if (m) return m } return null }
 async function capaImg(i, k) {
   const naTela = () => { const m = document.querySelector('#log .tiJ[data-k="' + k + '"] img'); return m ? m.src : '' }, daqui = () => { const m = capaI(i).querySelector('img'); return m ? m.src : '' }
   for (const src of new Set([naTela(), daqui()])) { const m = await pegaImg(src); if (m) return m } return null
@@ -9,6 +12,11 @@ async function capaImg(i, k) {
 function linhasC(x, t, larg, max) {
   const P = String(t).split(/\s+/).flatMap(p => { const r = []; while (p.length > 1 && x.measureText(p).width > larg) { let n = p.length - 1; while (n > 1 && x.measureText(p.slice(0, n)).width > larg) n--; r.push(p.slice(0, n)); p = p.slice(n) } return [...r, p] }), L = []; for (const p of P) { const u = L[L.length - 1]; if (u && x.measureText(u + ' ' + p).width <= larg) L[L.length - 1] = u + ' ' + p; else L.push(p) }
   if (L.length > max) { L.length = max; let u = L[max - 1]; while (u && x.measureText(u + '…').width > larg) u = u.slice(0, -1); L[max - 1] = u.trimEnd() + '…' } return L
+}
+// Desfoque sem "filter", que o Safari antigo não tem: a arte encolhe aos poucos e volta a crescer.
+function borraC(m, R) {
+  let f = m, fw = m.naturalWidth, fh = m.naturalHeight, sx = 0, sy = 0; if (fw / fh > R) { const w = fh * R; sx = (fw - w) / 2; fw = w } else { const h = fw / R; sy = (fh - h) / 2; fh = h }
+  for (const w of [64, 32, 16, 8, 32]) { const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w / R); const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(f, sx, sy, fw, fh, 0, 0, c.width, c.height); f = c; sx = sy = 0; fw = c.width; fh = c.height } return f
 }
 const logoC = () => { const s = document.querySelector('.logo svg'); if (!s) return Promise.resolve(null); const c = s.cloneNode(true); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', 128); c.setAttribute('height', 128)
   // As cores do logo vêm do visual: vão junto, senão ele sairia preto.
@@ -26,7 +34,8 @@ async function desenhaTier(l, avisa = () => {}) {
     const h = Math.max(1, Math.ceil(J.length / por)) * (ch + V) + V; caixa(M, y, W - 2 * M, h, rr, T.papel); caixa(M, y, ROT, h, rr ? [rr, 0, 0, rr] : 0, corT(n.c))
     x.fillStyle = tintaT(n.c); x.textAlign = 'center'; const q = [...n.n].length, tm = q < 3 ? 72 : q > 14 ? 24 : 32; letra(800, tm); const R = linhasC(x, n.n, ROT - 24, Math.max(1, Math.floor((h - 16) / (tm * 1.15)))); R.forEach((t, k) => x.fillText(t, M + ROT / 2, y + h / 2 + (k - (R.length - 1) / 2) * tm * 1.15)); x.textAlign = 'left'
     J.forEach((j, k) => { const a = M + ROT + V + (k % por) * (cw + V), b = y + V + Math.floor(k / por) * (ch + V), m = F.get(j.k); x.save(); x.beginPath(); x.roundRect(a, b, cw, ch, 6); x.clip()
-      if (m) { const e = Math.max(cw / m.naturalWidth, ch / m.naturalHeight), w = m.naturalWidth * e, g = m.naturalHeight * e; x.drawImage(m, a + (cw - w) / 2, b + (ch - g) / 2, w, g) }
+      // Como na tela: a capa deitada ou quadrada aparece inteira, com a própria arte desfocada no espaço que sobra.
+      if (m) { const mw = m.naturalWidth, mh = m.naturalHeight, poe = e => x.drawImage(m, a + (cw - mw * e) / 2, b + (ch - mh * e) / 2, mw * e, mh * e), cheia = Math.max(cw / mw, ch / mh); if (cabe(mw / mh, cw / ch)) poe(cheia); else { x.drawImage(borraC(m, cw / ch), a - 6, b - 6, cw + 12, ch + 12); x.fillStyle = '#00000073'; x.fillRect(a, b, cw, ch); poe(Math.min(cw / mw, ch / mh)) } }
       else { x.fillStyle = T.campo; x.fillRect(a, b, cw, ch); x.strokeStyle = T.risco; x.lineWidth = 3; x.beginPath(); x.roundRect(a + 1.5, b + 1.5, cw - 3, ch - 3, 5); x.stroke(); x.fillStyle = T.tinta; const t = Math.round(cw / 7.5); letra(600, t); x.textAlign = 'center'; const L = linhasC(x, j.i.n, cw - 12, Math.floor((ch - 12) / (t * 1.2))); L.forEach((s, i) => x.fillText(s, a + cw / 2, b + ch / 2 + (i - (L.length - 1) / 2) * t * 1.2)) } x.restore() })
     y += h + 8
   }

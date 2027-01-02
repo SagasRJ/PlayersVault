@@ -173,9 +173,10 @@ async function procura(url, ip, db) {
   const z = new Response(JSON.stringify({ l, falhou, outro, p }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + (falhou ? 3600 : 604800), 'x-content-type-options': 'nosniff' } }); if (c) await c.put(chave, z.clone()); return z
 }
 // Uma capa de loja, para a tela montar a tier list em imagem. Só os endereços das lojas que a página pública já aceita, só imagem, e só para o próprio site.
+// Só a capa boa fica guardada: uma recusa passageira da loja guardada valeria por dias. O pedido diz quem é, porque a Wikipédia recusa quem não se apresenta.
 async function capaDeFora(req, url, ip, db) {
   const nada = s => new Response('', { status: s, headers: { 'cache-control': 'no-store' } }), u = img(url.searchParams.get('u') || ''); if (!u || req.headers.get('sec-fetch-site') !== 'same-origin') return nada(403); const c = globalThis.caches && caches.default, chave = new Request('https://jogo.interno/img/' + encodeURIComponent(u)), g = c && await c.match(chave); if (g) return g; if (!await db.cabe('i' + ip, 1500)) return nada(429)
-  try { const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(9000), cf: { cacheTtl: 604800, cacheEverything: true } }), t = (r.headers.get('content-type') || '').split(';')[0]; if (r.status !== 200 || !/^image\/(?:jpeg|png|webp|avif|gif)$/.test(t) || +r.headers.get('content-length') > 6e6) return nada(404); const b = await r.arrayBuffer(); if (b.byteLength > 6e6) return nada(404)
+  try { const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(9000), headers: { accept: 'image/*', 'user-agent': 'PlayersVault/1.0 (+https://playersvault.sagasrj.workers.dev)' } }), t = (r.headers.get('content-type') || '').split(';')[0]; if (r.status !== 200 || !/^image\/(?:jpeg|png|webp|avif|gif)$/.test(t) || +r.headers.get('content-length') > 6e6) return nada(404); const b = await r.arrayBuffer(); if (b.byteLength > 6e6) return nada(404)
     const z = new Response(b, { headers: { 'content-type': t, 'cache-control': 'public, max-age=604800', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" } }); if (c) await c.put(chave, z.clone()); return z } catch { return nada(404) }
 }
 // Os mais conhecidos de um ano, da tabela semanal do repositório público.
