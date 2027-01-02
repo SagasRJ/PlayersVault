@@ -1,7 +1,7 @@
 // Páginas públicas de backlog do Player's Vault. Tudo mora num banco só (Durable Object com SQLite, do plano grátis).
 import { DurableObject } from 'cloudflare:workers'
 import Fora from './app/fora.cjs'
-import { slug, slugBom, pagina, perfil, avulsa, CHAVEL, IMGS, daLista } from './regras.js'
+import { slug, slugBom, pagina, perfil, avulsa, CHAVEL, IMGS, daLista, img } from './regras.js'
 import { html, simples, privacidade, baixar } from './tela.js'
 import { ligado, email, meio, limpaC, sorteia, lacra, deslacra, manda, acorda } from './recupera.js'
 const MAX = 1_900_000, PED = 1_500_000, MAXC = 12_000_000, DIA = 864e5
@@ -172,6 +172,12 @@ async function procura(url, ip, db) {
   const { l, falhou, outro, p } = await (tp === '2' ? Fora.plats(n, aP) : T ? Fora.todos(n) : Fora.procura(n))
   const z = new Response(JSON.stringify({ l, falhou, outro, p }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + (falhou ? 3600 : 604800), 'x-content-type-options': 'nosniff' } }); if (c) await c.put(chave, z.clone()); return z
 }
+// Uma capa de loja, para a tela montar a tier list em imagem. Só os endereços das lojas que a página pública já aceita, só imagem, e só para o próprio site.
+async function capaDeFora(req, url, ip, db) {
+  const nada = s => new Response('', { status: s, headers: { 'cache-control': 'no-store' } }), u = img(url.searchParams.get('u') || ''); if (!u || req.headers.get('sec-fetch-site') !== 'same-origin') return nada(403); const c = globalThis.caches && caches.default, chave = new Request('https://jogo.interno/img/' + encodeURIComponent(u)), g = c && await c.match(chave); if (g) return g; if (!await db.cabe('i' + ip, 1500)) return nada(429)
+  try { const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(9000), cf: { cacheTtl: 604800, cacheEverything: true } }), t = (r.headers.get('content-type') || '').split(';')[0]; if (r.status !== 200 || !/^image\/(?:jpeg|png|webp|avif|gif)$/.test(t) || +r.headers.get('content-length') > 6e6) return nada(404); const b = await r.arrayBuffer(); if (b.byteLength > 6e6) return nada(404)
+    const z = new Response(b, { headers: { 'content-type': t, 'cache-control': 'public, max-age=604800', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" } }); if (c) await c.put(chave, z.clone()); return z } catch { return nada(404) }
+}
 // Os mais conhecidos de um ano, da tabela semanal do repositório público.
 async function doAno(url) {
   const a = +(url.searchParams.get('a') || 0), H = s => ({ headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + s, 'x-content-type-options': 'nosniff' } }); if (!(a > 1949 && a < 2100)) return J({ l: [] })
@@ -203,6 +209,7 @@ export default {
       if (p.startsWith('/api/')) {
         if (p === '/api/denuncia' && req.method === 'POST') { if (req.headers.get('sec-fetch-site') !== 'same-origin') return J({ erro: 'nao' }, 403); const b = await corpo(req, 5000), m = String((b && b.motivo) || '').slice(0, 500).trim(); return b && m ? J(await db.denuncia(nomeP(b.slug), m, ip)) : J({ erro: 'dados' }, 400) }
         if (p === '/api/jogo' && req.method === 'GET') return await jogo(u, ip, db)
+        if (p === '/api/img' && req.method === 'GET') return await capaDeFora(req, u, ip, db)
         if (p === '/api/ano' && req.method === 'GET') return await doAno(u)
         if (p === '/api/busca' && req.method === 'GET') return await procura(u, ip, db)
         if (p === '/api/conta' || p.startsWith('/api/conta/')) return deFora(req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await conta(req, p, u, ip, db, env, ctx))

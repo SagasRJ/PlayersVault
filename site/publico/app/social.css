@@ -86,3 +86,4 @@ body.soLista .liI.falta .ja>.capa{filter:none;opacity:1}body.soLista .liI.falta 
 @media(max-width:560px){.cgJ{grid-template-columns:130px minmax(0,1fr);gap:14px}.cgJ .cgT strong{font-size:20px}}
 #ptL{width:100%;margin:4px 0 12px}.ptB{margin:0 0 14px}
 html:has(#cgZ[open]){overflow:hidden!important;scrollbar-gutter:auto}html:has(#cgZ[open]) body{overflow:hidden}
+.ptI{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--risco)}.ptI small{color:var(--fraca)}.imT img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain;border:1px solid var(--risco);border-radius:var(--r1)}#liD .imB{margin:12px 0 0}

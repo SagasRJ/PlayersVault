@@ -426,7 +426,7 @@ body #clT::placeholder{color:var(--fraca)!important;opacity:.6!important;font-st
 #conq .cqLsf .cqUl{flex:1 1 100%;margin:6px 0 0;padding-left:62px;display:flex;align-items:center;gap:8px;font-size:14px}#conq .cqLsf .cqUl input[type=checkbox]{display:inline-grid!important;visibility:visible;opacity:1;flex:none;margin:0}.cqFn{display:block}
 .clCp{display:contents}
 
-.cTopo .cIni{flex:1 0 100%;justify-content:flex-end;padding-top:2px}.cIni>span{color:var(--fraca);font-size:14px}.cIni small{opacity:.75}
+.cTopo .cIni{flex:1 0 100%;justify-content:flex-end;padding-top:2px}@media(max-width:700px){.cTopo .cTipos{margin-left:0}.cTopo .cIni{justify-content:flex-start}.cIni>span{flex:1 0 100%}}.cIni>span{color:var(--fraca);font-size:14px}.cIni small{opacity:.75}
 .lTp{display:flex!important;align-items:center;gap:6px;font-size:14px;color:var(--fraca)}.lTp select{width:auto;min-height:28px;padding:2px 4px;border-color:transparent;background-color:transparent;color:var(--tinta);font-size:14px;cursor:pointer}.lTp select:hover,.lTp select:focus-visible{border-color:var(--risco)}.lTp option{background:var(--papel);color:var(--tinta)}
 #mesD{width:min(820px,95vw);max-height:92vh}.mesL{list-style:none;margin:0;padding:0}.mesL li{padding:14px 0;border-top:1px solid var(--risco);display:grid;gap:10px}.mesP{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mesG{display:flex;gap:12px;align-items:center}.mesG .capa{width:52px;flex:none}.mesG b,.mesG small{display:block}.mesL small{color:var(--fraca)}.mesmoA{margin-left:10px}#log .mesmoA{margin:2px 0 8px}@media(max-width:640px){.mesP{grid-template-columns:1fr}}
 #mesD{padding-bottom:0}#mesD .pe.fixo{bottom:0;padding-bottom:16px}

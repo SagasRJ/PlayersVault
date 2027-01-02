@@ -1,9 +1,9 @@
 {
- "versao": "1.107.2",
+ "versao": "1.108.0",
  "data": "2027-01-02",
- "notas": "- Configurações, Lojas: com a janela do programa estreita, os textos não ficam mais espremidos ao lado dos botões.",
- "arquivo": "players-vault-1.107.2.pv",
- "tamanho": 2862690,
- "sha256": "a49c8d04ddabd56885bc328581e18122fbbd90cbdd0d610f5297f77e3de8df03",
+ "notas": "- Tier list como imagem: em Compartilhar, clique em \"Salvar como imagem\" para guardar, copiar ou mandar.\n- Diário: agora dá para ver tudo numa lista só, sem separar por mês nem por ano.\n- Calendário no celular: as opções do \"Comecei\" ficaram alinhadas.",
+ "arquivo": "players-vault-1.108.0.pv",
+ "tamanho": 2868818,
+ "sha256": "fccd2a2a1a6bc27a5f71df53553662f5ab309148a51b86ef682e1702f522be55",
  "electron": "45.8.2"
 }

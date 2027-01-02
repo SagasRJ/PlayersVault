@@ -169,7 +169,7 @@ $('#log').addEventListener('click', e => {
 $('#log').addEventListener('mousedown', e => { if (e.shiftKey && e.target.closest('.lgM li[data-id]')) e.preventDefault() })
 // ---------- Arrastar para mudar a ordem dentro do mês
 let levaD = null, pegouEm = null
-$('#log').addEventListener('pointerdown', e => { pegouEm = e.target; const li = e.target.closest('.lgM li[data-id]'); if (li) li.draggable = !noCom() && !e.target.closest('.est,input,select,.lgV') })
+$('#log').addEventListener('pointerdown', e => { pegouEm = e.target; const li = e.target.closest('.lgM li[data-id]'); if (li) li.draggable = !noCom() && lg.por !== 'az' && !e.target.closest('.est,input,select,.lgV') })
 $('#log').addEventListener('dragstart', e => { const li = e.target.closest && e.target.closest('.lgM li[data-id]'); if (!li) return; const g = achaJ(li.dataset.id); levaD = { li, m: mesDe(g), ul: li.parentElement, foi: false }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', g.nome); setTimeout(() => li.classList.add('leva'), 0) })
 $('#log').addEventListener('dragover', e => {
   const a = levaD; if (!a) return; const li = e.target.closest('.lgM li[data-id]'); if (!li || li.parentElement !== a.ul || mesDe(achaJ(li.dataset.id)) !== a.m) return; e.preventDefault(); if (li === a.li) return
@@ -180,7 +180,7 @@ $('#log').addEventListener('dragover', e => {
 $('#log').addEventListener('drop', e => { if (levaD) { e.preventDefault(); levaD.ok = true } })
 $('#log').addEventListener('dragend', () => { const a = levaD; levaD = null; if (!a) return; a.li.classList.remove('leva'); a.li.draggable = false; if (a.foi && a.ok) guardaOrd(a.m, [...a.ul.children].map(x => x.dataset.id).filter(id => mesDe(achaJ(id)) === a.m)); else if (a.foi) pintaLog() })
 // Pelo teclado: Alt + seta para cima ou para baixo, com o jogo em foco.
-$('#log').addEventListener('keydown', e => { const d = e.altKey && { ArrowUp: -1, ArrowDown: 1 }[e.key], li = d && !noCom() && e.target.closest('.lgM li[data-id]'); if (!li) return; e.preventDefault(); const id = li.dataset.id, m = mesDe(achaJ(id)), l = [...li.parentElement.children].map(x => x.dataset.id).filter(x => mesDe(achaJ(x)) === m), i = l.indexOf(id); if (!l[i + d]) return; [l[i], l[i + d]] = [l[i + d], l[i]]; Promise.resolve(guardaOrd(m, l)).then(() => { const b = document.querySelector('.lgM li[data-id="' + CSS.escape(id) + '"] .lgN'); if (b) b.focus() }) })
+$('#log').addEventListener('keydown', e => { const d = e.altKey && { ArrowUp: -1, ArrowDown: 1 }[e.key], li = d && !noCom() && lg.por !== 'az' && e.target.closest('.lgM li[data-id]'); if (!li) return; e.preventDefault(); const id = li.dataset.id, m = mesDe(achaJ(id)), l = [...li.parentElement.children].map(x => x.dataset.id).filter(x => mesDe(achaJ(x)) === m), i = l.indexOf(id); if (!l[i + d]) return; [l[i], l[i + d]] = [l[i + d], l[i]]; Promise.resolve(guardaOrd(m, l)).then(() => { const b = document.querySelector('.lgM li[data-id="' + CSS.escape(id) + '"] .lgN'); if (b) b.focus() }) })
 addEventListener('keydown', e => { if (aba !== 'log' || lg.t !== 'diario' || !livre() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.classList.contains('lgCk')) return
   if (e.key === 'Escape' && sel.size) { e.preventDefault(); limpaSel() } else if (e.ctrlKey && e.key.toLowerCase() === 'a') { e.preventDefault(); selTudo() } })
 function selTudo() { for (const g of listaDiario()) sel.add(g.id); pintaSel() }
