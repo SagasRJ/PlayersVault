@@ -1,9 +1,9 @@
 {
- "versao": "1.102.0",
+ "versao": "1.103.0",
  "data": "2027-01-01",
- "notas": "- Listas e tier lists: o novo botão \"Tela cheia\" deixa só o título e os jogos na tela, para transmitir ou gravar. Dá para arrastar os jogos ali mesmo. Esc sai.",
- "arquivo": "players-vault-1.102.0.pv",
- "tamanho": 2830017,
- "sha256": "c14d50e482ad60e618dfa641ac350b8ad2c6e1a0d28e478a266470e209a6cd12",
+ "notas": "- Listas e tier lists: passe o mouse numa capa, ou clique nela, para ver a capa grande, o nome, o ano e a plataforma daquela versão do jogo.\n- Novo botão \"Compartilhar\" dentro de cada lista: um clique cria o link e já copia. Quem abre vê só a lista, e pode parar quando você quiser.\n- Na página da lista compartilhada, a capa também abre grande, com a plataforma.\n- Tela cheia da tier list: dá para arrastar um jogo de volta para a faixa de baixo, mesmo quando ela está vazia.",
+ "arquivo": "players-vault-1.103.0.pv",
+ "tamanho": 2835648,
+ "sha256": "2d43166ee5ffa8dd720fae8911733e4250f9fd7a0da443961a5693b90d4549fa",
  "electron": "45.8.2"
 }
