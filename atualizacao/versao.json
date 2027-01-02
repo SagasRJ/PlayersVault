@@ -1,9 +1,9 @@
 {
- "versao": "1.101.6",
+ "versao": "1.102.0",
  "data": "2027-01-01",
- "notas": "- Imagem de fundo do jogo: quando a loja manda uma imagem toda preta ou de uma cor só, o app usa outra no lugar.",
- "arquivo": "players-vault-1.101.6.pv",
- "tamanho": 2827391,
- "sha256": "08eaaa4dde785af6fd99b36e21fc36941379b16a57219daf11e5068481f6eab7",
+ "notas": "- Listas e tier lists: o novo botão \"Tela cheia\" deixa só o título e os jogos na tela, para transmitir ou gravar. Dá para arrastar os jogos ali mesmo. Esc sai.",
+ "arquivo": "players-vault-1.102.0.pv",
+ "tamanho": 2830017,
+ "sha256": "c14d50e482ad60e618dfa641ac350b8ad2c6e1a0d28e478a266470e209a6cd12",
  "electron": "45.8.2"
 }
