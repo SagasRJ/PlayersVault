@@ -2,7 +2,9 @@
 const nomesC = L => [...new Set((L || []).map(nomeCon))], guardaP = new Map(); let filaP = Promise.resolve(), salvaP = 0
 // Jogo da pessoa: a plataforma em que ela tem. Jogo de fora: a do lançamento (i.p) e as outras em que saiu depois (i.pt).
 const daPessoa = i => { const g = i.i !== '' && doItem(i); return g ? nomesC(g.fora ? [g.fora.con].filter(Boolean) : g.l.filter(l => l.f !== 'Outra' || l.c.length).flatMap(l => l.c)) : [] }
-const platJa = i => { const d = daPessoa(i); return d.length ? { p: d, pt: [] } : i.p && i.p.length ? { p: [i.p].flat().flatMap(x => x.split(', ')), pt: i.pt || [], falta: !i.pt } : guardaP.get(chP(i)) || null }, chP = i => N.chave(i.n) + '|' + (i.a || '')
+// A que a pessoa escolheu à mão vale em todas as listas, e o app não mexe nela.
+const chP = i => N.chave(i.n) + '|' + (i.a || ''), platMao = i => (B.cfg.platMao || {})[chP(i)] || ''
+const platJa = i => { const d = daPessoa(i), mao = platMao(i); return mao ? { p: [mao], pt: [], mao: true } : d.length ? { p: d, pt: [] } : i.p && i.p.length ? { p: [i.p].flat().flatMap(x => x.split(', ')), pt: i.pt || [], falta: !i.pt } : guardaP.get(chP(i)) || null }
 function gravaP(i, r) {
   guardaP.set(chP(i), r); let m = false; for (const l of Object.values(LS())) for (const y of [...(l.itens || []), ...Object.values(l.pr || {})]) if (y && chP(y) === chP(i) && !daPessoa(y).length) { y.p = r.p; if (!r.falta) y.pt = r.pt; m = true; if (l.lk) pendeAv(l.lk, l.id) }
   if (m) { clearTimeout(salvaP); salvaP = setTimeout(() => window.estante.salvar(B), 2000) } return r
@@ -19,10 +21,19 @@ const achaPlat = (i, tudo, leve) => filaP = filaP.catch(() => {}).then(async () 
 const platTxt = r => r ? r.p.length ? r.p.slice(0, 4).join(', ') + (r.p.length > 4 ? ' e mais ' + (r.p.length - 4) : '') : 'Plataforma não encontrada' : 'Procurando a plataforma…'
 // A capa grande com os dados. "tudo" também diz onde mais o jogo saiu.
 function fichaG(i, tudo) {
-  const pl = el('span', { class: 'cgP' }), mais = el('small', {}), ano = lancI(i.i === '' ? { ...i, i: 'nenhum' } : i).slice(0, 4) || i.a, poe = r => { pl.textContent = platTxt(r); mais.textContent = tudo && r && r.pt.length ? 'Saiu também em: ' + r.pt.slice(0, 6).join(', ') : ''; mais.hidden = !mais.textContent }
+  const pl = el('span', { class: 'cgP' }), mais = el('small', { class: 'cgO' }), ano = lancI(i.i === '' ? { ...i, i: 'nenhum' } : i).slice(0, 4) || i.a, poe = r => { pl.textContent = platTxt(r); mais.textContent = tudo && r && r.pt.length ? 'Saiu também em: ' + r.pt.slice(0, 6).join(', ') : ''; mais.hidden = !mais.textContent }
   const j = platJa(i); poe(j); if (!j || tudo && j.falta) achaPlat(i, tudo).then(r => { if (pl.isConnected) { poe(r); if (!tudo) ondeG() } }).catch(() => { if (pl.isConnected && !j) poe({ p: [], pt: [] }) })
   const cp = capaI(i); if (tudo) { cp.tabIndex = 0; cp.setAttribute('role', 'button'); cp.setAttribute('aria-label', 'Ver a capa de ' + i.n + ' em tela cheia'); cp.title = 'Ver em tela cheia' }
-  return [cp, el('div', { class: 'cgT' }, el('strong', {}, i.n), el('span', { class: 'cgA' }, String(ano || '')), pl, mais)]
+  return [cp, el('div', { class: 'cgT' }, el('strong', {}, i.n), el('span', { class: 'cgA' }, String(ano || '')), pl, mais, tudo ? mudaPlat(i) : null)]
+}
+// Corrigir a plataforma: uma lista só, na janela do jogo.
+function mudaPlat(i) {
+  const bt = el('button', { class: 'elo', id: 'cgMu', onclick: () => {
+    const at = platMao(i), ja = ((platJa(i) || {}).p || []).map(nomeCon), s = el('select', { id: 'cgSe', 'aria-label': 'Plataforma de ' + i.n, onchange: async () => {
+      const k = chP(i), m = { ...(B.cfg.platMao || {}) }; if (s.value) m[k] = s.value; else delete m[k]; B.cfg.platMao = m; for (const l of Object.values(LS())) if (l.lk && todosL(l).some(y => chP(y) === k)) pendeAv(l.lk, l.id)
+      await window.estante.salvar(B); avisar(s.value ? 'Plataforma guardada. Vale em todas as suas listas' : 'O app volta a procurar a plataforma sozinho'); const c = bt.closest('.cgJ'); if (c) { c.replaceChildren(...fichaG(i, true)); limpaTexto(c); const b = c.querySelector('#cgMu'); if (b) b.focus({ preventScroll: true }) }
+    } }, el('option', { value: '' }, at ? 'Deixar o app procurar' : 'Escolha a plataforma'), ...[...new Set([...(at ? [at] : ja), ...ANTIGOS.filter(c => c !== 'Outro').map(nomeCon)])].map(c => el('option', { value: c }, c))); s.value = at; bt.replaceWith(s); s.after(bt); bt.hidden = true; s.focus({ preventScroll: true })
+  } }, 'Corrigir a plataforma'); return bt
 }
 // ---------- Ao passar o mouse
 let cgDe = null, cgT = 0
