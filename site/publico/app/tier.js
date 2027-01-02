@@ -144,7 +144,7 @@ function mandaAv() {
   if (avIndo) return avIndo.then(() => mandaAv()); if (!B || !haConta() || !Conta.quem() || !Object.keys(B.cfg.avPend || {}).length) return Promise.resolve()
   return avIndo = (async () => { let er = null; try { for (const [k, id] of Object.entries(B.cfg.avPend || {})) try { const l = id && LS()[id], vale = l && l.lk === k; if (vale) await soc('lista', { m: 'PUT', j: { k, cor: corP(), tema: temaP(), l: (await listasPub([l]))[0] } }); else await soc('lista?k=' + k, { m: 'DELETE' }); const p = { ...(B.cfg.avPend || {}) }, n = LS()[id]; if (p[k] === id && (!vale || !n || n.em === l.em)) delete p[k]; B.cfg.avPend = p; await window.estante.salvar(B) } catch (e) { er = e } if (er) throw er } finally { avIndo = null } })()
 }
-const copiaL = async (l, b) => { b.disabled = true; pendeAv(l.lk, l.id); try { await mandaAv().catch(e => { if ((B.cfg.avPend || {})[l.lk]) throw e }); if ((B.cfg.avPend || {})[l.lk]) throw Error('A lista ainda não foi para o site. Tente de novo.'); await copiaTxt(linkL(l), 'Link da lista copiado') } catch (e) { avisar(e.message) } b.disabled = false }
+const copiaL = async (l, b) => { b.disabled = true; enchePlat(l).catch(() => {}); pendeAv(l.lk, l.id); try { await mandaAv().catch(e => { if ((B.cfg.avPend || {})[l.lk]) throw e }); if ((B.cfg.avPend || {})[l.lk]) throw Error('A lista ainda não foi para o site. Tente de novo.'); await copiaTxt(linkL(l), 'Link da lista copiado') } catch (e) { avisar(e.message) } b.disabled = false }
 // Compartilhar: um clique cria o link e já copia. Quem recebe vê só a lista, sem precisar do app.
 function telaPartilha(id) {
   const d = $('#liD'), pinta = () => {

@@ -1,9 +1,9 @@
 {
- "versao": "1.103.0",
+ "versao": "1.103.1",
  "data": "2027-01-01",
- "notas": "- Listas e tier lists: passe o mouse numa capa, ou clique nela, para ver a capa grande, o nome, o ano e a plataforma daquela versão do jogo.\n- Novo botão \"Compartilhar\" dentro de cada lista: um clique cria o link e já copia. Quem abre vê só a lista, e pode parar quando você quiser.\n- Na página da lista compartilhada, a capa também abre grande, com a plataforma.\n- Tela cheia da tier list: dá para arrastar um jogo de volta para a faixa de baixo, mesmo quando ela está vazia.",
- "arquivo": "players-vault-1.103.0.pv",
- "tamanho": 2835648,
- "sha256": "2d43166ee5ffa8dd720fae8911733e4250f9fd7a0da443961a5693b90d4549fa",
+ "notas": "- Listas e tier lists: clique na capa grande, dentro da janela do jogo, para ver ela em tela cheia. Outro clique ou Esc volta.\n- A plataforma agora também é procurada na ficha do jogo na Wikipédia, e o original não se confunde mais com o remake de mesmo nome.\n- O nome cortado que às vezes ficava por cima da capa, depois da tela cheia, não aparece mais.",
+ "arquivo": "players-vault-1.103.1.pv",
+ "tamanho": 2838979,
+ "sha256": "474e8a43bc329efef10b6139c222654af62d9f8e2e83b2d5a3dd5a7ac54e5c07",
  "electron": "45.8.2"
 }

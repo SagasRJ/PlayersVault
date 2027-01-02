@@ -2,24 +2,27 @@
 const nomesC = L => [...new Set((L || []).map(nomeCon))], guardaP = new Map(); let filaP = Promise.resolve(), salvaP = 0
 // Jogo da pessoa: a plataforma em que ela tem. Jogo de fora: a do lançamento (i.p) e as outras em que saiu depois (i.pt).
 const daPessoa = i => { const g = i.i !== '' && doItem(i); return g ? nomesC(g.fora ? [g.fora.con].filter(Boolean) : g.l.filter(l => l.f !== 'Outra' || l.c.length).flatMap(l => l.c)) : [] }
-const platJa = i => { const d = daPessoa(i); return d.length ? { p: d, pt: [] } : i.p ? { p: [i.p].flat().flatMap(x => x.split(', ')), pt: i.pt || [], falta: !i.pt } : guardaP.get(chP(i)) || null }, chP = i => N.chave(i.n) + '|' + (i.a || '')
+const platJa = i => { const d = daPessoa(i); return d.length ? { p: d, pt: [] } : i.p && i.p.length ? { p: [i.p].flat().flatMap(x => x.split(', ')), pt: i.pt || [], falta: !i.pt } : guardaP.get(chP(i)) || null }, chP = i => N.chave(i.n) + '|' + (i.a || '')
 function gravaP(i, r) {
-  guardaP.set(chP(i), r); let m = false; for (const l of Object.values(LS())) for (const y of [...(l.itens || []), ...Object.values(l.pr || {})]) if (y && chP(y) === chP(i) && !daPessoa(y).length) { y.p = r.p; if (!r.falta) y.pt = r.pt; m = true }
+  guardaP.set(chP(i), r); let m = false; for (const l of Object.values(LS())) for (const y of [...(l.itens || []), ...Object.values(l.pr || {})]) if (y && chP(y) === chP(i) && !daPessoa(y).length) { y.p = r.p; if (!r.falta) y.pt = r.pt; m = true; if (l.lk) pendeAv(l.lk, l.id) }
   if (m) { clearTimeout(salvaP); salvaP = setTimeout(() => window.estante.salvar(B), 2000) } return r
 }
 // Primeiro a lista de antigos, que já vem no app. As lojas entram quando ela não tem o jogo ou quando a janela pede tudo.
 const achaPlat = (i, tudo, leve) => filaP = filaP.catch(() => {}).then(async () => {
   let r = platJa(i); if (r && !(tudo && r.falta)) return r
   if (!r) { const L = ((await window.estante.fora('retro', { q: i.n, ger: [0, 1, 2, 3, 4, 5, 6, 7] })).ok || {}).l || [], x = L.filter(y => igualI(y.n && { n: y.n, a: y.ano }, i.n, i.a) && (y.c || []).length).sort((a, b) => Math.abs((a.ano || 9999) - (i.a || 0)) - Math.abs((b.ano || 9999) - (i.a || 0)))[0]; if (x) { r = gravaP(i, { p: nomesC(x.c), pt: [], falta: true }); if (!tudo) return r } }
-  if (leve) return r; const q = await window.estante.fora('todos', i.n), t = q.ok || { l: [], falhou: 1 }, U = uneT(t.l, []), g = [...U.bons, ...U.resto].filter(y => igualI(y, i.n, i.a) && y.c.length)[0], C = g ? nomesC(g.c) : []
-  if (!C.length && t.falhou) return r || { p: [], pt: [], falta: true }; return gravaP(i, r ? { p: r.p, pt: C.filter(c => !r.p.includes(c)) } : { p: C, pt: [] })
+  if (leve) return r; const [q, w] = await Promise.all([window.estante.fora('todos', i.n), window.estante.fora('plats', { n: i.n, a: i.a || 0 })]), t = q.ok || { l: [], falhou: 1 }, W = w.ok || { p: [], falhou: 1 }, P = nomesC(W.p)
+  // Cada resposta das lojas é comparada pelo nome e pelo ano. Se a Wikipédia já disse onde saiu, as lojas só completam.
+  const C = [...new Set([...P, ...nomesC(t.l.filter(y => igualI({ n: y.n, a: y.ano }, i.n, i.a)).flatMap(y => y.c || [])).filter(c => !P.length || !(c === 'Game Boy' && P.some(x => x.startsWith('Game Boy'))))])]
+  if (!C.length && (t.falhou || W.falhou)) return r || { p: [], pt: [], falta: true }; if (!C.length && !r) { const v = { p: [], pt: [] }; guardaP.set(chP(i), v); return v } return gravaP(i, r ? { p: r.p, pt: C.filter(c => !r.p.includes(c) && !(c.startsWith('Game Boy') && r.p.includes('Game Boy'))) } : { p: C, pt: [] })
 })
 const platTxt = r => r ? r.p.length ? r.p.slice(0, 4).join(', ') + (r.p.length > 4 ? ' e mais ' + (r.p.length - 4) : '') : 'Plataforma não encontrada' : 'Procurando a plataforma…'
 // A capa grande com os dados. "tudo" também diz onde mais o jogo saiu.
 function fichaG(i, tudo) {
   const pl = el('span', { class: 'cgP' }), mais = el('small', {}), ano = lancI(i.i === '' ? { ...i, i: 'nenhum' } : i).slice(0, 4) || i.a, poe = r => { pl.textContent = platTxt(r); mais.textContent = tudo && r && r.pt.length ? 'Saiu também em: ' + r.pt.slice(0, 6).join(', ') : ''; mais.hidden = !mais.textContent }
   const j = platJa(i); poe(j); if (!j || tudo && j.falta) achaPlat(i, tudo).then(r => { if (pl.isConnected) { poe(r); if (!tudo) ondeG() } }).catch(() => { if (pl.isConnected && !j) poe({ p: [], pt: [] }) })
-  return [capaI(i), el('div', { class: 'cgT' }, el('strong', {}, i.n), el('span', { class: 'cgA' }, String(ano || '')), pl, mais)]
+  const cp = capaI(i); if (tudo) { cp.tabIndex = 0; cp.setAttribute('role', 'button'); cp.setAttribute('aria-label', 'Ver a capa de ' + i.n + ' em tela cheia'); cp.title = 'Ver em tela cheia' }
+  return [cp, el('div', { class: 'cgT' }, el('strong', {}, i.n), el('span', { class: 'cgA' }, String(ano || '')), pl, mais)]
 }
 // ---------- Ao passar o mouse
 let cgDe = null, cgT = 0
@@ -38,3 +41,15 @@ function telaCapa(i, c) {
   d.replaceChildren(el('div', { class: 'cgJ' }, ...fichaG(i, true)), nt ? el('p', { class: 'liTx' }, nt) : '', el('div', { class: 'pe' }, g ? el('button', { class: 'esq', onclick: () => { d.close(); if (g.fora) return abreJogo(g); indo = true; mudaAba('bib'); indo = false; abrirPagina(g.id) } }, 'Abrir a página do jogo') : '', el('button', { class: 'forte', id: 'cgF', onclick: () => d.close() }, 'Fechar'))); limpaTexto(d); if (!d.open) d.showModal(); d.scrollTop = 0; $('#cgF').focus({ preventScroll: true })
 }
 $('#log').addEventListener('click', e => { const c = e.target.closest('.liI>li>.capa,span.tiJ>.capa'), s = !c && e.target.closest('span.tiJ'), x = c || s && s.querySelector('.capa'); if (!x || !itemDe.has(x) || e.target.closest('button')) return; fechaG(); telaCapa(itemDe.get(x)) })
+
+// Lista com link: descobre aos poucos a plataforma dos que faltam, para a página mostrar também.
+const jaEnche = new Set(); async function enchePlat(l) { if (!l || jaEnche.has(l.id)) return; jaEnche.add(l.id); for (const i of todosL(l)) { const r = platJa(i); if (!r || !r.p.length && !guardaP.has(chP(i))) await achaPlat(i).catch(() => {}) } }
+// ---------- A capa em tela cheia: clicar nela dentro da janela. Outro clique ou Esc volta.
+const cgZ = el('dialog', { id: 'cgZ', onclick: () => cgZ.close() }); document.body.append(cgZ); let zMeu = false
+function zoomG(c) {
+  const m = c && c.querySelector('img:not(.arteF)'); if (!m || !m.naturalWidth) return; cgZ.replaceChildren(el('img', { src: m.src, alt: 'Capa de ' + (c.dataset.n || 'jogo') }), el('button', { id: 'cgZx', 'aria-label': 'Fechar a capa' }, '×')); cgZ.showModal(); $('#cgZx').focus({ preventScroll: true })
+  const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) { zMeu = true; d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { zMeu = false }) }
+}
+cgZ.addEventListener('close', () => { if (zMeu && document.fullscreenElement) document.exitFullscreen().catch(() => {}); zMeu = false; const c = $('#liD .cgJ .capa'); if (c) c.focus({ preventScroll: true }) })
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && cgZ.open) { zMeu = false; cgZ.close() } })
+$('#liD').addEventListener('click', e => { const c = e.target.closest('.cgJ .capa'); if (c) zoomG(c) }); $('#liD').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.cgJ .capa')) { e.preventDefault(); zoomG(e.target) } })

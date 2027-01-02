@@ -131,7 +131,7 @@ const cabe = (r, R) => Math.min(r / R, R / r) >= .8
 document.addEventListener('load', e => {
   const i = e.target; if (!(i instanceof HTMLImageElement) || !i.naturalWidth || !i.closest('.capa,.fI,.cqL')) return
   const t = !cabe(i.naturalWidth / i.naturalHeight, i.clientHeight ? i.clientWidth / i.clientHeight : 2 / 3), c = i.parentElement, v = c.querySelector(':scope>.arteF'); i.classList.toggle('inteira', t); if (t && c.dataset.id) window.estante.capas('deitada', c.dataset.id)
-  const larga = t && i.naturalWidth > i.naturalHeight * 1.2; nm = c.querySelector(':scope>.arteN'); if (nm) nm.remove(); if (larga && c.dataset.n && c.clientWidth > 80) c.append(el('b', { class: 'arteN', 'aria-hidden': 'true' }, c.dataset.n))
+  const larga = t && i.naturalWidth > i.naturalHeight * 1.2; nm = c.querySelector(':scope>.arteN'); if (nm) nm.remove(); if (larga && c.dataset.n && !c.classList.contains('lgC') && c.clientWidth > 80) c.append(el('b', { class: 'arteN', 'aria-hidden': 'true' }, c.dataset.n))
   if (!t || !c.classList.contains('capa')) { if (v) v.remove(); return } const f = v || el('i', { class: 'arteF', 'aria-hidden': 'true' }); f.style.backgroundImage = 'url("' + i.src.replace(/"/g, '%22') + '")'; if (!v) i.before(f)
 }, true)
 // Capa que não abriu: volta o nome e pede outra. No Windows as capas ficam no PC; no site elas vêm das lojas e podem sair do ar.
