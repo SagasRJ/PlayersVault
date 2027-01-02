@@ -1,9 +1,9 @@
 {
- "versao": "1.101.5",
+ "versao": "1.101.6",
  "data": "2027-01-01",
- "notas": "- Jogos da Amazon e de outras lojas sem página própria para cada jogo: o botão diz \"Ver na Steam\" e um aviso explica para onde você está indo.",
- "arquivo": "players-vault-1.101.5.pv",
- "tamanho": 2826943,
- "sha256": "3f6bfc261f92ba5e2667309aa7847b5569207de955ad3749e870e99b228434fd",
+ "notas": "- Imagem de fundo do jogo: quando a loja manda uma imagem toda preta ou de uma cor só, o app usa outra no lugar.",
+ "arquivo": "players-vault-1.101.6.pv",
+ "tamanho": 2827391,
+ "sha256": "08eaaa4dde785af6fd99b36e21fc36941379b16a57219daf11e5068481f6eab7",
  "electron": "45.8.2"
 }
