@@ -1,9 +1,9 @@
 {
- "versao": "1.106.3",
+ "versao": "1.107.0",
  "data": "2027-01-02",
- "notas": "- Conquistas de todas as lojas: quando a loja diz que há conquista e não entrega, o app tenta de novo e avisa, em vez de mostrar zero.\n- Conquista que o app já conhece não some mais se a loja deixar de mostrar.\n- GOG: se o seu perfil vier vazio ou pela metade, o app confere os jogos da biblioteca um por um.",
- "arquivo": "players-vault-1.106.3.pv",
- "tamanho": 2859748,
- "sha256": "642433539fce8a1981180a0075096abea458bb19533d33835839f13d2b0816f8",
+ "notas": "- Diário: nova aba \"Comecei\", com os jogos que você começou e ainda não terminou, pelo mês em que começou.\n- \"Zerado\" agora inclui os jogos com 100%. A aba \"100% completo\" continua mostrando só os que você completou.",
+ "arquivo": "players-vault-1.107.0.pv",
+ "tamanho": 2861014,
+ "sha256": "c3816739156f424950bf47884e47658588a1b5939c6f478a4b8b7faf223c9da4",
  "electron": "45.8.2"
 }

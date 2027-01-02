@@ -71,7 +71,7 @@ const ESPS = /\b(?:fifa|e?football|soccer|fc \d\d|nba|nhl|mlb|madden|pga|golf|te
 const mudaTipo = (g, k) => grava1(achaJ(g.id) || g, j => { poe(j, 'tp', ''); if (tipoI(j) !== k) poe(j, 'tp', k) }, 'agora em "' + TIPOI[k][0] + '"')
 const tipoI = g => TIPOI[X(g).tp] ? X(g).tp : !semCamp(g) ? 'camp' : [g.nome, ...g.l.map(l => l.t)].some(t => ESPS.test(String(t).replace(/[™®©]/g, ' '))) || [].concat((D[g.id] || {}).gen || []).some(t => /simula|esporte|futebol|corrida|gerenciamento|sobreviv/i.test(t)) ? 'sim' : 'onl'
 let SEMC = new Set(); const semCamp = g => [g.nome, ...g.l.map(l => l.t)].some(t => SEMC.has(t)) || [].concat((D[g.id] || {}).gen || []).some(t => /\bMOBA\b|battle royale|\bMMO|massivo|clicker/i.test(t))
-async function pegaSemC() { if (!B) return setTimeout(pegaSemC, 1500); const r = await window.estante.conq('semfim', [...new Set([...B.jogos, ...(B.fora || [])].flatMap(g => [g.nome, ...g.l.map(l => l.t)]))]).catch(() => ({})); if (!r.ok) return; SEMC = new Set(r.ok); if (aba === 'log' && lg.t === 'cal') pintaLog() }
+async function pegaSemC() { if (!B) return setTimeout(pegaSemC, 1500); const r = await window.estante.conq('semfim', [...new Set([...B.jogos, ...(B.fora || [])].flatMap(g => [g.nome, ...g.l.map(l => l.t)]))]).catch(() => ({})); if (!r.ok) return; SEMC = new Set(r.ok); if (aba === 'log' && (lg.t === 'cal' || lg.t === 'diario')) pintaLog() }
 setTimeout(pegaSemC, 1200); setInterval(pegaSemC, 18e5)
 function eventos(tipos, quaisI = calCfg().ini) {
   const r = []; for (const g of logVisto()) { const x = X(g), k = estado(g); if ((k === 'quero' || k === 'nao' && (x.est || !x.ini)) && !x.vz) continue
